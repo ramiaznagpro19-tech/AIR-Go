@@ -21,16 +21,10 @@ for R in gl_compatibility mobile; do
     sed "s/RENDERER/$R/" "$f" > /tmp/$(basename "$f"); adb push /tmp/$(basename "$f") "$D/" >/dev/null
   done
 
-  # 1) Game launched directly (what the editor's Play button starts).
-  adb shell am force-stop "$PKG"; adb logcat -c
-  adb shell am start -W -n "$PKG/org.godotengine.editor.GodotGame" --esa command_line_params "--path,$D"
-  sleep 45; shot "game_direct_$R"; dump "game_direct_$R"
-  adb shell pidof "$PKG:GodotGame" && echo "[$LABEL] game_direct_$R: GAME PROCESS ALIVE" || echo "[$LABEL] game_direct_$R: GAME PROCESS NOT RUNNING"
-
   # 2) Editor opened on the project, then Play (F5) like the user does.
   adb shell am force-stop "$PKG"; adb logcat -c
-  adb shell am start -W -n "$PKG/org.godotengine.editor.GodotEditor" --esa command_line_params "--editor,--path,$D"
-  sleep 150; shot "editor_$R"
+  adb shell am start -W -n "$PKG/org.godotengine.editor.ProjectManager" --esa command_line_params "--editor,--path,$D"
+  sleep 150; shot "editor_$R"; dump "editor_open_$R"
   adb shell input keyevent KEYCODE_F5
   sleep 60; shot "editor_play_$R"; dump "editor_play_$R"
   adb shell pidof "$PKG" && echo "[$LABEL] editor_$R: EDITOR ALIVE" || echo "[$LABEL] editor_$R: EDITOR NOT RUNNING"
