@@ -37,6 +37,7 @@
 #include "core/io/resource_loader.h"
 #include "core/math/math_funcs.h"
 #include "core/object/callable_mp.h"
+#include "core/object/script_language.h"
 #include "core/os/keyboard.h"
 #include "core/os/os.h"
 #include "core/os/time.h"
@@ -46,6 +47,7 @@
 #include "editor/file_system/editor_file_system.h"
 #include "editor/file_system/editor_paths.h"
 #include "editor/run/editor_run_bar.h"
+#include "editor/script/script_editor_base.h"
 #include "editor/script/script_editor_plugin.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
@@ -353,6 +355,19 @@ String AIAssistantDialog::_build_openai_body(const Provider &p_provider) const {
 		if (role == "user") {
 			m["role"] = "user";
 			m["content"] = e.get("text", "");
+		} else if (role == "assistant" && String(e.get("raw_provider", "")) == p_provider.id && e.get("raw", Variant()).get_type() == Variant::DICTIONARY) {
+			// Replay the provider's own message verbatim (keeps Gemini thought signatures, reasoning data, etc.).
+			Dictionary raw = e["raw"];
+			Array keys = raw.keys();
+			for (int k = 0; k < keys.size(); k++) {
+				if (raw[keys[k]].get_type() != Variant::NIL) {
+					m[keys[k]] = raw[keys[k]];
+				}
+			}
+			m["role"] = "assistant";
+			if (!m.has("content")) {
+				m["content"] = "";
+			}
 		} else if (role == "assistant") {
 			m["role"] = "assistant";
 			m["content"] = e.get("text", "");
@@ -427,6 +442,8 @@ String AIAssistantDialog::_build_anthropic_body(const Provider &p_provider) cons
 			b["text"] = e.get("text", "");
 			blocks.push_back(b);
 			push("user", blocks);
+		} else if (role == "assistant" && String(e.get("raw_provider", "")) == p_provider.id && e.get("raw", Variant()).get_type() == Variant::ARRAY && !Array(e["raw"]).is_empty()) {
+			push("assistant", Array(e["raw"]).duplicate(true));
 		} else if (role == "assistant") {
 			String text = e.get("text", "");
 			if (!text.strip_edges().is_empty()) {
@@ -871,9 +888,11 @@ void AIAssistantDialog::_handle_models_response(const Dictionary &p_response) {
 void AIAssistantDialog::_handle_chat_response(const Dictionary &p_response) {
 	String text;
 	Array calls;
+	Variant raw;
 
 	if (_current_provider().format == FORMAT_ANTHROPIC) {
 		Array content = p_response.get("content", Array());
+		raw = content;
 		for (int i = 0; i < content.size(); i++) {
 			Dictionary b = content[i];
 			String type = b.get("type", "");
@@ -897,6 +916,7 @@ void AIAssistantDialog::_handle_chat_response(const Dictionary &p_response) {
 		}
 		Dictionary choice = choices[0];
 		Dictionary message = choice.get("message", Dictionary());
+		raw = message;
 		Variant content = message.get("content", Variant());
 		if (content.get_type() == Variant::STRING) {
 			text = content;
@@ -931,14 +951,18 @@ void AIAssistantDialog::_handle_chat_response(const Dictionary &p_response) {
 		}
 	}
 
-	_process_assistant_turn(text, calls);
+	_process_assistant_turn(text, calls, raw);
 }
 
-void AIAssistantDialog::_process_assistant_turn(const String &p_text, const Array &p_calls) {
+void AIAssistantDialog::_process_assistant_turn(const String &p_text, const Array &p_calls, const Variant &p_raw) {
 	Dictionary e;
 	e["role"] = "assistant";
 	e["text"] = p_text;
 	e["calls"] = p_calls;
+	if (p_raw.get_type() != Variant::NIL) {
+		e["raw"] = p_raw;
+		e["raw_provider"] = _current_provider().id;
+	}
 	history.push_back(e);
 
 	if (!p_text.strip_edges().is_empty()) {
@@ -1100,6 +1124,14 @@ String AIAssistantDialog::_tool_read_file(const Dictionary &p_args) {
 	String path = _normalize_path(p_args.get("path", ""), ok);
 	if (!ok || !FileAccess::exists(path)) {
 		return "ERROR: file not found: " + path;
+	}
+	static const char *binary_exts[] = { "png", "jpg", "jpeg", "webp", "bmp", "tga", "svgz", "ogg", "wav", "mp3", "glb", "fbx", "blend", "ttf", "otf", "woff", "woff2", "scn", "res", "ctex", "exr", "hdr", "zip", "pck", nullptr };
+	String ext = path.get_extension().to_lower();
+	for (int i = 0; binary_exts[i]; i++) {
+		if (ext == binary_exts[i]) {
+			Ref<FileAccess> bf = FileAccess::open(path, FileAccess::READ);
+			return vformat("%s is a binary file (%d bytes); its content cannot be shown as text.", path, bf.is_valid() ? int64_t(bf->get_length()) : int64_t(0));
+		}
 	}
 	Error err;
 	String content = FileAccess::get_file_as_string(path, &err);
@@ -1348,12 +1380,44 @@ void AIAssistantDialog::_mark_changed(const String &p_path) {
 
 void AIAssistantDialog::_refresh_editor_after_changes() {
 	files_changed = false;
+	if (changed_files.is_empty()) {
+		return;
+	}
 
+	// 1) Refresh resources already loaded in memory so the editor and the game use the new content.
+	for (const String &path : changed_files) {
+		if (!FileAccess::exists(path) || !ResourceCache::has(path)) {
+			continue;
+		}
+		Ref<Resource> res = ResourceCache::get_ref(path);
+		if (res.is_null()) {
+			continue;
+		}
+		Ref<Script> scr = res;
+		if (scr.is_valid()) {
+			scr->set_source_code(FileAccess::get_file_as_string(path));
+			scr->reload(true);
+		} else if (res->editor_can_reload_from_file()) {
+			res->reload_from_file();
+		}
+	}
+
+	// 2) Tell the FileSystem dock about every new, modified or deleted file (folders are created on the fly).
 	EditorFileSystem *efs = EditorFileSystem::get_singleton();
 	if (efs) {
+		Vector<String> files;
+		for (const String &path : changed_files) {
+			if (!DirAccess::dir_exists_absolute(path)) {
+				files.push_back(path);
+			}
+		}
+		if (!files.is_empty()) {
+			efs->update_files(files);
+		}
 		efs->scan_changes();
 	}
 
+	// 3) Reload open scenes and script tabs from disk.
 	PackedStringArray open_scenes = EditorInterface::get_singleton()->get_open_scenes();
 	for (const String &path : changed_files) {
 		if (open_scenes.has(path) && FileAccess::exists(path)) {
@@ -1361,8 +1425,18 @@ void AIAssistantDialog::_refresh_editor_after_changes() {
 		}
 	}
 	if (ScriptEditor::get_singleton()) {
+		// Force open script tabs touched by the AI to reload, even if the file time didn't change (1 s resolution).
+		Array editors = ScriptEditor::get_singleton()->call("get_open_script_editors");
+		for (int i = 0; i < editors.size(); i++) {
+			ScriptEditorBase *seb = Object::cast_to<ScriptEditorBase>(editors[i]);
+			if (seb && seb->get_edited_resource().is_valid() && changed_files.has(seb->get_edited_resource()->get_path())) {
+				seb->edited_file_data.last_modified_time = 0;
+			}
+		}
 		ScriptEditor::get_singleton()->reload_scripts();
 	}
+
+	_log_info(vformat("Projet actualisé (%d fichier(s)).", changed_files.size()));
 	changed_files.clear();
 }
 
