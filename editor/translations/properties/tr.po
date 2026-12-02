@@ -109,7 +109,7 @@
 # Efe Yılmaz <iceburn322@gmail.com>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-07-11 11:02+0000\n"
@@ -3688,8 +3688,8 @@ msgstr "GDScript"
 msgid "Max Call Stack"
 msgstr "En Fazla Çağrı Yığını"
 
-msgid "Renamed in Godot 4 Hint"
-msgstr "Godot 4 İpucu'nda yeniden adlandırıldı"
+msgid "Renamed in AIR Go 4 Hint"
+msgstr "AIR Go 4 İpucu'nda yeniden adlandırıldı"
 
 msgid "Unassigned Variable"
 msgstr "Atanmamış Değişken"
@@ -3964,11 +3964,11 @@ msgstr "Işık"
 msgid "Visible"
 msgstr "Görünür"
 
-msgid "glTF to Godot Expression"
-msgstr "glTF'den Godot İfadesi'ne"
+msgid "glTF to AIR Go Expression"
+msgstr "glTF'den AIR Go İfadesi'ne"
 
-msgid "Godot to glTF Expression"
-msgstr "Godot'dan glTF İfadesi'ne"
+msgid "AIR Go to glTF Expression"
+msgstr "AIR Go'dan glTF İfadesi'ne"
 
 msgid "Node Paths"
 msgstr "Düğüm Yolları"
@@ -3988,8 +3988,8 @@ msgstr "Eklemler"
 msgid "Roots"
 msgstr "Kökler"
 
-msgid "Godot Bone Node"
-msgstr "Godot Kemik Düğümü"
+msgid "AIR Go Bone Node"
+msgstr "AIR Go Kemik Düğümü"
 
 msgid "Skin Root"
 msgstr "Deri Kökü"
@@ -4000,8 +4000,8 @@ msgstr "Eklemler Asıl"
 msgid "Non Joints"
 msgstr "Eklem Olmayanlar"
 
-msgid "Godot Skin"
-msgstr "Godot Kaplaması"
+msgid "AIR Go Skin"
+msgstr "AIR Go Kaplaması"
 
 msgid "Src Image"
 msgstr "Kaynak Resim"

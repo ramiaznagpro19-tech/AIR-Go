@@ -52,7 +52,7 @@
 # quenia <queniaVT@proton.me>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-07-18 18:02+0000\n"
@@ -3508,7 +3508,7 @@ msgstr "GDScript"
 msgid "Max Call Stack"
 msgstr "Maximální velikost zásobníku volání"
 
-msgid "Renamed in Godot 4 Hint"
+msgid "Renamed in AIR Go 4 Hint"
 msgstr "Nápověda přejmenování v Godotu 4"
 
 msgid "Redundant Await"
@@ -3766,11 +3766,11 @@ msgstr "Světlo"
 msgid "Visible"
 msgstr "Viditelný"
 
-msgid "glTF to Godot Expression"
+msgid "glTF to AIR Go Expression"
 msgstr "glTF na výraz Godotu"
 
-msgid "Godot to glTF Expression"
-msgstr "Godot na výraz glTF"
+msgid "AIR Go to glTF Expression"
+msgstr "AIR Go na výraz glTF"
 
 msgid "Node Paths"
 msgstr "Cesty k uzlům"
@@ -3790,7 +3790,7 @@ msgstr "Klouby"
 msgid "Roots"
 msgstr "Kořeny"
 
-msgid "Godot Bone Node"
+msgid "AIR Go Bone Node"
 msgstr "Uzel kosti Godotu"
 
 msgid "Skin Root"
@@ -3802,7 +3802,7 @@ msgstr "Původní klouby"
 msgid "Non Joints"
 msgstr "Ne klouby"
 
-msgid "Godot Skin"
+msgid "AIR Go Skin"
 msgstr "Slupka Godotu"
 
 msgid "Src Image"

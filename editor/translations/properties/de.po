@@ -124,7 +124,7 @@
 # Elia Nitsche <egnrse@gmail.com>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-05-26 03:27+0000\n"
@@ -3976,8 +3976,8 @@ msgstr "Gelenke"
 msgid "Roots"
 msgstr "Wurzeln"
 
-msgid "Godot Bone Node"
-msgstr "Godot Knochen-Node"
+msgid "AIR Go Bone Node"
+msgstr "AIR Go Knochen-Node"
 
 msgid "Skin Root"
 msgstr "Skin-Wurzel"
@@ -3988,8 +3988,8 @@ msgstr "Gelenkoriginal"
 msgid "Non Joints"
 msgstr "Nicht-Gelenke"
 
-msgid "Godot Skin"
-msgstr "Godot-Skin"
+msgid "AIR Go Skin"
+msgstr "AIR Go-Skin"
 
 msgid "Src Image"
 msgstr "Quellbild"
