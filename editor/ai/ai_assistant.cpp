@@ -39,10 +39,12 @@
 #include "core/object/callable_mp.h"
 #include "core/os/keyboard.h"
 #include "core/os/os.h"
+#include "core/os/time.h"
 #include "core/version.h"
 #include "editor/editor_interface.h"
 #include "editor/editor_node.h"
 #include "editor/file_system/editor_file_system.h"
+#include "editor/file_system/editor_paths.h"
 #include "editor/run/editor_run_bar.h"
 #include "editor/script/script_editor_plugin.h"
 #include "editor/settings/editor_settings.h"
@@ -50,11 +52,13 @@
 #include "scene/gui/box_container.h"
 #include "scene/gui/button.h"
 #include "scene/gui/check_box.h"
+#include "scene/gui/item_list.h"
 #include "scene/gui/label.h"
 #include "scene/gui/line_edit.h"
 #include "scene/gui/option_button.h"
 #include "scene/gui/popup_menu.h"
 #include "scene/gui/rich_text_label.h"
+#include "scene/gui/split_container.h"
 #include "scene/gui/text_edit.h"
 #include "scene/main/http_request.h"
 #include "scene/scene_string_names.h"
@@ -168,6 +172,9 @@ void AIAssistantDialog::_set_busy(bool p_busy) {
 	models_button->set_disabled(p_busy);
 	provider_option->set_disabled(p_busy);
 	stop_button->set_disabled(!p_busy);
+	clear_button->set_disabled(p_busy);
+	rename_conv_button->set_disabled(p_busy || current_conv_id.is_empty());
+	delete_conv_button->set_disabled(p_busy || current_conv_id.is_empty());
 }
 
 void AIAssistantDialog::_log_line(const String &p_who, const String &p_text, const Color &p_color) {
@@ -509,6 +516,8 @@ void AIAssistantDialog::_send_pressed() {
 	e["text"] = text;
 	history.push_back(e);
 
+	_save_current_conv();
+
 	agent_steps = 0;
 	files_changed = false;
 	changed_files.clear();
@@ -529,9 +538,209 @@ void AIAssistantDialog::_clear_pressed() {
 		http->cancel_request();
 		pending = REQUEST_NONE;
 	}
+	_save_current_conv();
 	history.clear();
+	current_conv_id = String();
+	current_title = String();
+	current_created = 0.0;
 	chat_log->clear();
-	_log_info("Nouvelle conversation. L'IA a accès au projet ouvert : demande-lui de créer ou modifier ce que tu veux.");
+	conv_list->deselect_all();
+	_log_info("Nouvelle discussion. L'IA a accès au projet ouvert : demande-lui de créer ou modifier ce que tu veux.");
+	_set_busy(false);
+}
+
+/////////////////////////////////////////////////////////////////////////////
+// Saved conversations.
+
+String AIAssistantDialog::_conv_dir() const {
+	return EditorPaths::get_singleton()->get_data_dir().path_join("ai_conversations");
+}
+
+String AIAssistantDialog::_conv_path(const String &p_id) const {
+	return _conv_dir().path_join(p_id + ".json");
+}
+
+void AIAssistantDialog::_save_current_conv() {
+	if (history.is_empty()) {
+		return;
+	}
+	double now = Time::get_singleton()->get_unix_time_from_system();
+	if (current_conv_id.is_empty()) {
+		current_conv_id = itos(int64_t(now * 1000.0)) + "_" + itos(Math::rand() % 10000);
+		current_created = now;
+	}
+	if (current_title.is_empty()) {
+		for (int i = 0; i < history.size(); i++) {
+			Dictionary e = history[i];
+			if (String(e.get("role", "")) == "user") {
+				current_title = String(e.get("text", "")).strip_edges().get_slicec('\n', 0).left(48);
+				break;
+			}
+		}
+		if (current_title.is_empty()) {
+			current_title = "Discussion";
+		}
+	}
+
+	Dictionary d;
+	d["id"] = current_conv_id;
+	d["title"] = current_title;
+	d["created"] = current_created;
+	d["updated"] = now;
+	d["provider"] = _current_provider().id;
+	d["model"] = model_edit->get_text().strip_edges();
+	d["history"] = history;
+
+	DirAccess::make_dir_recursive_absolute(_conv_dir());
+	Ref<FileAccess> f = FileAccess::open(_conv_path(current_conv_id), FileAccess::WRITE);
+	if (f.is_valid()) {
+		f->store_string(JSON::stringify(d, "", false));
+	}
+	_refresh_conv_list();
+}
+
+void AIAssistantDialog::_refresh_conv_list() {
+	struct Entry {
+		String id;
+		String title;
+		double updated = 0.0;
+	};
+	Vector<Entry> entries;
+	Ref<DirAccess> da = DirAccess::open(_conv_dir());
+	if (da.is_valid()) {
+		da->list_dir_begin();
+		String n = da->get_next();
+		while (!n.is_empty()) {
+			if (!da->current_is_dir() && n.ends_with(".json")) {
+				Variant v = JSON::parse_string(FileAccess::get_file_as_string(_conv_dir().path_join(n)));
+				if (v.get_type() == Variant::DICTIONARY) {
+					Dictionary d = v;
+					Entry e;
+					e.id = n.get_basename();
+					e.title = d.get("title", "Discussion");
+					e.updated = d.get("updated", 0.0);
+					entries.push_back(e);
+				}
+			}
+			n = da->get_next();
+		}
+		da->list_dir_end();
+	}
+
+	// Most recent first.
+	for (int i = 0; i < entries.size(); i++) {
+		for (int j = i + 1; j < entries.size(); j++) {
+			if (entries[j].updated > entries[i].updated) {
+				Entry t = entries[i];
+				entries.write[i] = entries[j];
+				entries.write[j] = t;
+			}
+		}
+	}
+
+	conv_list->clear();
+	for (int i = 0; i < entries.size(); i++) {
+		int idx = conv_list->add_item(entries[i].title);
+		conv_list->set_item_metadata(idx, entries[i].id);
+		conv_list->set_item_tooltip(idx, entries[i].title + "\n" + Time::get_singleton()->get_datetime_string_from_unix_time(int64_t(entries[i].updated), true));
+		if (entries[i].id == current_conv_id) {
+			conv_list->select(idx);
+		}
+	}
+	bool busy = pending != REQUEST_NONE;
+	rename_conv_button->set_disabled(busy || current_conv_id.is_empty());
+	delete_conv_button->set_disabled(busy || current_conv_id.is_empty());
+}
+
+void AIAssistantDialog::_render_history() {
+	chat_log->clear();
+	for (int i = 0; i < history.size(); i++) {
+		Dictionary e = history[i];
+		String role = e.get("role", "");
+		if (role == "user") {
+			_log_line("Toi", String(e.get("text", "")), Color(0.55, 0.8, 1.0));
+		} else if (role == "assistant") {
+			String text = String(e.get("text", "")).strip_edges();
+			if (!text.is_empty()) {
+				_log_line("IA", text, Color(0.6, 1.0, 0.6));
+			}
+		} else if (role == "tool") {
+			String result = e.get("result", "");
+			bool ok = !result.begins_with("ERROR");
+			_log_info(vformat("%s %s", ok ? String::utf8("✔") : String::utf8("✖"), String(e.get("name", ""))));
+		}
+	}
+}
+
+void AIAssistantDialog::_load_conv(const String &p_id) {
+	Variant v = JSON::parse_string(FileAccess::get_file_as_string(_conv_path(p_id)));
+	if (v.get_type() != Variant::DICTIONARY) {
+		_log_info("Impossible d'ouvrir cette discussion.");
+		return;
+	}
+	Dictionary d = v;
+	current_conv_id = p_id;
+	current_title = d.get("title", "Discussion");
+	current_created = d.get("created", 0.0);
+	history = d.get("history", Array());
+	_render_history();
+	_log_info("Discussion « " + current_title + " » rouverte. Tu peux continuer à écrire.");
+	_set_busy(false);
+}
+
+void AIAssistantDialog::_conv_selected(int p_index) {
+	String id = conv_list->get_item_metadata(p_index);
+	if (id == current_conv_id) {
+		return;
+	}
+	if (pending != REQUEST_NONE) {
+		_refresh_conv_list(); // Restore the selection, don't switch while the AI is working.
+		return;
+	}
+	_save_current_conv();
+	_load_conv(id);
+	_refresh_conv_list();
+}
+
+void AIAssistantDialog::_rename_conv_pressed() {
+	if (current_conv_id.is_empty()) {
+		return;
+	}
+	rename_edit->set_text(current_title);
+	rename_dialog->popup_centered(Size2(360, 0) * EDSCALE);
+	rename_edit->grab_focus();
+	rename_edit->select_all();
+}
+
+void AIAssistantDialog::_rename_conv_confirmed() {
+	String t = rename_edit->get_text().strip_edges();
+	if (t.is_empty() || current_conv_id.is_empty()) {
+		return;
+	}
+	current_title = t;
+	_save_current_conv();
+}
+
+void AIAssistantDialog::_delete_conv_pressed() {
+	if (current_conv_id.is_empty()) {
+		return;
+	}
+	delete_dialog->set_text("Supprimer définitivement la discussion « " + current_title + " » ?");
+	delete_dialog->popup_centered();
+}
+
+void AIAssistantDialog::_delete_conv_confirmed() {
+	if (current_conv_id.is_empty()) {
+		return;
+	}
+	DirAccess::remove_absolute(_conv_path(current_conv_id));
+	history.clear();
+	current_conv_id = String();
+	current_title = String();
+	current_created = 0.0;
+	chat_log->clear();
+	_log_info("Discussion supprimée.");
+	_refresh_conv_list();
 	_set_busy(false);
 }
 
@@ -778,6 +987,7 @@ void AIAssistantDialog::_finish_turn() {
 	if (files_changed) {
 		_refresh_editor_after_changes();
 	}
+	_save_current_conv();
 	_set_busy(false);
 }
 
@@ -1169,7 +1379,8 @@ void AIAssistantDialog::_notification(int p_what) {
 }
 
 void AIAssistantDialog::open() {
-	popup_centered_clamped(Size2(900, 700) * EDSCALE, 0.9);
+	_refresh_conv_list();
+	popup_centered_clamped(Size2(1100, 720) * EDSCALE, 0.95);
 	input_edit->grab_focus();
 }
 
@@ -1180,8 +1391,52 @@ AIAssistantDialog::AIAssistantDialog() {
 
 	_init_providers();
 
+	HSplitContainer *split = memnew(HSplitContainer);
+	add_child(split);
+
+	// Conversations panel.
+	VBoxContainer *side = memnew(VBoxContainer);
+	side->set_custom_minimum_size(Size2(190, 0) * EDSCALE);
+	split->add_child(side);
+	Label *side_title = memnew(Label);
+	side_title->set_text("Discussions");
+	side->add_child(side_title);
+	clear_button = memnew(Button);
+	clear_button->set_text("+ Nouvelle discussion");
+	side->add_child(clear_button);
+	conv_list = memnew(ItemList);
+	conv_list->set_v_size_flags(Control::SIZE_EXPAND_FILL);
+	conv_list->set_text_overrun_behavior(TextServer::OVERRUN_TRIM_ELLIPSIS);
+	side->add_child(conv_list);
+	HBoxContainer *side_buttons = memnew(HBoxContainer);
+	side->add_child(side_buttons);
+	rename_conv_button = memnew(Button);
+	rename_conv_button->set_text("Renommer");
+	rename_conv_button->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+	side_buttons->add_child(rename_conv_button);
+	delete_conv_button = memnew(Button);
+	delete_conv_button->set_text("Supprimer");
+	delete_conv_button->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+	side_buttons->add_child(delete_conv_button);
+
+	rename_dialog = memnew(ConfirmationDialog);
+	rename_dialog->set_title("Renommer la discussion");
+	rename_dialog->set_ok_button_text("Renommer");
+	rename_dialog->set_cancel_button_text("Annuler");
+	rename_edit = memnew(LineEdit);
+	rename_dialog->add_child(rename_edit);
+	rename_dialog->register_text_enter(rename_edit);
+	add_child(rename_dialog);
+
+	delete_dialog = memnew(ConfirmationDialog);
+	delete_dialog->set_title("Supprimer la discussion");
+	delete_dialog->set_ok_button_text("Supprimer");
+	delete_dialog->set_cancel_button_text("Annuler");
+	add_child(delete_dialog);
+
 	VBoxContainer *vb = memnew(VBoxContainer);
-	add_child(vb);
+	vb->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+	split->add_child(vb);
 
 	// Provider + model.
 	HBoxContainer *row1 = memnew(HBoxContainer);
@@ -1245,9 +1500,6 @@ AIAssistantDialog::AIAssistantDialog() {
 
 	HBoxContainer *row3 = memnew(HBoxContainer);
 	vb->add_child(row3);
-	clear_button = memnew(Button);
-	clear_button->set_text("Nouvelle conversation");
-	row3->add_child(clear_button);
 	Control *spacer = memnew(Control);
 	spacer->set_h_size_flags(Control::SIZE_EXPAND_FILL);
 	row3->add_child(spacer);
@@ -1284,6 +1536,11 @@ AIAssistantDialog::AIAssistantDialog() {
 	send_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_send_pressed));
 	stop_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_stop_pressed));
 	clear_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_clear_pressed));
+	conv_list->connect(SceneStringName(item_selected), callable_mp(this, &AIAssistantDialog::_conv_selected));
+	rename_conv_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_rename_conv_pressed));
+	delete_conv_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_delete_conv_pressed));
+	rename_dialog->connect(SceneStringName(confirmed), callable_mp(this, &AIAssistantDialog::_rename_conv_confirmed));
+	delete_dialog->connect(SceneStringName(confirmed), callable_mp(this, &AIAssistantDialog::_delete_conv_confirmed));
 	input_edit->connect(SceneStringName(gui_input), callable_mp(this, &AIAssistantDialog::_input_gui_input));
 	http->connect("request_completed", callable_mp(this, &AIAssistantDialog::_http_completed));
 

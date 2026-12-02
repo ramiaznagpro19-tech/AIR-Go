@@ -34,6 +34,8 @@
 
 class Button;
 class CheckBox;
+class ConfirmationDialog;
+class ItemList;
 class HTTPRequest;
 class LineEdit;
 class OptionButton;
@@ -84,6 +86,17 @@ private:
 	Button *clear_button = nullptr;
 	HTTPRequest *http = nullptr;
 
+	// Saved conversations.
+	ItemList *conv_list = nullptr;
+	Button *rename_conv_button = nullptr;
+	Button *delete_conv_button = nullptr;
+	ConfirmationDialog *rename_dialog = nullptr;
+	LineEdit *rename_edit = nullptr;
+	ConfirmationDialog *delete_dialog = nullptr;
+	String current_conv_id;
+	String current_title;
+	double current_created = 0.0;
+
 	RequestKind pending = REQUEST_NONE;
 	int agent_steps = 0;
 	bool files_changed = false;
@@ -111,6 +124,18 @@ private:
 	void _send_pressed();
 	void _stop_pressed();
 	void _clear_pressed();
+
+	String _conv_dir() const;
+	String _conv_path(const String &p_id) const;
+	void _refresh_conv_list();
+	void _save_current_conv();
+	void _load_conv(const String &p_id);
+	void _render_history();
+	void _conv_selected(int p_index);
+	void _rename_conv_pressed();
+	void _rename_conv_confirmed();
+	void _delete_conv_pressed();
+	void _delete_conv_confirmed();
 	void _input_gui_input(const Ref<InputEvent> &p_event);
 
 	void _set_busy(bool p_busy);
