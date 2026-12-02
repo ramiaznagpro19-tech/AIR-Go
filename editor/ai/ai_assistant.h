@@ -151,7 +151,7 @@ private:
 	void _http_completed(int p_result, int p_code, const PackedStringArray &p_headers, const PackedByteArray &p_body);
 	void _handle_chat_response(const Dictionary &p_response);
 	void _handle_models_response(const Dictionary &p_response);
-	void _process_assistant_turn(const String &p_text, const Array &p_calls);
+	void _process_assistant_turn(const String &p_text, const Array &p_calls, const Variant &p_raw = Variant());
 	void _finish_turn();
 
 	// Tools.
