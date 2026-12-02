@@ -61,7 +61,7 @@
 # Myeongjin <ara@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-11-20 13:35+0000\n"
@@ -3974,8 +3974,8 @@ msgstr "콜 스택 항상 추적"
 msgid "Always Track Local Variables"
 msgstr "로컬 변종 항상 추적"
 
-msgid "Renamed in Godot 4 Hint"
-msgstr "Godot 4 힌트에서 이름 바꿈"
+msgid "Renamed in AIR Go 4 Hint"
+msgstr "AIR Go 4 힌트에서 이름 바꿈"
 
 msgid "Unassigned Variable"
 msgstr "할당되지 않은 변수"
@@ -4373,10 +4373,10 @@ msgstr "라이트"
 msgid "Visible"
 msgstr "보이기"
 
-msgid "glTF to Godot Expression"
+msgid "glTF to AIR Go Expression"
 msgstr "glTF을 Godot로 표현식"
 
-msgid "Godot to glTF Expression"
+msgid "AIR Go to glTF Expression"
 msgstr "Godot를 glTF으로 표현식"
 
 msgid "Node Paths"
@@ -4397,8 +4397,8 @@ msgstr "조인트"
 msgid "Roots"
 msgstr "루트"
 
-msgid "Godot Bone Node"
-msgstr "Godot 본 노드"
+msgid "AIR Go Bone Node"
+msgstr "AIR Go 본 노드"
 
 msgid "Skin Root"
 msgstr "스킨 루트"
@@ -4409,8 +4409,8 @@ msgstr "조인트 원본"
 msgid "Non Joints"
 msgstr "비 조인트"
 
-msgid "Godot Skin"
-msgstr "Godot 스킨"
+msgid "AIR Go Skin"
+msgstr "AIR Go 스킨"
 
 msgid "Src Image"
 msgstr "소스 이미지"
@@ -5447,8 +5447,8 @@ msgstr "Wi-Fi 원격 디버깅 호스트"
 msgid "Splash Screen"
 msgstr "스플래시 화면"
 
-msgid "Disable Godot Boot Splash"
-msgstr "Godot 부트 스플래시 비활성화"
+msgid "Disable AIR Go Boot Splash"
+msgstr "AIR Go 부트 스플래시 비활성화"
 
 msgid "Background Color"
 msgstr "배경 색상"
@@ -6002,8 +6002,8 @@ msgstr "아이콘 512 X 512"
 msgid "Emscripten Pool Size"
 msgstr "Emscripten 풀 크기"
 
-msgid "Godot Pool Size"
-msgstr "Godot 풀 크기"
+msgid "AIR Go Pool Size"
+msgstr "AIR Go 풀 크기"
 
 msgid "signtool"
 msgstr "signtool"

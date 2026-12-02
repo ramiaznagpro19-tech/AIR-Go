@@ -40,7 +40,7 @@
 # Lasse Edsvik <lasse@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-11-14 06:27+0000\n"
@@ -4079,8 +4079,8 @@ msgstr "Spåra alltid anropsstackar"
 msgid "Always Track Local Variables"
 msgstr "Spåra alltid lokala variabler"
 
-msgid "Renamed in Godot 4 Hint"
-msgstr "Omdöpt i Godot 4‑hint"
+msgid "Renamed in AIR Go 4 Hint"
+msgstr "Omdöpt i AIR Go 4‑hint"
 
 msgid "Unassigned Variable"
 msgstr "Oassignerad variabel"
@@ -4481,11 +4481,11 @@ msgstr "Ljus"
 msgid "Visible"
 msgstr "Synlig"
 
-msgid "glTF to Godot Expression"
-msgstr "glTF‑ till Godot‑uttryck"
+msgid "glTF to AIR Go Expression"
+msgstr "glTF‑ till AIR Go‑uttryck"
 
-msgid "Godot to glTF Expression"
-msgstr "Godot‑ till glTF‑uttryck"
+msgid "AIR Go to glTF Expression"
+msgstr "AIR Go‑ till glTF‑uttryck"
 
 msgid "Node Paths"
 msgstr "Nodvägar"
@@ -4505,8 +4505,8 @@ msgstr "Leder"
 msgid "Roots"
 msgstr "Rötter"
 
-msgid "Godot Bone Node"
-msgstr "Godot‑bennod"
+msgid "AIR Go Bone Node"
+msgstr "AIR Go‑bennod"
 
 msgid "Skin Root"
 msgstr "Skin‑rot"
@@ -4517,8 +4517,8 @@ msgstr "Ursprungliga leder"
 msgid "Non Joints"
 msgstr "Icke‑leder"
 
-msgid "Godot Skin"
-msgstr "Godot‑skin"
+msgid "AIR Go Skin"
+msgstr "AIR Go‑skin"
 
 msgid "Src Image"
 msgstr "Källbild"
@@ -5600,7 +5600,7 @@ msgstr "Värd för fjärrdebuggning via Wi‑Fi"
 msgid "Splash Screen"
 msgstr "Startskärm"
 
-msgid "Disable Godot Boot Splash"
+msgid "Disable AIR Go Boot Splash"
 msgstr "Inaktivera Godots startskärm"
 
 msgid "Background Color"
@@ -6173,8 +6173,8 @@ msgstr "Ikon 512 X 512"
 msgid "Emscripten Pool Size"
 msgstr "Emscripten‑poolstorlek"
 
-msgid "Godot Pool Size"
-msgstr "Godot‑poolstorlek"
+msgid "AIR Go Pool Size"
+msgstr "AIR Go‑poolstorlek"
 
 msgid "signtool"
 msgstr "signtool"

@@ -11,7 +11,7 @@
 # Zurabi Gaprindashvili <zurabigaprindashvili@gmail.com>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine editor interface\n"
+"Project-Id-Version: AIR Go editor interface\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-07-21 11:50+0000\n"
@@ -2413,8 +2413,8 @@ msgstr "დატოვება"
 msgid "Enable Delta Encoding"
 msgstr "დელტაკოდირების ჩართვა"
 
-msgid "Godot Project Pack"
-msgstr "Godot-ის პროექტების ნაკრები"
+msgid "AIR Go Project Pack"
+msgstr "AIR Go-ის პროექტების ნაკრები"
 
 msgid "Features"
 msgstr "თვისებები"
@@ -2603,11 +2603,11 @@ msgstr "ფაილი ამ სახელით უკვე არსე�
 msgid "Folder name is valid."
 msgstr "საქაღალდის სახელი სწორია."
 
-msgid "Godot Engine contributors"
-msgstr "Godot ძრავის ხელშემწყობები"
+msgid "AIR Go contributors"
+msgstr "AIR Go ძრავის ხელშემწყობები"
 
-msgid "Thanks from the Godot community!"
-msgstr "მადლობა Godot საზოგადოებისგან!"
+msgid "Thanks from the AIR Go community!"
+msgstr "მადლობა AIR Go საზოგადოებისგან!"
 
 msgid "Authors"
 msgstr "ავტორები"

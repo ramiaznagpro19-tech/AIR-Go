@@ -55,7 +55,7 @@
 # theBSH <thebsh@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-11-18 18:52+0000\n"
@@ -2095,7 +2095,7 @@ msgstr "نور"
 msgid "Roots"
 msgstr "ریشه‌ها"
 
-msgid "Godot Bone Node"
+msgid "AIR Go Bone Node"
 msgstr "گرهٔ استخوان گودوت"
 
 msgid "Min Filter"

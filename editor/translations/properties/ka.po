@@ -9,7 +9,7 @@
 # Temuri Doghonadze <temuri.doghonadze@gmail.com>, 2023, 2024, 2025, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-04-25 10:16+0000\n"
@@ -2623,8 +2623,8 @@ msgstr "ხილული"
 msgid "Joints"
 msgstr "შეერთებები"
 
-msgid "Godot Bone Node"
-msgstr "Godot ძვლის კვანძი"
+msgid "AIR Go Bone Node"
+msgstr "AIR Go ძვლის კვანძი"
 
 msgid "Mag Filter"
 msgstr "მაქს ფილტრი"

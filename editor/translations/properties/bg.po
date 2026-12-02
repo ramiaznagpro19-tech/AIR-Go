@@ -29,7 +29,7 @@
 # Repa <youme.ytv@gmail.com>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-07-17 12:17+0000\n"
@@ -3752,8 +3752,8 @@ msgstr "Винаги Проследявай Стека на Повиквания
 msgid "Always Track Local Variables"
 msgstr "Винаги Проследявай Локалните Променливи"
 
-msgid "Renamed in Godot 4 Hint"
-msgstr "\"Преименуван в Godot 4\" Намек"
+msgid "Renamed in AIR Go 4 Hint"
+msgstr "\"Преименуван в AIR Go 4\" Намек"
 
 msgid "Unassigned Variable"
 msgstr "Незададена Променлива"
@@ -4145,11 +4145,11 @@ msgstr "Светъл"
 msgid "Visible"
 msgstr "Видим"
 
-msgid "glTF to Godot Expression"
-msgstr "glTF към Godot Израз"
+msgid "glTF to AIR Go Expression"
+msgstr "glTF към AIR Go Израз"
 
-msgid "Godot to glTF Expression"
-msgstr "Godot към glTF Израз"
+msgid "AIR Go to glTF Expression"
+msgstr "AIR Go към glTF Израз"
 
 msgid "Node Paths"
 msgstr "Пътища на Възели"
@@ -4169,8 +4169,8 @@ msgstr "Стави"
 msgid "Roots"
 msgstr "Корени"
 
-msgid "Godot Bone Node"
-msgstr "Godot Кост Възел"
+msgid "AIR Go Bone Node"
+msgstr "AIR Go Кост Възел"
 
 msgid "Skin Root"
 msgstr "Root Кожа"
@@ -4181,8 +4181,8 @@ msgstr "Оригинални Стави"
 msgid "Non Joints"
 msgstr "Не-Стави"
 
-msgid "Godot Skin"
-msgstr "Godot Кожа"
+msgid "AIR Go Skin"
+msgstr "AIR Go Кожа"
 
 msgid "Src Image"
 msgstr "Източник на Изображение"
