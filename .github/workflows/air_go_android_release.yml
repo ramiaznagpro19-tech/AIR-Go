@@ -40,7 +40,7 @@ jobs:
       - name: Compilation
         uses: ./.github/actions/godot-build
         with:
-          scons-flags: arch=arm64 production=yes module_text_server_fb_enabled=yes swappy=no accesskit=no
+          scons-flags: arch=arm64 production=yes store_release=yes module_text_server_fb_enabled=yes swappy=no accesskit=no
           platform: android
           target: editor
 
@@ -59,6 +59,7 @@ jobs:
           mkdir -p dist
           APK=$(find platform/android/java/editor/build/outputs/apk/android/release -name '*.apk' | head -n 1)
           test -n "$APK"
+          unzip -l "$APK" | grep -q 'libgodot_android.so'
           cp "$APK" dist/AIR-Go-android-arm64.apk
           ls -l dist
 
