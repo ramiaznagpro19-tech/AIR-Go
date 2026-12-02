@@ -155,7 +155,6 @@ android {
                 signingConfig = signingConfigs.debug
                 // In addition, we update the application ID to allow installing an Android studio release build
                 // side by side with a production build from the store.
-                applicationIdSuffix ".release"
                 manifestPlaceholders += [editorBuildSuffix: ""]
             }
         }

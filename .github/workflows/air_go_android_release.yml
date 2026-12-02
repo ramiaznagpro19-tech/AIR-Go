@@ -53,12 +53,12 @@ jobs:
       - name: Generate AIR Go editor APK
         run: |
           cd platform/android/java
-          ./gradlew generateGodotEditor
+          ./gradlew :editor:assembleAndroidRelease
           cd ../../..
-          ls -lR bin/android_editor_builds/
+          find platform/android/java/editor/build/outputs/apk -name '*.apk' -exec ls -l {} \;
           mkdir -p dist
-          APK=$(ls bin/android_editor_builds/*.apk | grep -v -i -E 'horizonos|picoos' | grep -i release | head -n 1)
-          [ -n "$APK" ] || APK=$(ls bin/android_editor_builds/*.apk | grep -v -i -E 'horizonos|picoos|debug' | head -n 1)
+          APK=$(find platform/android/java/editor/build/outputs/apk/android/release -name '*.apk' | head -n 1)
+          test -n "$APK"
           cp "$APK" dist/AIR-Go-android-arm64.apk
           ls -l dist
 
