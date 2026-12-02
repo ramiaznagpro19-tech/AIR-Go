@@ -57,7 +57,8 @@ jobs:
           cd ../../..
           ls -lR bin/android_editor_builds/
           mkdir -p dist
-          APK=$(ls bin/android_editor_builds/*.apk | grep -v -i -E 'horizonos|picoos' | head -n 1)
+          APK=$(ls bin/android_editor_builds/*.apk | grep -v -i -E 'horizonos|picoos' | grep -i release | head -n 1)
+          [ -n "$APK" ] || APK=$(ls bin/android_editor_builds/*.apk | grep -v -i -E 'horizonos|picoos|debug' | head -n 1)
           cp "$APK" dist/AIR-Go-android-arm64.apk
           ls -l dist
 
