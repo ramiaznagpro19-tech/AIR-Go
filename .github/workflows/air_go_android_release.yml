@@ -1,0 +1,80 @@
+name: 🚀 AIR Go Android APK
+on:
+  push:
+    branches: [master, air-go-rebrand]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: air-go-android-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-24.04
+    name: AIR Go Editor APK (arm64)
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Restore build cache
+        uses: ./.github/actions/godot-cache-restore
+        with:
+          cache-name: air-go-android-editor
+        continue-on-error: true
+
+      - name: Setup Python and SCons
+        uses: ./.github/actions/godot-deps
+
+      - name: Compilation
+        uses: ./.github/actions/godot-build
+        with:
+          scons-flags: arch=arm64 production=yes module_text_server_fb_enabled=yes swappy=no accesskit=no
+          platform: android
+          target: editor
+
+      - name: Save build cache
+        uses: ./.github/actions/godot-cache-save
+        with:
+          cache-name: air-go-android-editor
+        continue-on-error: true
+
+      - name: Generate AIR Go editor APK
+        run: |
+          cd platform/android/java
+          ./gradlew generateGodotEditor
+          cd ../../..
+          ls -lR bin/android_editor_builds/
+          mkdir -p dist
+          APK=$(ls bin/android_editor_builds/*.apk | grep -v -i -E 'horizonos|picoos' | head -n 1)
+          cp "$APK" dist/AIR-Go-android-arm64.apk
+          ls -l dist
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIR-Go-android-apk
+          path: dist/*.apk
+          retention-days: 60
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="air-go-build-${{ github.run_number }}"
+          gh release create "$TAG" dist/AIR-Go-android-arm64.apk \
+            --repo "${{ github.repository }}" \
+            --title "AIR Go – Android APK (build ${{ github.run_number }})" \
+            --notes "APK de l'éditeur AIR Go pour Android (arm64). Commit ${{ github.sha }}." \
+            --latest
