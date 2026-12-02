@@ -10,3 +10,7 @@ config/features=PackedStringArray("4.7")
 
 renderer/rendering_method="RENDERER"
 renderer/rendering_method.mobile="RENDERER"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/autoplay/plugin.cfg")
