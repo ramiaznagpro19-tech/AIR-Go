@@ -4,6 +4,9 @@ on:
     branches: [air-go-devtest]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-x86_64:
     runs-on: ubuntu-24.04
@@ -85,6 +88,16 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash .github/airgo/device_test.sh test.apk ${{ matrix.package }} ${{ matrix.label }}
+      - name: Publish screenshots as a pre-release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="devtest-${{ github.run_id }}-${{ github.run_attempt }}"
+          cd device_out && zip -r ../logs-${{ matrix.label }}.zip . && cd ..
+          for f in device_out/*/*.png; do cp "$f" "${{ matrix.label }}-$(basename "$f")"; done
+          gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1 || gh release create "$TAG" --repo "${{ github.repository }}" --prerelease --title "Device test $TAG" --notes "CI screenshots" || true
+          gh release upload "$TAG" --repo "${{ github.repository }}" --clobber ${{ matrix.label }}-*.png logs-${{ matrix.label }}.zip
       - name: Upload screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4

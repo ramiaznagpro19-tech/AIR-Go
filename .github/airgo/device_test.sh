@@ -22,9 +22,9 @@ for R in gl_compatibility mobile; do
 
   # 2) Editor opened on the project, then Play (F5) like the user does.
   adb shell am force-stop "$PKG"; adb logcat -c
-  adb shell am start -W -n "$PKG/org.godotengine.editor.ProjectManager" --esa command_line_params "--editor,--path,$D"
-  sleep 180; shot "editor_$R"; dump "editor_open_$R"
-  sleep 30; shot "editor_play_$R"; dump "editor_play_$R"
+  adb shell am start -W -n "$PKG/org.godotengine.editor.ProjectManager" --esa command_line_params "--path,$D,--editor"
+  sleep 60; shot "editor_60s_$R"; sleep 120; shot "editor_$R"; dump "editor_open_$R"
+  sleep 60; shot "editor_play_$R"; dump "editor_play_$R"
   adb shell pidof "$PKG" && echo "[$LABEL] editor_$R: EDITOR ALIVE" || echo "[$LABEL] editor_$R: EDITOR NOT RUNNING"
   adb shell pidof "$PKG:GodotGame" && echo "[$LABEL] editor_play_$R: GAME PROCESS ALIVE" || echo "[$LABEL] editor_play_$R: GAME PROCESS NOT RUNNING"
   adb shell pidof "$PKG:EmbeddedGodotGame" && echo "[$LABEL] editor_play_$R: EMBEDDED GAME ALIVE"
