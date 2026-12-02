@@ -1,0 +1,12 @@
+config_version=5
+
+[application]
+
+config/name="AIRGoTest"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7")
+
+[rendering]
+
+renderer/rendering_method="RENDERER"
+renderer/rendering_method.mobile="RENDERER"

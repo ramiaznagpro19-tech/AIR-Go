@@ -1,0 +1,47 @@
+name: 🧪 AIR Go device test (emulator)
+on:
+  push:
+    branches: [air-go-devtest]
+  workflow_dispatch:
+
+jobs:
+  device-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: airgo
+            package: com.airgo.editor
+            apk: https://github.com/ramiaznagpro19-tech/AIR-Go/releases/latest/download/AIR-Go-android-arm64.apk
+          - label: official
+            package: org.godotengine.editor.v4
+            apk: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_android_editor.apk
+    name: Emulator – ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download APK
+        run: curl -fL -o test.apk "${{ matrix.apk }}" && ls -l test.apk
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash .github/airgo/device_test.sh test.apk ${{ matrix.package }} ${{ matrix.label }}
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-test-${{ matrix.label }}
+          path: device_out/
