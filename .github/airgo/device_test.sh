@@ -20,14 +20,16 @@ for R in gl_compatibility mobile; do
   rm -rf /tmp/tp && cp -r .github/airgo/testproj /tmp/tp && sed -i "s/RENDERER/$R/" /tmp/tp/project.godot
   adb push /tmp/tp/. "$D/" >/dev/null
 
-  # 2) Editor opened on the project, then Play (F5) like the user does.
-  adb shell am force-stop "$PKG"; adb logcat -c
-  adb shell am start -W -n "$PKG/org.godotengine.editor.ProjectManager" --esa command_line_params "--path,$D,--editor"
-  sleep 60; shot "editor_60s_$R"; sleep 120; shot "editor_$R"; dump "editor_open_$R"
-  sleep 60; shot "editor_play_$R"; dump "editor_play_$R"
-  adb shell pidof "$PKG" && echo "[$LABEL] editor_$R: EDITOR ALIVE" || echo "[$LABEL] editor_$R: EDITOR NOT RUNNING"
-  adb shell pidof "$PKG:GodotGame" && echo "[$LABEL] editor_play_$R: GAME PROCESS ALIVE" || echo "[$LABEL] editor_play_$R: GAME PROCESS NOT RUNNING"
-  adb shell pidof "$PKG:EmbeddedGodotGame" && echo "[$LABEL] editor_play_$R: EMBEDDED GAME ALIVE"
+  # Game mode: the same engine startup as when Play is pressed (project run without --editor).
+  for MODE in plain debug; do
+    ARGS="--path,$D"
+    [ "$MODE" = debug ] && ARGS="--path,$D,--remote-debug,tcp://127.0.0.1:6007,--editor-pid,1,--debug-collisions"
+    adb shell am force-stop "$PKG"; adb logcat -c
+    adb shell am start -W -n "$PKG/org.godotengine.editor.ProjectManager" --esa command_line_params "$ARGS"
+    sleep 50; shot "game_${MODE}_$R"; dump "game_${MODE}_$R"
+    if grep -a -q "AIRGO_GAME_STARTED_OK" "$OUT/game_${MODE}_${R}_logcat.txt"; then echo "[$LABEL] game_${MODE}_$R: GAME STARTED OK"; else echo "[$LABEL] game_${MODE}_$R: GAME DID NOT START"; fi
+    grep -a -E "Unable to set up|F DEBUG|Abort message|FATAL EXCEPTION|E godot   : ERROR" "$OUT/game_${MODE}_${R}_logcat.txt" | grep -v -E "SceneShaderGLES3|_compile_specialization|Method/function failed" | head -15
+  done
   grep -a -h -E "AIRGO_(GAME|AUTOPLAY)" "$OUT"/*_logcat.txt | sort | uniq -c
 done
 adb shell am force-stop "$PKG"
