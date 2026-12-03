@@ -38,6 +38,7 @@ class ConfirmationDialog;
 class ItemList;
 class HTTPRequest;
 class LineEdit;
+class MenuButton;
 class OptionButton;
 class PopupMenu;
 class RichTextLabel;
@@ -186,9 +187,11 @@ class AIAssistantEditorPlugin : public EditorPlugin {
 	GDCLASS(AIAssistantEditorPlugin, EditorPlugin);
 
 	Button *toolbar_button = nullptr;
+	MenuButton *pack_button = nullptr;
 	AIAssistantDialog *dialog = nullptr;
 
 	void _toolbar_pressed();
+	void _pack_menu_pressed(int p_id);
 
 public:
 	virtual String get_plugin_name() const override { return "AIAssistant"; }

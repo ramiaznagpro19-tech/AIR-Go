@@ -29,6 +29,8 @@
 
 #include "ai_assistant.h"
 
+#include "airgo_player_pack_data.h"
+
 #include "core/config/project_settings.h"
 #include "core/input/input_event.h"
 #include "core/io/dir_access.h"
@@ -44,29 +46,103 @@
 #include "core/version.h"
 #include "editor/editor_interface.h"
 #include "editor/editor_node.h"
+#include "editor/editor_undo_redo_manager.h"
 #include "editor/file_system/editor_file_system.h"
 #include "editor/file_system/editor_paths.h"
+#include "editor/gui/editor_toaster.h"
 #include "editor/run/editor_run_bar.h"
 #include "editor/script/script_editor_base.h"
 #include "editor/script/script_editor_plugin.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
+#include "scene/2d/node_2d.h"
+#include "scene/3d/node_3d.h"
 #include "scene/gui/box_container.h"
 #include "scene/gui/button.h"
 #include "scene/gui/check_box.h"
 #include "scene/gui/item_list.h"
 #include "scene/gui/label.h"
 #include "scene/gui/line_edit.h"
+#include "scene/gui/menu_button.h"
 #include "scene/gui/option_button.h"
 #include "scene/gui/popup_menu.h"
 #include "scene/gui/rich_text_label.h"
 #include "scene/gui/split_container.h"
 #include "scene/gui/text_edit.h"
 #include "scene/main/http_request.h"
+#include "scene/resources/packed_scene.h"
 #include "scene/scene_string_names.h"
 
 static const int MAX_AGENT_STEPS = 30;
 static const int MAX_TOOL_OUTPUT = 60000;
+
+/////////////////////////////////////////////////////////////////////////////
+// Player pack: invisible 3D/2D player (walk, run, crouch, jump; keyboard, mouse, gamepad and touch).
+
+static const char *AIRGO_PACK_DIR = "res://airgo_player";
+
+// Writes the pack files that don't exist yet (never overwrites the user's edits).
+static void _airgo_install_player_pack() {
+	DirAccess::make_dir_recursive_absolute(AIRGO_PACK_DIR);
+	Vector<String> written;
+	for (int i = 0; AIRGO_PLAYER_PACK_FILES[i].name; i++) {
+		String path = String(AIRGO_PACK_DIR).path_join(AIRGO_PLAYER_PACK_FILES[i].name);
+		if (FileAccess::exists(path)) {
+			continue;
+		}
+		Ref<FileAccess> f = FileAccess::open(path, FileAccess::WRITE);
+		if (f.is_valid()) {
+			f->store_string(String::utf8(AIRGO_PLAYER_PACK_FILES[i].content));
+			written.push_back(path);
+		}
+	}
+	EditorFileSystem *efs = EditorFileSystem::get_singleton();
+	if (efs && !written.is_empty()) {
+		efs->update_files(written);
+	}
+}
+
+static String _airgo_open_demo(bool p_3d) {
+	String demo = String(AIRGO_PACK_DIR).path_join(p_3d ? "demo_3d.tscn" : "demo_2d.tscn");
+	if (String(GLOBAL_GET("application/run/main_scene")).is_empty()) {
+		ProjectSettings::get_singleton()->set_setting("application/run/main_scene", demo);
+		ProjectSettings::get_singleton()->save();
+	}
+	EditorInterface::get_singleton()->open_scene_from_path(demo);
+	return "OK: opened demo scene " + demo + " (floor, a block to jump on and a low ceiling to crouch under, with the invisible player). Press Play to test.";
+}
+
+// Adds the invisible player to the edited scene, or opens a ready-made demo scene if there is no suitable scene.
+static String _airgo_add_invisible_player(bool p_3d, bool p_force_demo) {
+	_airgo_install_player_pack();
+	Node *root = EditorNode::get_singleton()->get_edited_scene();
+	bool suitable = root && (p_3d ? Object::cast_to<Node3D>(root) != nullptr : Object::cast_to<Node2D>(root) != nullptr);
+	if (p_force_demo || !suitable) {
+		return _airgo_open_demo(p_3d);
+	}
+
+	String path = String(AIRGO_PACK_DIR).path_join(p_3d ? "player_3d.tscn" : "player_2d.tscn");
+	Ref<PackedScene> ps = ResourceLoader::load(path, "PackedScene");
+	if (ps.is_null()) {
+		return "ERROR: cannot load " + path;
+	}
+	Node *inst = ps->instantiate(PackedScene::GEN_EDIT_STATE_INSTANCE);
+	if (!inst) {
+		return "ERROR: cannot instantiate " + path;
+	}
+	if (Node3D *n3 = Object::cast_to<Node3D>(inst)) {
+		n3->set_position(Vector3(0, 1, 0));
+	}
+
+	EditorUndoRedoManager *ur = EditorUndoRedoManager::get_singleton();
+	ur->create_action(p_3d ? String("Ajouter joueur invisible 3D") : String("Ajouter joueur invisible 2D"));
+	ur->add_do_method(root, "add_child", inst, true);
+	ur->add_do_method(inst, "set_owner", root);
+	ur->add_do_reference(inst);
+	ur->add_undo_method(root, "remove_child", inst);
+	ur->commit_action();
+	return "OK: added " + String(inst->get_name()) + " (" + path + ") to the current scene " + root->get_scene_file_path() + ". The scene needs a floor (a StaticBody with a collision shape) under the player. Save the scene, then press Play.";
+}
 
 /////////////////////////////////////////////////////////////////////////////
 // Providers & settings.
@@ -114,6 +190,11 @@ void AIAssistantDialog::_init_providers() {
 			"https://api.deepseek.com/models",
 			"deepseek-chat",
 			"https://platform.deepseek.com/api_keys", FORMAT_OPENAI);
+	add("groq", "Groq",
+			"https://api.groq.com/openai/v1/chat/completions",
+			"https://api.groq.com/openai/v1/models",
+			"llama-3.3-70b-versatile",
+			"https://console.groq.com/keys", FORMAT_OPENAI);
 	add("openrouter", "OpenRouter",
 			"https://openrouter.ai/api/v1/chat/completions",
 			"https://openrouter.ai/api/v1/models",
@@ -290,6 +371,16 @@ Array AIAssistantDialog::_tool_definitions() const {
 	tools.push_back(_make_tool("set_project_setting", "Change a project setting (stored in project.godot). Never edit project.godot with write_file: always use this tool.", props, req));
 
 	props = Dictionary();
+	props["dimension"] = _str_prop("\"3d\" (first-person) or \"2d\" (side-view platformer).");
+	Dictionary demo_prop;
+	demo_prop["type"] = "boolean";
+	demo_prop["description"] = "true to open a ready-made demo scene (floor + obstacles + player) instead of adding the player to the current scene.";
+	props["demo"] = demo_prop;
+	req = Array();
+	req.push_back("dimension");
+	tools.push_back(_make_tool("add_invisible_player", "Install the AIR Go player pack (res://airgo_player/) and add an invisible player that can walk, run, crouch and jump (keyboard/mouse/gamepad on PC, touch controls on phones). Adds it to the edited scene when it fits, otherwise opens a demo scene.", props, req));
+
+	props = Dictionary();
 	props["path"] = _str_prop("Scene, script or resource path to open in the editor.");
 	req = Array();
 	req.push_back("path");
@@ -316,7 +407,8 @@ String AIAssistantDialog::_system_prompt() const {
 		p += "You have tools that give you full access to the user's currently open project: you can inspect it, create, modify, move and delete any file, open files in the editor and run the project. ";
 		p += "When the user asks you to build or change something, do it yourself with the tools instead of only explaining: first inspect the relevant files, then write complete, working files. ";
 		p += "Always write the whole file content with write_file (no placeholders or partial snippets). Keep .tscn files valid (correct load_steps, ext_resource/sub_resource ids and node parent paths). ";
-		p += "Set application/run/main_scene in project.godot when you create the first main scene. ";
+		p += "Set application/run/main_scene with set_project_setting when you create the first main scene. ";
+		p += "When the user wants a player/character controller (walk, run, crouch, jump), use add_invisible_player (pack in res://airgo_player/, input actions move_left/move_right/move_forward/move_back/jump/run/crouch) and build on it. ";
 		p += "When you are done, briefly summarize what you changed.";
 	} else {
 		p += "You are in read-only mode: you can inspect the project with the tools but you must not modify it; give instructions and code to the user instead.";
@@ -1035,7 +1127,7 @@ String AIAssistantDialog::_normalize_path(const String &p_path, bool &r_ok) {
 }
 
 String AIAssistantDialog::_run_tool(const String &p_name, const Dictionary &p_args) {
-	static const char *write_tools[] = { "write_file", "delete_file", "move_file", "make_directory", "set_project_setting", nullptr };
+	static const char *write_tools[] = { "write_file", "delete_file", "move_file", "make_directory", "set_project_setting", "add_invisible_player", nullptr };
 	for (int i = 0; write_tools[i]; i++) {
 		if (p_name == write_tools[i] && !allow_edit_check->is_pressed()) {
 			return "ERROR: the user disabled project modifications (read-only mode).";
@@ -1064,6 +1156,11 @@ String AIAssistantDialog::_run_tool(const String &p_name, const Dictionary &p_ar
 		return _tool_run_project(p_args);
 	} else if (p_name == "set_project_setting") {
 		return _tool_set_project_setting(p_args);
+	} else if (p_name == "add_invisible_player") {
+		String dim = String(p_args.get("dimension", "3d")).to_lower();
+		String result = _airgo_add_invisible_player(!dim.contains("2"), bool(p_args.get("demo", false)));
+		_mark_changed(String(AIRGO_PACK_DIR).path_join("player_3d.gd"));
+		return result;
 	}
 	return "ERROR: unknown tool '" + p_name + "'.";
 }
@@ -1627,14 +1724,41 @@ void AIAssistantEditorPlugin::_toolbar_pressed() {
 	dialog->open();
 }
 
+void AIAssistantEditorPlugin::_pack_menu_pressed(int p_id) {
+	String msg = _airgo_add_invisible_player(p_id == 0 || p_id == 2, p_id >= 2);
+	bool ok = msg.begins_with("OK");
+	String fr;
+	if (!ok) {
+		fr = "Pack Joueur : " + msg;
+	} else if (msg.contains("demo scene")) {
+		fr = "Scène de démo ouverte avec le joueur invisible. Appuie sur Play pour tester.";
+	} else {
+		fr = "Joueur invisible ajouté à la scène. Il lui faut un sol (StaticBody + collision). Enregistre puis appuie sur Play.";
+	}
+	EditorToaster::get_singleton()->popup_str(fr, ok ? EditorToaster::SEVERITY_INFO : EditorToaster::SEVERITY_ERROR);
+}
+
 AIAssistantEditorPlugin::AIAssistantEditorPlugin() {
 	dialog = memnew(AIAssistantDialog);
 	EditorNode::get_singleton()->get_gui_base()->add_child(dialog);
 
 	toolbar_button = memnew(Button);
 	toolbar_button->set_text("API AI");
-	toolbar_button->set_tooltip_text("Assistant IA connecté (NVIDIA, Google AI Studio, OpenAI, Claude, Mistral, DeepSeek, OpenRouter) avec accès au projet ouvert.");
+	toolbar_button->set_tooltip_text("Assistant IA connecté (NVIDIA, Google AI Studio, OpenAI, Claude, Mistral, DeepSeek, Groq, OpenRouter) avec accès au projet ouvert.");
 	toolbar_button->set_focus_mode(Control::FOCUS_NONE);
 	toolbar_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantEditorPlugin::_toolbar_pressed));
 	add_control_to_container(CONTAINER_TOOLBAR, toolbar_button);
+
+	pack_button = memnew(MenuButton);
+	pack_button->set_text("Pack Joueur");
+	pack_button->set_flat(false);
+	pack_button->set_tooltip_text("Ajoute un joueur invisible qui marche, court, s'accroupit et saute (clavier/souris/manette sur PC, contrôles tactiles sur téléphone).");
+	PopupMenu *pm = pack_button->get_popup();
+	pm->add_item("Ajouter un joueur invisible 3D à la scène", 0);
+	pm->add_item("Ajouter un joueur invisible 2D à la scène", 1);
+	pm->add_separator();
+	pm->add_item("Ouvrir une scène de démo 3D", 2);
+	pm->add_item("Ouvrir une scène de démo 2D", 3);
+	pm->connect(SceneStringName(id_pressed), callable_mp(this, &AIAssistantEditorPlugin::_pack_menu_pressed));
+	add_control_to_container(CONTAINER_TOOLBAR, pack_button);
 }

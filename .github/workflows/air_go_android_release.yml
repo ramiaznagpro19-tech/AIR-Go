@@ -1,4 +1,4 @@
-name: 🚀 AIR Go Android APK
+name: 🚀 AIR Go – APK Android + EXE Windows
 on:
   push:
     branches: [air-go-stable]
@@ -8,13 +8,43 @@ permissions:
   contents: write
 
 concurrency:
-  group: air-go-android-${{ github.ref_name }}
+  group: air-go-release-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
+  check-player-pack:
+    runs-on: ubuntu-24.04
+    name: Vérification du Pack Joueur (3D + 2D)
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Embedded pack data is up to date
+        run: |
+          python3 editor/ai/player_pack/make_header.py
+          git diff --exit-code editor/ai/airgo_player_pack_data.h
+
+      - name: Run the pack tests with Godot 4.7.2 (same engine base as AIR Go)
+        run: |
+          curl -fL -o godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          GODOT=./Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p /tmp/packtest/airgo_player
+          cp .github/airgo/packtest/* /tmp/packtest/
+          cp editor/ai/player_pack/*.gd editor/ai/player_pack/*.tscn /tmp/packtest/airgo_player/
+          $GODOT --headless --path /tmp/packtest --import 2>&1 | tee import.log || true
+          set +e
+          $GODOT --headless --path /tmp/packtest -s res://test_pack.gd 2>&1 | tee test.log
+          STATUS=${PIPESTATUS[0]}
+          set -e
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|Invalid call|Invalid access" test.log import.log; then echo "::error::Script errors in the player pack"; exit 1; fi
+          grep -q "RESULT: OK" test.log || { echo "::error::Player pack tests failed"; exit 1; }
+          exit $STATUS
+
   build-apk:
     runs-on: ubuntu-24.04
-    name: AIR Go Editor APK (arm64)
+    name: AIR Go – APK Android (arm64)
     timeout-minutes: 180
     steps:
       - name: Checkout
@@ -53,9 +83,8 @@ jobs:
       - name: Generate AIR Go editor APK
         run: |
           cd platform/android/java
-          ./gradlew :editor:assembleAndroidRelease
+          ./gradlew :editor:assembleAndroidRelease || (sleep 60 && ./gradlew :editor:assembleAndroidRelease)
           cd ../../..
-          find platform/android/java/editor/build/outputs/apk -name '*.apk' -exec ls -l {} \;
           mkdir -p dist
           APK=$(find platform/android/java/editor/build/outputs/apk/android/release -name '*.apk' | head -n 1)
           test -n "$APK"
@@ -68,15 +97,136 @@ jobs:
         with:
           name: AIR-Go-android-apk
           path: dist/*.apk
-          retention-days: 60
+          retention-days: 30
+
+  build-exe:
+    runs-on: windows-latest
+    name: AIR Go – EXE Windows (x86_64)
+    timeout-minutes: 180
+    env:
+      SCONS_CACHE_MSVC_CONFIG: true
+      PYTHONIOENCODING: utf8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Restore build cache
+        uses: ./.github/actions/godot-cache-restore
+        with:
+          cache-name: air-go-windows-editor
+        continue-on-error: true
+
+      - name: Setup Python and SCons
+        uses: ./.github/actions/godot-deps
+
+      - name: Download Direct3D 12 SDK components
+        shell: sh
+        id: d3d12-sdk
+        run: |
+          if python ./misc/scripts/install_d3d12_sdk_windows.py; then
+            echo "D3D12_ENABLED=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "D3D12_ENABLED=no" >> "$GITHUB_OUTPUT"
+          fi
+        continue-on-error: true
+
+      - name: Download pre-built ANGLE
+        shell: sh
+        id: angle-sdk
+        run: |
+          if python ./misc/scripts/install_angle.py; then
+            echo "ANGLE_ENABLED=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "ANGLE_ENABLED=no" >> "$GITHUB_OUTPUT"
+          fi
+        continue-on-error: true
+
+      - name: Download WinRT components
+        shell: sh
+        run: python ./misc/scripts/install_winrt.py
+        continue-on-error: true
+
+      - name: Download pre-built AccessKit
+        shell: sh
+        id: accesskit-sdk
+        run: |
+          if python ./misc/scripts/install_accesskit.py; then
+            echo "ACCESSKIT_ENABLED=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "ACCESSKIT_ENABLED=no" >> "$GITHUB_OUTPUT"
+          fi
+        continue-on-error: true
+
+      - name: Compilation
+        uses: ./.github/actions/godot-build
+        with:
+          scons-flags: production=yes module_text_server_fb_enabled=yes d3d12=${{ steps.d3d12-sdk.outputs.D3D12_ENABLED }} accesskit=${{ steps.accesskit-sdk.outputs.ACCESSKIT_ENABLED }} angle=${{ steps.angle-sdk.outputs.ANGLE_ENABLED }}
+          platform: windows
+          target: editor
+
+      - name: Save build cache
+        uses: ./.github/actions/godot-cache-save
+        with:
+          cache-name: air-go-windows-editor
+        continue-on-error: true
+
+      - name: Package AIR Go for Windows
+        shell: pwsh
+        run: |
+          Get-ChildItem bin
+          New-Item -ItemType Directory -Force -Path dist/AIR-Go | Out-Null
+          Copy-Item bin/godot.windows.editor.x86_64.exe dist/AIR-Go/AIR-Go.exe
+          if (Test-Path bin/godot.windows.editor.x86_64.console.exe) { Copy-Item bin/godot.windows.editor.x86_64.console.exe dist/AIR-Go/AIR-Go.console.exe }
+          Get-ChildItem bin -Filter *.dll | ForEach-Object { Copy-Item $_.FullName dist/AIR-Go/ }
+          Get-ChildItem dist/AIR-Go
+
+      - name: Check the EXE (version + player pack tests with AIR Go itself)
+        shell: bash
+        run: |
+          EXE=dist/AIR-Go/AIR-Go.console.exe
+          [ -f "$EXE" ] || EXE=dist/AIR-Go/AIR-Go.exe
+          "$EXE" --version
+          mkdir -p packtest/airgo_player
+          cp .github/airgo/packtest/* packtest/
+          cp editor/ai/player_pack/*.gd editor/ai/player_pack/*.tscn packtest/airgo_player/
+          "$EXE" --headless --path packtest --import > import.log 2>&1 || true
+          "$EXE" --headless --path packtest -s res://test_pack.gd > test.log 2>&1 || true
+          cat test.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" test.log; then exit 1; fi
+          grep -q "RESULT: OK" test.log
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path dist/AIR-Go -DestinationPath dist/AIR-Go-windows-x86_64.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIR-Go-windows-exe
+          path: dist/AIR-Go-windows-x86_64.zip
+          retention-days: 30
+
+  publish:
+    needs: [check-player-pack, build-apk, build-exe]
+    runs-on: ubuntu-24.04
+    name: Publication (APK + EXE)
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          ls -l out
           TAG="air-go-4.7.2-build-${{ github.run_number }}"
-          gh release create "$TAG" dist/AIR-Go-android-arm64.apk \
+          gh release create "$TAG" out/AIR-Go-android-arm64.apk out/AIR-Go-windows-x86_64.zip \
             --repo "${{ github.repository }}" \
-            --title "AIR Go (base stable 4.7.2) – Android APK (build ${{ github.run_number }})" \
-            --notes "APK de l'éditeur AIR Go pour Android (arm64). Commit ${{ github.sha }}." \
+            --target "${{ github.sha }}" \
+            --title "AIR Go (base stable 4.7.2) – APK Android + EXE Windows (build ${{ github.run_number }})" \
+            --notes "AIR Go pour Android (APK arm64) et Windows (EXE x86_64, dans le zip). Pack Joueur vérifié automatiquement (3D + 2D). Commit ${{ github.sha }}." \
             --latest
