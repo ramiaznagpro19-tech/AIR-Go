@@ -104,42 +104,26 @@ namespace Godot
         }
 #pragma warning restore IDE1006
 
-        // StackTrace.GetFrames() doesn't filter out hidden frames, only ToString() does.
-        private static bool IsHiddenFromStackTrace(MethodBase method)
+        internal static unsafe StackFrame? GetCurrentStackFrame(int skipFrames = 0)
         {
-            if (method.IsDefined(typeof(StackTraceHiddenAttribute), inherit: false))
-                return true;
-
-            Type? declaringType = method.DeclaringType;
-            return declaringType is not null && declaringType.IsDefined(typeof(StackTraceHiddenAttribute), inherit: false);
-        }
-
-        [StackTraceHidden]
-        internal static StackFrame? GetCurrentStackFrame()
-        {
-            var stackTrace = new StackTrace(fNeedFileInfo: true);
-
-            foreach (StackFrame frame in stackTrace.GetFrames())
-            {
-                MethodBase? method = frame.GetMethod();
-                if (method is null || IsHiddenFromStackTrace(method))
-                    continue;
-
-                return frame;
-            }
-
-            return null;
+            // We skip 2 frames:
+            // The first skipped frame is the current method.
+            // The second skipped frame is a method in NativeInterop.NativeFuncs.
+            var stackTrace = new StackTrace(skipFrames: 2 + skipFrames, fNeedFileInfo: true);
+            return stackTrace.GetFrame(0);
         }
 
         [UnmanagedCallersOnly]
-        [StackTraceHidden]
         internal static unsafe void GetCurrentStackInfo(void* destVector)
         {
             try
             {
                 var vector = (godot_stack_info_vector*)destVector;
 
-                var stackTrace = new StackTrace(fNeedFileInfo: true);
+                // We skip 2 frames:
+                // The first skipped frame is the current method.
+                // The second skipped frame is a method in NativeInterop.NativeFuncs.
+                var stackTrace = new StackTrace(skipFrames: 2, fNeedFileInfo: true);
                 int frameCount = stackTrace.FrameCount;
 
                 if (frameCount == 0)
@@ -152,7 +136,7 @@ namespace Godot
                 {
                     var method = frame.GetMethod();
 
-                    if (method is not null && IsHiddenFromStackTrace(method))
+                    if (method is MethodInfo methodInfo && methodInfo.IsDefined(typeof(StackTraceHiddenAttribute)))
                     {
                         // Skip methods marked hidden from the stack trace.
                         continue;

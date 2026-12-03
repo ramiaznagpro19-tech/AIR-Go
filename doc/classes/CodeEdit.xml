@@ -6,7 +6,6 @@
 	<description>
 		CodeEdit is a specialized [TextEdit] designed for editing plain text code files. It has many features commonly found in code editors such as line numbers, line folding, code completion, indent management, and string/comment management.
 		[b]Note:[/b] Regardless of locale, [CodeEdit] will by default always use left-to-right text direction to correctly display source code.
-		[note]Being a subclass of [TextEdit], line and column numbers are [i]zero-based[/i], like elements of an array. For example, the first line of text can be retrieved by [code]get_line(0)[/code], the second line by [code]get_line(1)[/code], and so on.[/note]
 	</description>
 	<tutorials>
 	</tutorials>
@@ -648,7 +647,7 @@
 			Marks the option as a function.
 		</constant>
 		<constant name="KIND_SIGNAL" value="2" enum="CodeCompletionKind">
-			Marks the option as a Godot signal.
+			Marks the option as an AIR Go signal.
 		</constant>
 		<constant name="KIND_VARIABLE" value="3" enum="CodeCompletionKind">
 			Marks the option as a variable.
@@ -663,7 +662,7 @@
 			Marks the option as a constant.
 		</constant>
 		<constant name="KIND_NODE_PATH" value="7" enum="CodeCompletionKind">
-			Marks the option as a Godot node path.
+			Marks the option as an AIR Go node path.
 		</constant>
 		<constant name="KIND_FILE_PATH" value="8" enum="CodeCompletionKind">
 			Marks the option as a file path.

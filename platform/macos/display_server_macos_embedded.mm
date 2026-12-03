@@ -192,14 +192,7 @@ DisplayServerMacOSEmbedded::DisplayServerMacOSEmbedded(const String &p_rendering
 #if defined(RD_ENABLED)
 	if (rendering_context) {
 		rendering_device = memnew(RenderingDevice);
-		if (rendering_device->initialize(rendering_context, DisplayServerEnums::MAIN_WINDOW_ID) != OK) {
-			memdelete(rendering_device);
-			rendering_device = nullptr;
-			memdelete(rendering_context);
-			rendering_context = nullptr;
-			r_error = ERR_UNAVAILABLE;
-			return;
-		}
+		rendering_device->initialize(rendering_context, DisplayServerEnums::MAIN_WINDOW_ID);
 		rendering_device->screen_create(DisplayServerEnums::MAIN_WINDOW_ID);
 
 		RendererCompositorRD::make_current();
@@ -420,7 +413,7 @@ bool DisplayServerMacOSEmbedded::has_feature(DisplayServerEnums::Feature p_featu
 		case DisplayServerEnums::FEATURE_CUSTOM_CURSOR_SHAPE:
 			// case DisplayServerEnums::FEATURE_HIDPI:
 			// case DisplayServerEnums::FEATURE_ICON:
-		case DisplayServerEnums::FEATURE_MOUSE:
+			// case DisplayServerEnums::FEATURE_MOUSE:
 		case DisplayServerEnums::FEATURE_HDR_OUTPUT:
 		case DisplayServerEnums::FEATURE_MOUSE_WARP:
 			// case DisplayServerEnums::FEATURE_NATIVE_DIALOG:
@@ -432,7 +425,6 @@ bool DisplayServerMacOSEmbedded::has_feature(DisplayServerEnums::Feature p_featu
 			// case DisplayServerEnums::FEATURE_VIRTUAL_KEYBOARD:
 		case DisplayServerEnums::FEATURE_TEXT_TO_SPEECH:
 			// case DisplayServerEnums::FEATURE_TOUCHSCREEN:
-		case DisplayServerEnums::FEATURE_EMBEDDED:
 			return true;
 		default:
 			return false;
@@ -724,8 +716,13 @@ void DisplayServerMacOSEmbedded::window_get_edr_values(DisplayServerEnums::Windo
 		*v = val; \
 	}
 
-	SET_VAL(r_max_potential_edr_value, state.screen_max_edr);
-	SET_VAL(r_max_edr_value, state.screen_max_potential_edr);
+	if (@available(macOS 10.15, *)) {
+		SET_VAL(r_max_potential_edr_value, state.screen_max_edr);
+		SET_VAL(r_max_edr_value, state.screen_max_potential_edr);
+	} else {
+		SET_VAL(r_max_potential_edr_value, 1.0);
+		SET_VAL(r_max_edr_value, 1.0);
+	}
 
 #undef SET_VAL
 }

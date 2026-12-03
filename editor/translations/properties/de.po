@@ -113,7 +113,7 @@
 # linesgamer <linesgamer202@gmail.com>, 2025.
 # Timeo Buergler <buergler.timeo@gmail.com>, 2025.
 # gebirgsbaerbel <reichart.barbara@gmail.com>, 2025.
-# IDontPutRealNames <scriptoblox@gmail.com>, 2025, 2026.
+# IDontPutRealNames <scriptoblox@gmail.com>, 2025.
 # Albert Sobral <albertsobral610@gmail.com>, 2025.
 # clride <david.g.schilcher@gmail.com>, 2025.
 # Maximilian Wey <wey.maximilian@gmail.com>, 2026.
@@ -122,21 +122,13 @@
 # Mika Kreis <atten0007@gmail.com>, 2026.
 # Dirk Schiller <email.schiller@gmail.com>, 2026.
 # Elia Nitsche <egnrse@gmail.com>, 2026.
-# VfBFan <vfbfan@users.noreply.hosted.weblate.org>, 2026.
-# Jan <lol.u.rofl@gmail.com>, 2026.
-# semajavoye <semaja.voye5_8@gmx.de>, 2026.
-# Kona <konathecomposer@gmail.com>, 2026.
-# plutoniumnerd <plutoniumnerd2763@gmail.com>, 2026.
-# Simon Döhl <simon.doehl@googlemail.com>, 2026.
-# Mika Kreis <atten0007@users.noreply.hosted.weblate.org>, 2026.
-# Tomek <kobewi@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine properties\n"
+"Project-Id-Version: AIR Go properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-19 22:46+0000\n"
-"Last-Translator: Tomek <kobewi@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-05-26 03:27+0000\n"
+"Last-Translator: Elia Nitsche <egnrse@gmail.com>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/godot-engine/godot-"
 "properties/de/>\n"
 "Language: de\n"
@@ -144,7 +136,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.6.dev0\n"
 
 msgid "Application"
 msgstr "Anwendung"
@@ -218,9 +210,6 @@ msgstr "Barrierefreiheit-Unterstützung"
 msgid "Updates per Second"
 msgstr "Aktualisierungen pro Sekunde"
 
-msgid "Accessibility Driver"
-msgstr "Barrierefreiheits-Treiber"
-
 msgid "Display"
 msgstr "Anzeige"
 
@@ -275,20 +264,11 @@ msgstr "Minimieren deaktiviert"
 msgid "Maximize Disabled"
 msgstr "Maximieren deaktiviert"
 
-msgid "Enable Toggle Fullscreen Shortcut"
-msgstr "Tastenkürzel für Vollbildmodus umschalten aktivieren"
-
 msgid "Window Width Override"
 msgstr "Fensterbreite überschreiben"
 
 msgid "Window Height Override"
 msgstr "Fensterhöhe überschreiben"
-
-msgid "HDR"
-msgstr "HDR"
-
-msgid "Request HDR Output"
-msgstr "HDR-Ausgabe anfordern"
 
 msgid "Energy Saving"
 msgstr "Energiesparen"
@@ -302,9 +282,6 @@ msgstr "Animation"
 msgid "Warnings"
 msgstr "Warnungen"
 
-msgid "Check Invalid Skeleton Modifier Node Paths"
-msgstr "Ungültige Skeleton-Modifikator-Nodes-Pfade prüfen"
-
 msgid "Check Invalid Track Paths"
 msgstr "Ungültige Trackpfade prüfen"
 
@@ -315,7 +292,7 @@ msgid "Compatibility"
 msgstr "Kompatibilität"
 
 msgid "Default Parent Skeleton in Mesh Instance 3D"
-msgstr "Default-Parent-Skelett in Mesh-Instanz-3D"
+msgstr "Standart Elternteil-Skelett im Netz-Beispiel 3D"
 
 msgid "Audio"
 msgstr "Audio"
@@ -326,9 +303,6 @@ msgstr "Busse"
 msgid "Default Bus Layout"
 msgstr "Default-Bus-Layout"
 
-msgid "GUI Theme Bus"
-msgstr "GUI-Theme-Bus"
-
 msgid "Default Playback Type"
 msgstr "Standardwiedergabetyp"
 
@@ -336,16 +310,16 @@ msgid "Text to Speech"
 msgstr "Text-zu-Sprache"
 
 msgid "2D Panning Strength"
-msgstr "2D-Panning-Stärke"
+msgstr "Stärke des 2D-Panning"
 
 msgid "3D Panning Strength"
-msgstr "3D-Panning-Stärke"
+msgstr "Stärke des 3D-Panning"
 
 msgid "iOS"
 msgstr "iOS"
 
 msgid "Session Category"
-msgstr "Sitzungskategorie"
+msgstr "Session-Kategorie"
 
 msgid "Mix with Others"
 msgstr "Mit anderen mischen"
@@ -357,7 +331,7 @@ msgid "Embed Subwindows"
 msgstr "Unterfenster einbetten"
 
 msgid "Frame Pacing"
-msgstr "Frame Pacing"
+msgstr "Frame-Taktung"
 
 msgid "Android"
 msgstr "Android"
@@ -366,7 +340,7 @@ msgid "Enable Frame Pacing"
 msgstr "Frame Pacing aktivieren"
 
 msgid "Swappy Mode"
-msgstr "Swappy-Modus"
+msgstr "Swappy Modus"
 
 msgid "Physics"
 msgstr "Physik"
@@ -405,10 +379,10 @@ msgid "Max Functions"
 msgstr "Maximale Funktionen"
 
 msgid "Max Timestamp Query Elements"
-msgstr "Max. Zeitstempel der abgefragten Elemente"
+msgstr "Maximal geclusterte Elemente"
 
 msgid "Compression"
-msgstr "Komprimierung"
+msgstr "Kompression"
 
 msgid "Formats"
 msgstr "Formate"
@@ -423,7 +397,7 @@ msgid "Compression Level"
 msgstr "Komprimierungsgrad"
 
 msgid "Window Log Size"
-msgstr "Fenster-Protokollgröße"
+msgstr "Long Distance Matching Fenstergröße"
 
 msgid "Zlib"
 msgstr "Zlib"
@@ -441,10 +415,10 @@ msgid "Rendering"
 msgstr "Rendern"
 
 msgid "Occlusion Culling"
-msgstr "Occlusion-Culling"
+msgstr "Occlusion Culling"
 
 msgid "BVH Build Quality"
-msgstr "BVH-Build-Qualität"
+msgstr "BVH Build-Qualität"
 
 msgid "Jitter Projection"
 msgstr "Jitter-Projektion"
@@ -476,14 +450,11 @@ msgstr "Tooltip-Verzögerung (Sek.)"
 msgid "Common"
 msgstr "Allgemein"
 
-msgid "Drag Threshold"
-msgstr "Verschiebungs-Schwellenwert"
-
 msgid "Snap Controls to Pixels"
 msgstr "Control-Vectices auf Pixeln einrasten"
 
 msgid "Show Focus State on Pointer Event"
-msgstr "Fokussierten Zustand bei Zeigerereignis anzeigen"
+msgstr "Zeige fokussierten Zustand auf Zeiger Event"
 
 msgid "Fonts"
 msgstr "Schriftarten"
@@ -555,10 +526,10 @@ msgid "Canvas Textures"
 msgstr "Canvas-Texturen"
 
 msgid "Default Texture Filter"
-msgstr "Default-Texturfilter"
+msgstr "Default-Textur-Filter"
 
 msgid "Default Texture Repeat"
-msgstr "Default-Texturwiederholung"
+msgstr "Default-Textur-Wiederholung"
 
 msgid "Collada"
 msgstr "Collada"
@@ -582,13 +553,10 @@ msgid "Rotary Input Scroll Axis"
 msgstr "Scrollachse der Dreheingabe"
 
 msgid "Override Volume Buttons"
-msgstr "Lautstärketasten überschreiben"
+msgstr "Überschreibe Lautstärke Knöpfe"
 
 msgid "Disable Scroll Deadzone"
-msgstr "Scroll-Totzone deaktivieren"
-
-msgid "Windows"
-msgstr "Fenster"
+msgstr "deaktiviere Scroll-Totzone"
 
 msgid "Navigation"
 msgstr "Navigation"
@@ -633,13 +601,13 @@ msgid "Baking Use High Priority Threads"
 msgstr "Backen benutzt mehrere Threads mit hoher Priorität"
 
 msgid "NavMesh Edge Merge Errors"
-msgstr "NavMesh-Rand-Zusammenführungsfehler"
+msgstr "NaviNetz Rand zusammenführen Fehler"
 
 msgid "NavMesh Cell Size Mismatch"
-msgstr "NavMesh-Zellengröße stimmen nicht überein"
+msgstr "NavMesh Cellen Grösen stimmen nich überein"
 
 msgid "Editor Overrides"
-msgstr "Editor-Überschreibungen"
+msgstr "Editor Überschreibungen"
 
 msgid "Low Processor Usage Mode"
 msgstr "Prozessorenergiesparmodus"
@@ -654,13 +622,13 @@ msgid "Print Error Messages"
 msgstr "Fehlermeldungen ausgeben"
 
 msgid "Print to stdout"
-msgstr "In stdout ausgeben"
+msgstr "Schreibe zum stdout"
 
 msgid "Physics Ticks per Second"
 msgstr "Physik-Ticks pro Sekunde"
 
 msgid "Max Physics Steps per Frame"
-msgstr "Max. Physik-Schritte pro Frame"
+msgstr "Max Physik-Schritte pro Frame"
 
 msgid "Max FPS"
 msgstr "Max. FPS"
@@ -683,9 +651,6 @@ msgstr "Maus durch Touch emulieren"
 msgid "Emulate Touch From Mouse"
 msgstr "Touch durch Maus emulieren"
 
-msgid "Ignore Joypad on Unfocused Application"
-msgstr "Joypad bei nicht fokussierter Anwendung ignorieren"
-
 msgid "Legacy Just Pressed Behavior"
 msgstr "Veraltetes „Gerade gedrückt“-Verhalten"
 
@@ -703,12 +668,6 @@ msgstr "Gyroskop aktivieren"
 
 msgid "Enable Magnetometer"
 msgstr "Magnetometer aktivieren"
-
-msgid "Enable Device Orientation"
-msgstr "Geräteausrichtung aktivieren"
-
-msgid "Joypads"
-msgstr "Joypads"
 
 msgid "Device"
 msgstr "Gerät"
@@ -806,9 +765,6 @@ msgstr "Index"
 msgid "Double Tap"
 msgstr "Doppeltippen"
 
-msgid "Long Press"
-msgstr "Langes Drücken"
-
 msgid "Action"
 msgstr "Aktion"
 
@@ -875,9 +831,6 @@ msgstr "Maximalgröße des Eingabepuffers"
 msgid "Output Buffer Max Size"
 msgstr "Maximalgröße des Ausgabepuffers"
 
-msgid "Stream Peer"
-msgstr "Stream-Peer"
-
 msgid "Resource"
 msgstr "Ressource"
 
@@ -906,7 +859,7 @@ msgid "Cell Size"
 msgstr "Zellengröße"
 
 msgid "Cell Shape"
-msgstr "Zellenform"
+msgstr "Zellen-Form"
 
 msgid "Jumping Enabled"
 msgstr "Springen aktiviert"
@@ -936,7 +889,7 @@ msgid "Message Queue"
 msgstr "Nachrichtenwarteschlange"
 
 msgid "Max Steps"
-msgstr "Max. Schritte"
+msgstr "Max Schritte"
 
 msgid "Network"
 msgstr "Netzwerk"
@@ -971,32 +924,8 @@ msgstr "Arbeiter-Pool"
 msgid "Low Priority Thread Ratio"
 msgstr "Verhältnis für Threads mit niedriger Priorität"
 
-msgid "Target"
-msgstr "Ziel"
-
-msgid "Original Index"
-msgstr "Original-Index"
-
-msgid "Start Offset"
-msgstr "Startversatz"
-
-msgid "Max Results"
-msgstr "Max. Ergebnisse"
-
-msgid "Subject"
-msgstr "Subjekt"
-
-msgid "Names"
-msgstr "Namen"
-
-msgid "Strings"
-msgstr "Strings"
-
 msgid "Locale"
 msgstr "Gebietsschema"
-
-msgid "Plural Rules Override"
-msgstr "Pluralregel-Überschreibung"
 
 msgid "Test"
 msgstr "Test"
@@ -1008,7 +937,7 @@ msgid "Pseudolocalization"
 msgstr "Pseudo-Lokalisierung"
 
 msgid "Use Pseudolocalization"
-msgstr "Pseudo-Lokalisierung verwenden"
+msgstr "Verwende Pseudo-Lokalisierung"
 
 msgid "Replace with Accents"
 msgstr "Mit Akzenten ersetzen"
@@ -1061,6 +990,9 @@ msgstr "Handle-Modus"
 msgid "Stream"
 msgstr "Stream"
 
+msgid "Start Offset"
+msgstr "Startversatz"
+
 msgid "End Offset"
 msgstr "Endversatz"
 
@@ -1082,9 +1014,6 @@ msgstr "Sync-Haltepunkte"
 msgid "Title"
 msgstr "Titel"
 
-msgid "Layout Key"
-msgstr "Layoutschlüssel"
-
 msgid "Global"
 msgstr "Global"
 
@@ -1095,25 +1024,13 @@ msgid "Closable"
 msgstr "Schließbar"
 
 msgid "Icon Name"
-msgstr "Iconname"
+msgstr "Symbolname"
 
 msgid "Dock Icon"
-msgstr "Dock-Icon"
-
-msgid "Force Show Icon"
-msgstr "Icon anzeigen erzwingen"
+msgstr "Dock-Symbol"
 
 msgid "Title Color"
 msgstr "Titelfarbe"
-
-msgid "Dock Shortcut"
-msgstr "Dock-Tastenkürzel"
-
-msgid "Default Slot"
-msgstr "Default-Slot"
-
-msgid "Available Layouts"
-msgstr "Verfügbare Layouts"
 
 msgid "Distraction Free Mode"
 msgstr "Ablenkungsfreier Modus"
@@ -1131,7 +1048,7 @@ msgid "Architectures"
 msgstr "Architekturen"
 
 msgid "App Store Team ID"
-msgstr "App-Store-Team-ID"
+msgstr "App Store Team ID"
 
 msgid "Export Method Debug"
 msgstr "Exportmethode Debug"
@@ -1149,10 +1066,7 @@ msgid "Provisioning Profile UUID Release"
 msgstr "Provisioning-Profil-UUID Release"
 
 msgid "Provisioning Profile Specifier Debug"
-msgstr "Provisionierungsprofil-Bezeichner Debug"
-
-msgid "Provisioning Profile Specifier Release"
-msgstr "Provisionierungsprofil-Bezeichner Release"
+msgstr "Provisionirungs-Profil Specifizierer Debug"
 
 msgid "Export Method Release"
 msgstr "Exportmethode Release"
@@ -1177,9 +1091,6 @@ msgstr "Nur Projekt exportieren"
 
 msgid "Delete Old Export Files Unconditionally"
 msgstr "Alte Exportdateien bedingungslos löschen"
-
-msgid "Modules"
-msgstr "Module"
 
 msgid "Camera"
 msgstr "Kamera"
@@ -1206,10 +1117,16 @@ msgid "Capabilities"
 msgstr "Fähigkeiten"
 
 msgid "Access Wi-Fi"
-msgstr "Auf WLAN zugreifen"
+msgstr "Zugriff auf WLAN"
+
+msgid "Performance Gaming Tier"
+msgstr "Performance Gaming-Stufe"
+
+msgid "Performance A 12"
+msgstr "Performance A 12"
 
 msgid "Shader Baker"
-msgstr "Shader-Baker"
+msgstr "Shader-Bäcker"
 
 msgid "Enabled"
 msgstr "Aktiviert"
@@ -1225,6 +1142,24 @@ msgstr "Zugreifbar über iTunes-Sharing"
 
 msgid "Privacy"
 msgstr "Privatsphäre"
+
+msgid "Camera Usage Description"
+msgstr "Kamera-Nutzungsbeschreibung"
+
+msgid "Camera Usage Description Localized"
+msgstr "Kamera-Nutzungsbeschreibung Lokalisierung"
+
+msgid "Microphone Usage Description"
+msgstr "Mikrofon-Nutzungsbeschreibung"
+
+msgid "Microphone Usage Description Localized"
+msgstr "Mikrofon-Nutzungsbeschreibung Lokalisierung"
+
+msgid "Photolibrary Usage Description"
+msgstr "Fotobibliothek-Nutzungsbeschreibung"
+
+msgid "Photolibrary Usage Description Localized"
+msgstr "Fotobibliothek-Nutzungsbeschreibung Lokalisierung"
 
 msgid "Tracking Enabled"
 msgstr "Tracking aktiviert"
@@ -1246,9 +1181,6 @@ msgstr "Icon 1024×1024 gefärbt"
 
 msgid "Export Console Wrapper"
 msgstr "Konsolenwrapper exportieren"
-
-msgid "Export Debug Symbols"
-msgstr "Debug-Symbole exportieren"
 
 msgid "Binary Format"
 msgstr "Binärformat"
@@ -1277,42 +1209,11 @@ msgstr "Nur Lesezugriff"
 msgid "Flat"
 msgstr "Flach"
 
-msgid "Control State"
-msgstr "Steuerstatus"
-
 msgid "Hide Slider"
 msgstr "Regler ausblenden"
 
 msgid "Editing Integer"
 msgstr "Integer bearbeiten"
-
-msgid "Deferred Drag Mode"
-msgstr "Modus „Verzögertes Ziehen“"
-
-msgid "Font Uneditable Color"
-msgstr "Schriftfarbe nicht bearbeitbar"
-
-msgid "Font"
-msgstr "Schriftart"
-
-msgid "Font Size"
-msgstr "Schriftgröße"
-
-msgctxt "Ordinary"
-msgid "Normal"
-msgstr "Normal"
-
-msgid "Focus"
-msgstr "Fokus"
-
-msgid "Updown"
-msgstr "Hochrunter"
-
-msgid "Grabber Highlight"
-msgstr "Greifer-Hervorhebung"
-
-msgid "Grabber"
-msgstr "Greifer"
 
 msgid "Zoom"
 msgstr "Zoom"
@@ -1387,7 +1288,7 @@ msgid "Generate Tangents"
 msgstr "Tangenten generieren"
 
 msgid "Generate LODs"
-msgstr "LODs generieren"
+msgstr "Generiere LODs"
 
 msgid "Generate Shadow Mesh"
 msgstr "Schatten-Mesh erzeugen"
@@ -1405,7 +1306,7 @@ msgid "Offset Mesh"
 msgstr "Mesh verschieben"
 
 msgid "Force Disable Mesh Compression"
-msgstr "Mesh-Komprimierung deaktivert erzwingen"
+msgstr "Mesh-Kompression deaktivert erzwingen"
 
 msgid "Node"
 msgstr "Node"
@@ -1435,7 +1336,7 @@ msgid "Shape Type"
 msgstr "Shape-Typ"
 
 msgid "Physics Material Override"
-msgstr "Physik-Materialüberschreibung"
+msgstr "Physik-Material-Überschreibung"
 
 msgid "Layer"
 msgstr "Ebene"
@@ -1564,7 +1465,7 @@ msgid "Max Velocity Error"
 msgstr "Max. Geschwindigkeitsfehler"
 
 msgid "Max Angular Error"
-msgstr "Max. Winkelfehler"
+msgstr "Max Winkelfehler"
 
 msgid "Max Precision Error"
 msgstr "Max. Präzisionsfehler"
@@ -1608,18 +1509,6 @@ msgstr "Root-Skript"
 msgid "Mesh Library"
 msgstr "Mesh-Bibliothek"
 
-msgid "Use Node Names as Mesh Names"
-msgstr "Node-Namen als Mesh-Namen verwenden"
-
-msgid "Create Categories From Hierarchy"
-msgstr "Kategorien aus der Hierarchie erstellen"
-
-msgid "Array Mesh"
-msgstr "Array-Mesh"
-
-msgid "Deduplicate Surfaces"
-msgstr "Oberflächen deduplizieren"
-
 msgid "Apply Root Scale"
 msgstr "Root-Skalierung anwenden"
 
@@ -1648,10 +1537,10 @@ msgid "Light Baking"
 msgstr "Lichtbacken"
 
 msgid "Lightmap Texel Size"
-msgstr "Lightmap-Texelgröße"
+msgstr "Lightmap Texelgröße"
 
 msgid "Force Disable Compression"
-msgstr "Komprimierung deaktiviert erzwingen"
+msgstr "Kompression deaktiviert erzwingen"
 
 msgid "Skins"
 msgstr "Skins"
@@ -1720,7 +1609,7 @@ msgid "Subpixel Positioning"
 msgstr "Subpixel-Positionierung"
 
 msgid "Keep Rounding Remainders"
-msgstr "Rundungsreste beibehalten"
+msgstr "Behalte Rundungs-Übereste"
 
 msgid "Oversampling"
 msgstr "Oversampling"
@@ -1776,9 +1665,6 @@ msgstr "Trennzeichen"
 msgid "Unescape Keys"
 msgstr "Tasten unescapen"
 
-msgid "Unescape Translations"
-msgstr "Übersetzungen unescapen"
-
 msgid "Character Ranges"
 msgstr "Zeichenbereiche"
 
@@ -1806,9 +1692,6 @@ msgstr "Unterlänge"
 msgid "High Quality"
 msgstr "Hohe Qualität"
 
-msgid "High Quality Mode"
-msgstr "Hohe-Qualität-Modus"
-
 msgid "Lossy Quality"
 msgstr "Verlustbehaftete Qualität"
 
@@ -1819,7 +1702,7 @@ msgid "RDO Quality Loss"
 msgstr "RDO-Qualitätsverlust"
 
 msgid "HDR Compression"
-msgstr "HDR-Komprimierung"
+msgstr "HDR-Kompression"
 
 msgid "Channel Pack"
 msgstr "Channel-Pack"
@@ -1842,24 +1725,6 @@ msgstr "Anordnung"
 msgid "Layout"
 msgstr "Layout"
 
-msgid "Normal Map"
-msgstr "Normal-Map"
-
-msgid "Roughness"
-msgstr "Rauheit"
-
-msgid "Src Normal"
-msgstr "Normal-Map-Quelle"
-
-msgid "Streaming"
-msgstr "Streaming"
-
-msgid "Min LOD Override"
-msgstr "Min. LOD-Überschreibung"
-
-msgid "Max LOD Override"
-msgstr "Max. LOD-Überschreibung"
-
 msgid "Base Scale"
 msgstr "Grundskalierung"
 
@@ -1875,11 +1740,14 @@ msgstr "Alpharand beheben"
 msgid "Premult Alpha"
 msgstr "Alpha vormultiplizieren"
 
-msgid "Preserve Alpha Test Coverage"
-msgstr "Alpha-Test-Coverage beibehalten"
+msgid "Normal Map"
+msgstr "Normal-Map"
 
-msgid "Alpha Test Threshold"
-msgstr "Alpha-Schwellenwert"
+msgid "Roughness"
+msgstr "Rauheit"
+
+msgid "Src Normal"
+msgstr "Normal Map-Quelle"
 
 msgid "Process"
 msgstr "Prozessierung"
@@ -1900,19 +1768,19 @@ msgid "Alpha"
 msgstr "Alpha"
 
 msgid "Normal Map Invert Y"
-msgstr "Normal-Map Y invertieren"
+msgstr "Normal Map-Y Invertieren"
 
 msgid "HDR as sRGB"
 msgstr "HDR als sRGB"
 
 msgid "HDR Clamp Exposure"
-msgstr "HDR-Clamp-Belichtung"
+msgstr "HDR Clamp-Belichtung"
 
 msgid "Size Limit"
 msgstr "Größenbeschränkung"
 
 msgid "Detect 3D"
-msgstr "3D erkennen"
+msgstr "3D Erkennen"
 
 msgid "Compress To"
 msgstr "Komprimieren zu"
@@ -1922,12 +1790,6 @@ msgstr "SVG"
 
 msgid "Editor"
 msgstr "Editor"
-
-msgid "Scale with Editor Scale"
-msgstr "Mit Editorskalierung skalieren"
-
-msgid "Convert Colors with Editor Theme"
-msgstr "Farben mit Editor-Theme umwandeln"
 
 msgid "Atlas File"
 msgstr "Atlas-Datei"
@@ -1973,10 +1835,10 @@ msgid "Loop End"
 msgstr "Loop-Ende"
 
 msgid "Draw Label"
-msgstr "Label zeichnen"
+msgstr "Zeichne Label"
 
 msgid "Draw Background"
-msgstr "Hintergrund zeichnen"
+msgstr "Zeichne Hintergrund"
 
 msgid "Checkable"
 msgstr "Auswählbar"
@@ -2005,17 +1867,11 @@ msgstr "Namensteilungsverhältnis"
 msgid "Base Type"
 msgstr "Basistyp"
 
-msgid "Edited Resource"
-msgstr "Bearbeitete Ressource"
-
 msgid "Editable"
 msgstr "Bearbeitbar"
 
 msgid "Toggle Mode"
 msgstr "Modus ein-/ausschalten"
-
-msgid "Script Owner"
-msgstr "Skript-Eigentümer"
 
 msgid "Main Run Args"
 msgstr "Laufzeitargumente für Main"
@@ -2062,6 +1918,42 @@ msgstr "Plugin-Name"
 msgid "Autoload on Startup"
 msgstr "Autoload beim Start"
 
+msgid "ID"
+msgstr "ID"
+
+msgid "Texture"
+msgstr "Textur"
+
+msgid "Margins"
+msgstr "Abstände"
+
+msgid "Separation"
+msgstr "Trennung"
+
+msgid "Texture Region Size"
+msgstr "Textur-Regionsgröße"
+
+msgid "Use Texture Padding"
+msgstr "Textur-Padding verwenden"
+
+msgid "Atlas Coords"
+msgstr "Atlaskoordinaten"
+
+msgid "Size in Atlas"
+msgstr "Größe im Atlas"
+
+msgid "Alternative ID"
+msgstr "Alternative ID"
+
+msgid "Speed"
+msgstr "Geschwindigkeit"
+
+msgid "Frames Count"
+msgstr "Frame-Anzahl"
+
+msgid "Duration"
+msgstr "Dauer"
+
 msgid "Current Group Idx"
 msgstr "Aktueller Gruppenindex"
 
@@ -2080,17 +1972,11 @@ msgstr "Gizmofarben"
 msgid "Particles Emission Shape"
 msgstr "Partikel-Emissions-Shape"
 
-msgid "Category"
-msgstr "Kategorie"
-
 msgid "Mesh"
 msgstr "Mesh"
 
 msgid "Mesh Transform"
 msgstr "Mesh-Transformation"
-
-msgid "Mesh Cast Shadow"
-msgstr "Mesh-Schatten werfen"
 
 msgid "Shapes"
 msgstr "Shapes"
@@ -2099,7 +1985,7 @@ msgid "Navigation Mesh"
 msgstr "Navigations-Mesh"
 
 msgid "Navigation Mesh Transform"
-msgstr "Navigations-Mesh-Transformation"
+msgstr "Navigationsmesh-Transformation"
 
 msgid "Navigation Layers"
 msgstr "Navigationsebenen"
@@ -2116,14 +2002,8 @@ msgstr "Lokalisierung"
 msgid "Editor Language"
 msgstr "Editorsprache"
 
-msgid "Asset Store"
-msgstr "Asset-Store"
-
 msgid "Use Threads"
 msgstr "Threads verwenden"
-
-msgid "Show Incompatible Assets"
-msgstr "Inkompatible Assets anzeigen"
 
 msgid "Available URLs"
 msgstr "Verfügbare URLs"
@@ -2137,11 +2017,8 @@ msgstr "Docks"
 msgid "Dock Tab Style"
 msgstr "Dock-Tab-Stil"
 
-msgid "Bottom Dock Tab Style"
-msgstr "Bodendock-Tab-Stil"
-
 msgid "UI Layout Direction"
-msgstr "UI-Layout-Richtung"
+msgstr "UI Layout-Richtung"
 
 msgid "Appearance"
 msgstr "Aussehen"
@@ -2162,28 +2039,25 @@ msgid "Tablet Driver"
 msgstr "Tablet-Treiber"
 
 msgid "Project Manager Screen"
-msgstr "Projektmanager-Bildschirm"
+msgstr "Bildschirm Projektmanager"
 
 msgid "Check for Updates"
-msgstr "Auf Updates prüfen"
+msgstr "prüfe auf Updates"
 
 msgid "Use Embedded Menu"
 msgstr "Eingebettetes Menü verwenden"
 
 msgid "Use Native File Dialogs"
-msgstr "Native Dateidialoge verwenden"
+msgstr "Native Datei-Dialoge verwenden"
 
 msgid "Expand to Title"
 msgstr "Zum Titel expandieren"
 
 msgid "Main Font Size"
-msgstr "Hauptschriftgröße"
+msgstr "Hauptschriftgrösse"
 
 msgid "Code Font Size"
-msgstr "Code-Schriftgröße"
-
-msgid "Main Font Custom OpenType Features"
-msgstr "Hauptschriftart-spezifische OpenType-Features"
+msgstr "Code Schriftgrösse"
 
 msgid "Code Font Contextual Ligatures"
 msgstr "Kontextabhängige Quellcodeschriftart-Ligaturen"
@@ -2218,6 +2092,9 @@ msgstr "Hauptschriftart Fett"
 msgid "Code Font"
 msgstr "Quellcodeschriftart"
 
+msgid "Dragging Hover Wait Seconds"
+msgstr "Ziehen schweben warte Sekunde/n"
+
 msgid "Behavior"
 msgstr "Verhalten"
 
@@ -2243,7 +2120,7 @@ msgid "Accept Dialog Cancel OK Buttons"
 msgstr "Abbrechen & OK-Buttons im Akzeptieren-Dialog"
 
 msgid "Show Internal Errors in Toast Notifications"
-msgstr "Interne Fehler in Pop-up-Benachrichtigungen anzeigen"
+msgstr "Zeige interne Fehler in Pop-Up-Benachrichtigungen"
 
 msgid "Show Update Spinner"
 msgstr "Aktualisierungsrad anzeigen"
@@ -2266,14 +2143,11 @@ msgstr "Fortlaufend aktualisieren"
 msgid "Collapse Main Menu"
 msgstr "Hauptmenü einklappen"
 
-msgid "Show Renderer Selector"
-msgstr "Renderer-Auswahl anzeigen"
+msgid "Derive Script Globals by Name"
+msgstr "Skript-Globals aus Namen ableiten"
 
 msgid "Scene Tree"
 msgstr "Szenenbaum"
-
-msgid "Derive Script Globals by Name"
-msgstr "Skript-Globals aus Namen ableiten"
 
 msgid "Ask Before Revoking Unique Name"
 msgstr "Vor dem Wiederrufen einzigartiger Namen fragen"
@@ -2285,10 +2159,7 @@ msgid "Max Array Dictionary Items per Page"
 msgstr "Maximale Anzahl an Array-Dictionary Elemente pro Seite"
 
 msgid "Show Low Level OpenType Features"
-msgstr "Low-Level-OpenType-Features anzeigen"
-
-msgid "Nested Color Mode"
-msgstr "Verschachtelter Farbmodus"
+msgstr "Zeige Low-Level OpenType Features"
 
 msgid "Delimitate All Container and Resources"
 msgstr "Alle Container und Ressourcen begrenzen"
@@ -2317,9 +2188,6 @@ msgstr "Ressourcen in aktuellem Inspektor öffnen"
 msgid "Resources to Open in New Inspector"
 msgstr "Ressourcen in neuem Inspektor öffnen"
 
-msgid "Property Descriptions"
-msgstr "Eigenschaftsbeschreibungen"
-
 msgid "Default Color Picker Mode"
 msgstr "Default-Farbwahlmodus"
 
@@ -2335,12 +2203,6 @@ msgstr "Theme"
 msgid "Follow System Theme"
 msgstr "Systemdesign nutzen"
 
-msgid "Style"
-msgstr "Stil"
-
-msgid "Color Preset"
-msgstr "Farbprofil"
-
 msgid "Spacing Preset"
 msgstr "Leerzeichen Vorgabe"
 
@@ -2351,7 +2213,7 @@ msgid "Base Color"
 msgstr "Grundfarbe"
 
 msgid "Accent Color"
-msgstr "Akzentfarbe"
+msgstr "Tönungsfarbe"
 
 msgid "Use System Accent Color"
 msgstr "System-Akzentfarbe nutzen"
@@ -2383,9 +2245,6 @@ msgstr "Basisabstand"
 msgid "Additional Spacing"
 msgstr "Zusätzlicher Zwischenraum"
 
-msgid "Use Monospace Font for Editor Symbols"
-msgstr "Monospace-Schriftart für Editor-Symbole verwenden"
-
 msgid "Custom Theme"
 msgstr "Eigenes Theme"
 
@@ -2394,9 +2253,6 @@ msgstr "Touchscreen"
 
 msgid "Enable Touch Optimizations"
 msgstr "Touch-Optimierungen aktivieren"
-
-msgid "Haptic on Long Press"
-msgstr "Haptisches Feedback bei langem Drücken"
 
 msgid "Scale Gizmo Handles"
 msgstr "Gizmogriffe skalieren"
@@ -2411,7 +2267,7 @@ msgid "Display Close Button"
 msgstr "Schließen-Button anzeigen"
 
 msgid "Show Thumbnail on Hover"
-msgstr "Thumbnail beim Darüberfahren anzeigen"
+msgstr "Thumbnail beim Überfahren mit der Maus anzeigen"
 
 msgid "Maximum Width"
 msgstr "Maximalbreite"
@@ -2422,11 +2278,8 @@ msgstr "Skript-Button anzeigen"
 msgid "Restore Scenes on Load"
 msgstr "Szenen beim Laden wiederherstellen"
 
-msgid "Auto Select Current Scene File"
-msgstr "Aktuelle Szenendatei automatisch auswählen"
-
 msgid "Multi Window"
-msgstr "Mehrfachfenster"
+msgstr "Multi-Fenster"
 
 msgid "Restore Windows on Load"
 msgstr "Fenster beim Laden wiederherstellen"
@@ -2465,7 +2318,7 @@ msgid "Autoscan Project Path"
 msgstr "Projektpfad automatisch durchsuchen"
 
 msgid "Default Project Path"
-msgstr "Standard-Projektpfad"
+msgstr "Standart Projekt Pfad"
 
 msgid "On Save"
 msgstr "Beim Speichern"
@@ -2503,17 +2356,14 @@ msgstr "Vorschaubildgröße"
 msgid "Quick Open Dialog"
 msgstr "Schnellöffnungsdialog"
 
-msgid "Instant Preview"
-msgstr "Sofortvorschau"
+msgid "Max Results"
+msgstr "Max. Ergebnisse"
 
 msgid "Show Search Highlight"
 msgstr "Suchhervorhebung anzeigen"
 
-msgid "Enable Fuzzy Matching"
-msgstr "Ungefähre Suche aktivieren"
-
 msgid "Include Addons"
-msgstr "Add-ons einschließen"
+msgstr "Addons einschließen"
 
 msgid "Default Display Mode"
 msgstr "Standard-Anzeigemodus"
@@ -2546,7 +2396,7 @@ msgid "OIDN Denoise Path"
 msgstr "Pfad OIDN-Rauschunterdrückung"
 
 msgid "Ask Before Deleting Related Animation Tracks"
-msgstr "Vor dem Löschen zugehöriger Animations-Tracks nachfragen"
+msgstr "Fragen vor Löschen verwandter Animations-Tracks"
 
 msgid "Start Create Dialog Fully Expanded"
 msgstr "Erstellen-Dialog beim Start vollständig aufklappen"
@@ -2571,12 +2421,6 @@ msgstr "TextFile-Erweiterungen"
 
 msgid "Other File Extensions"
 msgstr "Andere Dateierweiterungen"
-
-msgid "Automatically Open Created Scripts"
-msgstr "Erstellte Skripte automatisch öffnen"
-
-msgid "Ask Before Moving Files"
-msgstr "Vor dem Verschieben von Dateien nachfragen"
 
 msgid "Property Editor"
 msgstr "Eigenschafteneditor"
@@ -2662,12 +2506,6 @@ msgstr "Übersichtskarte anzeigen"
 msgid "Minimap Width"
 msgstr "Breite der Übersichtskarte"
 
-msgid "Drag and Drop Info"
-msgstr "Drag&Drop-Info"
-
-msgid "Show Drag and Drop Info"
-msgstr "Drag&Drop-Info anzeigen"
-
 msgid "Lines"
 msgstr "Zeilen"
 
@@ -2692,12 +2530,6 @@ msgstr "Leerzeichen anzeigen"
 msgid "Line Spacing"
 msgstr "Zeilenzwischenraum"
 
-msgid "Empty Selection Clipboard"
-msgstr "Auswahl-Zwischenablage leeren"
-
-msgid "Find in File Extensions"
-msgstr "In Dateierweiterungen suchen"
-
 msgid "Move Caret on Right Click"
 msgstr "Textcursor bei Rechtsklick bewegen"
 
@@ -2714,7 +2546,7 @@ msgid "Drag and Drop Selection"
 msgstr "Auswahl per Drag&Drop"
 
 msgid "Stay in Script Editor on Node Selected"
-msgstr "Bei Node-Auswahl im Skripteditor bleiben"
+msgstr "Bei Node-Auswahl im Skript-Editor bleiben"
 
 msgid "Open Script When Connecting Signal to Existing Method"
 msgstr "Skript öffnen wenn Signal mit vorhandener Methode verbunden wird"
@@ -2764,14 +2596,11 @@ msgstr "Skripte beim Speichern auto-neuladen und parsen"
 msgid "Open Dominant Script on Scene Change"
 msgstr "Dominantes Skript bei Szenenwechsel öffnen"
 
-msgid "Diagnostics"
-msgstr "Diagnose"
+msgid "Documentation"
+msgstr "Dokumentation"
 
 msgid "Enable Tooltips"
 msgstr "Tooltips aktivieren"
-
-msgid "Documentation"
-msgstr "Dokumentation"
 
 msgid "Script List"
 msgstr "Skriptliste"
@@ -2813,10 +2642,7 @@ msgid "Completion"
 msgstr "Vervollständigung"
 
 msgid "Idle Parse Delay"
-msgstr "Verzögerung bis Parsen beginnt"
-
-msgid "Idle Parse Delay with Errors Found"
-msgstr "Verzögerung bis Parsen beginnt mit gefundenen Fehlern"
+msgstr "Verzögerung bis Parsing beginnt"
 
 msgid "Auto Brace Complete"
 msgstr "Automatische Klammervervollständigung"
@@ -2888,10 +2714,10 @@ msgid "Secondary Grid Color"
 msgstr "Sekundäre Rasterfarbe"
 
 msgid "Selection Box Color"
-msgstr "Auswahlfeldfarbe"
+msgstr "Auswahlrechtecksfarbe"
 
 msgid "Active Selection Box Color"
-msgstr "Aktive Auswahlfeldfarbe"
+msgstr "Aktive Auswahlrechtecksfarbe"
 
 msgid "Instantiated"
 msgstr "Instanziiert"
@@ -2956,15 +2782,6 @@ msgstr "CSG"
 msgid "GridMap Grid"
 msgstr "GridMap-Raster"
 
-msgid "Spring Bone Joint"
-msgstr "Federknochengelenk"
-
-msgid "Spring Bone Collision"
-msgstr "Federknochenkollision"
-
-msgid "Spring Bone Inside Collision"
-msgstr "Federknochen in Kollision"
-
 msgid "IK Chain"
 msgstr "IK Kette"
 
@@ -2979,9 +2796,6 @@ msgstr "Knochen-Shape"
 
 msgid "Lightmap GI Probe Size"
 msgstr "Lightmap-GI-Probe-Größe"
-
-msgid "Show Collision Shapes Only When Selected"
-msgstr "Collision-Shapes nur anzeigen, wenn ausgewählt"
 
 msgid "Primary Grid Steps"
 msgstr "Primäre Grid-Schritte"
@@ -3007,9 +2821,6 @@ msgstr "XY-Rasterebene"
 msgid "Grid YZ Plane"
 msgstr "YZ-Rasterebene"
 
-msgid "Default FOV"
-msgstr "Default-FOV"
-
 msgid "Invert X Axis"
 msgstr "X-Achse invertieren"
 
@@ -3018,9 +2829,6 @@ msgstr "Y-Achse invertieren"
 
 msgid "Navigation Scheme"
 msgstr "Navigationsschema"
-
-msgid "Zoom Style"
-msgstr "Zoom-Stil"
 
 msgid "Emulate Numpad"
 msgstr "Numpad emulieren"
@@ -3036,9 +2844,6 @@ msgstr "Navigationsgefühl"
 
 msgid "Orbit Sensitivity"
 msgstr "Orbitempfindlichkeit"
-
-msgid "Translation Sensitivity"
-msgstr "Verschiebeempfindlichkeit"
 
 msgid "Orbit Inertia"
 msgstr "Orbitschwerfälligkeit"
@@ -3058,23 +2863,14 @@ msgstr "Viewport-Navigationsgizmo anzeigen"
 msgid "Freelook"
 msgstr "Freelook"
 
-msgid "Freelook Navigation Scheme"
-msgstr "Freelook-Navigationsschema"
-
 msgid "Freelook Sensitivity"
 msgstr "Freelook-Empfindlichkeit"
 
 msgid "Freelook Inertia"
 msgstr "Freelook-Schwerfälligkeit"
 
-msgid "Freelook Base Speed"
-msgstr "Freelook-Grundgeschwindigkeit"
-
 msgid "Freelook Activation Modifier"
-msgstr "Freelook-Aktivierungtaste"
-
-msgid "Freelook Invert Y Axis"
-msgstr "Freelook-Y-Achse umkehren"
+msgstr "Freiblick-Aktivierungsmodifikator"
 
 msgid "Freelook Speed Zoom Link"
 msgstr "Freelook-Schnell-Zoom-Link"
@@ -3085,9 +2881,6 @@ msgstr "Manipulator-Gizmogröße"
 msgid "Manipulator Gizmo Opacity"
 msgstr "Manipulator-Gizmo-Deckkraft"
 
-msgid "Show Gizmo During Rotation"
-msgstr "Gizmo während dem Drehen anzeigen"
-
 msgid "Grid Color"
 msgstr "Rasterfarbe"
 
@@ -3096,12 +2889,6 @@ msgstr "Hilfslinienfarbe"
 
 msgid "Smart Snapping Line Color"
 msgstr "Farbe für intelligentes Einrasten"
-
-msgid "Selection Rectangle Color"
-msgstr "Auswahlrechteckfarbe"
-
-msgid "Locked Selection Rectangle Color"
-msgstr "Auswahlrechteckfarbe gesperrt"
 
 msgid "Bone Width"
 msgstr "Knochenbreite"
@@ -3113,7 +2900,7 @@ msgid "Bone Color 2"
 msgstr "Knochenfarbe 2"
 
 msgid "Bone Selected Color"
-msgstr "Farbe ausgewählter Knochen"
+msgstr "Farbe des ausgewählten Knochens"
 
 msgid "Bone IK Color"
 msgstr "Knochen-IK-Farbe"
@@ -3130,17 +2917,11 @@ msgstr "Randfarbe des Viewports"
 msgid "Use Integer Zoom by Default"
 msgstr "Integer-Zoom als Default"
 
-msgid "Zoom Speed Factor"
-msgstr "Zoomgeschwindigkeitsfaktor"
-
-msgid "Ruler Width"
-msgstr "Linealbreite"
-
-msgid "Auto Resample Delay"
-msgstr "Auto-Resample-Verzögerung"
-
 msgid "Bone Mapper"
 msgstr "Knochen-Mapping"
+
+msgid "Handle Colors"
+msgstr "Farben handhaben"
 
 msgid "Unset"
 msgstr "Nicht gesetzt"
@@ -3156,12 +2937,6 @@ msgstr "Fehler"
 
 msgid "Panning"
 msgstr "Panning"
-
-msgid "2D Editor Panning Scheme"
-msgstr "Panning-Modus für 2D-Editor"
-
-msgid "Animation Editors Panning Scheme"
-msgstr "Panning-Modus für Animationseditor"
 
 msgid "Simple Panning"
 msgstr "Einfaches Panning"
@@ -3190,15 +2965,6 @@ msgstr "Vorigen Umriss anzeigen"
 msgid "Auto Bake Delay"
 msgstr "Auto-Back-Verzögerung"
 
-msgid "Default Animation Step"
-msgstr "Default-Animationsschritt"
-
-msgid "Default FPS Mode"
-msgstr "Default-FPS-Modus"
-
-msgid "Default FPS Compatibility"
-msgstr "Default-FPS-Kompatibilität"
-
 msgid "Autorename Animation Tracks"
 msgstr "Animations-Tracks automatisch umbenennen"
 
@@ -3212,34 +2978,13 @@ msgid "Default Create Reset Tracks"
 msgstr "Reset-Tracks erstellen als Default"
 
 msgid "Insert at Current Time"
-msgstr "Einfügen bei aktueller Zeit"
+msgstr "Einsetzen wenn aktuelle Uhrzeit"
 
 msgid "Onion Layers Past Color"
 msgstr "Farbe der vorigen Zwiebelschicht"
 
 msgid "Onion Layers Future Color"
 msgstr "Farbe der nächsten Zwiebelschicht"
-
-msgid "Audio Buses"
-msgstr "Audiobusse"
-
-msgid "Active Max dB Color"
-msgstr "Aktive max. dB-Farbe"
-
-msgid "Active Min dB Color"
-msgstr "Aktive min. dB-Farbe"
-
-msgid "Active Normalized dB Color"
-msgstr "Aktive normalisierte dB-Farbe"
-
-msgid "Inactive Max dB Color"
-msgstr "Inaktive max. dB-Farbe"
-
-msgid "Inactive Min dB Color"
-msgstr "Inaktive min. dB-Farbe"
-
-msgid "Inactive Normalized dB Color"
-msgstr "Inaktive normalisierte dB-Farbe"
 
 msgid "Shader Editor"
 msgstr "Shader-Editor"
@@ -3283,32 +3028,23 @@ msgstr "Eigene Position Rechteck"
 msgid "Screen"
 msgstr "Bildschirm"
 
-msgid "Android Window"
-msgstr "Android-Fenster"
-
 msgid "Auto Save"
 msgstr "Autospeichern"
 
 msgid "Save Before Running"
 msgstr "Speichern vor Wiedergabe"
 
-msgid "Bottom Panel"
-msgstr "Unteres Bedienfeld"
-
-msgid "Action on Play"
-msgstr "Aktion beim Start"
-
-msgid "Action on Stop"
-msgstr "Aktion beim Stopp"
-
 msgid "Output"
 msgstr "Ausgabe"
+
+msgid "Font Size"
+msgstr "Schriftgröße"
 
 msgid "Always Clear Output on Play"
 msgstr "Ausgabe immer vor Programmstart leeren"
 
 msgid "Max Lines"
-msgstr "Max. Zeilen"
+msgstr "Max Zeilen"
 
 msgid "Platforms"
 msgstr "Plattformen"
@@ -3318,9 +3054,6 @@ msgstr "Linux/*BSD"
 
 msgid "Prefer Wayland"
 msgstr "Wayland bevorzugen"
-
-msgid "Network Mode"
-msgstr "Netzwerkmodus"
 
 msgid "HTTP Proxy"
 msgstr "HTTP-Proxy"
@@ -3344,7 +3077,7 @@ msgid "Enable Smart Resolve"
 msgstr "Intelligentes Auflösen aktivieren"
 
 msgid "Show Native Symbols in Editor"
-msgstr "Native Icons im Editor anzeigen"
+msgstr "Native Symbole im Editor anzeigen"
 
 msgid "Use Thread"
 msgstr "Thread verwenden"
@@ -3356,13 +3089,10 @@ msgid "Debugger"
 msgstr "Debugger"
 
 msgid "Auto Switch to Remote Scene Tree"
-msgstr "Automatisches Wechseln zum Remote-Szenenbaum"
+msgstr "Automatisch wechseln zu abgelegenen Scenen Baum"
 
 msgid "Auto Switch to Stack Trace"
-msgstr "Automatisches Wechseln zum Stacktrace"
-
-msgid "Max Node Selection"
-msgstr "Max. Node-Auswahl"
+msgstr "Automatisches wechseln zu Stapel Spur"
 
 msgid "Profiler Frame History Size"
 msgstr "Profiler-Frame-Verlaufsgröße"
@@ -3400,14 +3130,11 @@ msgstr "Sortierreihenfolge"
 msgid "Directory Naming Convention"
 msgstr "Verzeichnis-Namenskonvention"
 
-msgid "Default Renderer"
-msgstr "Default-Renderer"
-
 msgid "Connection Colors"
-msgstr "Verbindungsfarben"
+msgstr "Verbindungs-Farben"
 
 msgid "Scalar Color"
-msgstr "Skalarfarbe"
+msgstr "Skalar-Farbe"
 
 msgid "Vector2 Color"
 msgstr "Vector2-Farbe"
@@ -3419,43 +3146,43 @@ msgid "Vector 4 Color"
 msgstr "Vector4-Farbe"
 
 msgid "Boolean Color"
-msgstr "Boolean-Farbe"
+msgstr "Bool-Farbe"
 
 msgid "Transform Color"
 msgstr "Transform-Farbe"
 
 msgid "Sampler Color"
-msgstr "Samplerfarbe"
+msgstr "Sampler-Farbe"
 
 msgid "Category Colors"
-msgstr "Kategoriefarben"
+msgstr "Kategorie-Farben"
 
 msgid "Output Color"
-msgstr "Ausgabefarbe"
+msgstr "Ausgabe-Farbe"
 
 msgid "Color Color"
-msgstr "Farbenfarbe"
+msgstr "Farben-Farbe"
 
 msgid "Conditional Color"
-msgstr "Bedingungsfarbe"
+msgstr "Bedingungs-Farbe"
 
 msgid "Input Color"
-msgstr "Eingabefarbe"
+msgstr "Eingabe-Farbe"
 
 msgid "Textures Color"
-msgstr "Texturenfarbe"
+msgstr "Texturen-Farbe"
 
 msgid "Utility Color"
-msgstr "Utilityfarbe"
+msgstr "Hilfprogramm-Farbe"
 
 msgid "Vector Color"
-msgstr "Vektorfarbe"
+msgstr "Vektor-Farbe"
 
 msgid "Special Color"
-msgstr "Sonderfarbe"
+msgstr "Speziell-Farbe"
 
 msgid "Particle Color"
-msgstr "Partikelfarbe"
+msgstr "Partikel-Farbe"
 
 msgid "Flush stdout on Print"
 msgstr "stdout bei Print flushen"
@@ -3473,13 +3200,10 @@ msgid "Print GPU Profile"
 msgstr "GPU-Profil ausgeben"
 
 msgid "Verbose stdout"
-msgstr "Ausführliches stdout"
+msgstr "Wortreiches stdout"
 
 msgid "Physics Interpolation"
 msgstr "Physik-Interpolation"
-
-msgid "Enable Warnings"
-msgstr "Warnungen aktivieren"
 
 msgid "Max Chars per Second"
 msgstr "Max. Zeichen pro Sekunde"
@@ -3514,9 +3238,6 @@ msgstr "Fallback auf Vulkan"
 msgid "Fallback to D3D12"
 msgstr "Fallback auf D3D12"
 
-msgid "Fallback to OpenGL 3"
-msgstr "Fallback auf OpenGL 3"
-
 msgid "GL Compatibility"
 msgstr "GL-Kompatibilität"
 
@@ -3528,9 +3249,6 @@ msgstr "Fallback auf ANGLE"
 
 msgid "Fallback to Native"
 msgstr "Fallback auf nativ"
-
-msgid "Fallback to GLES"
-msgstr "Fallback auf GLES"
 
 msgid "Force Angle on Devices"
 msgstr "ANGLE auf Devices erzwingen"
@@ -3552,9 +3270,6 @@ msgstr "Pixelweise Transparenz"
 
 msgid "Allowed"
 msgstr "Erlaubt"
-
-msgid "Load Shell Environment"
-msgstr "Shell-Environment laden"
 
 msgid "Threads"
 msgstr "Threads"
@@ -3592,9 +3307,6 @@ msgstr "XR"
 msgid "OpenXR"
 msgstr "OpenXR"
 
-msgid "Target API Version"
-msgstr "Ziel-API-Version"
-
 msgid "Default Action Map"
 msgstr "Default-Action-Map"
 
@@ -3611,34 +3323,22 @@ msgid "Environment Blend Mode"
 msgstr "Environment-Blending-Modus"
 
 msgid "Foveation Level"
-msgstr "Foveations-Level"
+msgstr "Foveation-Grad"
 
 msgid "Foveation Dynamic"
-msgstr "Foveations-Dynamik"
-
-msgid "Foveation with Subsampled Images"
-msgstr "Foveation mit unterabgetasteten Bildern"
+msgstr "Foveation-Dynamik"
 
 msgid "Submit Depth Buffer"
-msgstr "Tiefenpuffer übermitteln"
+msgstr "Tiefenpuffer absenden"
 
 msgid "Startup Alert"
-msgstr "Startup-Alarm"
+msgstr "Startbenachrichtigung"
 
 msgid "Extensions"
-msgstr "Erweiterungen"
-
-msgid "Debug Utils"
-msgstr "Debug-Werkzeuge"
-
-msgid "Debug Message Types"
-msgstr "Debug-Nachrichtentypen"
+msgstr "Extensions"
 
 msgid "Frame Synthesis"
-msgstr "Framesynthese"
-
-msgid "Flip Y"
-msgstr "Y spiegeln"
+msgstr "Bildsynthese"
 
 msgid "Hand Tracking"
 msgstr "Hand-Tracking"
@@ -3655,38 +3355,8 @@ msgstr "April-Tag-Wörterbuch"
 msgid "Eye Gaze Interaction"
 msgstr "Blickkontakt-Interaktion"
 
-msgid "Render Model"
-msgstr "Render-Modell"
-
-msgid "User Presence"
-msgstr "Benutzeranwesenheit"
-
-msgid "Binding Modifiers"
-msgstr "Modifizierer zuweisen"
-
-msgid "Analog Threshold"
-msgstr "Analoger Schwellenwert"
-
-msgid "Dpad Binding"
-msgstr "Steuerkreuz-Zuweisung"
-
-msgid "visionOS"
-msgstr "visionOS"
-
-msgid "Enable Hand Tracking"
-msgstr "Hand-Tracking aktivieren"
-
-msgid "Enable Controller Tracking"
-msgstr "Controller-Tracking aktivieren"
-
-msgid "Dynamic Render Quality"
-msgstr "Dynamische Renderqualität"
-
-msgid "Maximum Quality"
-msgstr "Höchste Qualität"
-
 msgid "Boot Splash"
-msgstr "Startbildschirm"
+msgstr "Startladebild"
 
 msgid "BG Color"
 msgstr "Hintergrundfarbe"
@@ -3698,7 +3368,7 @@ msgid "Environment"
 msgstr "Environment"
 
 msgid "Defaults"
-msgstr "Defaultwerte"
+msgstr "Default-Werte"
 
 msgid "Default Clear Color"
 msgstr "Default-Clear Color"
@@ -3714,6 +3384,9 @@ msgstr "Natives Windows-Icon"
 
 msgid "Text Driver"
 msgstr "Text-Treiber"
+
+msgid "Search in File Extensions"
+msgstr "Dateierweiterungen für Dateisuche"
 
 msgid "Mouse Cursor"
 msgstr "Mauszeiger"
@@ -3770,10 +3443,10 @@ msgid "Static"
 msgstr "Statisch"
 
 msgid "Static Max"
-msgstr "Max. Statisch"
+msgstr "Statisch Max"
 
 msgid "Msg Buf Max"
-msgstr "Max. Nachr-Puff"
+msgstr "Nachr Puff Max"
 
 msgid "Object"
 msgstr "Objekt"
@@ -3853,32 +3526,8 @@ msgstr "Verbundene Kanten"
 msgid "Edges Free"
 msgstr "Freie Kanten"
 
-msgid "Obstacles"
-msgstr "Hindernisse"
-
-msgid "Pipeline"
-msgstr "Pipeline"
-
-msgid "Navigation 2D"
-msgstr "2D-Navigation"
-
-msgid "Navigation 3D"
-msgstr "3D-Navigation"
-
 msgid "Basis Universal"
 msgstr "Basis Universal"
-
-msgid "Zstd Supercompression"
-msgstr "Zstd-Superkomprimierung"
-
-msgid "Zstd Supercompression Level"
-msgstr "Zstd-Superkomprimierungslevel"
-
-msgid "Autosmooth"
-msgstr "Automatische Glättung"
-
-msgid "Smoothing Angle"
-msgstr "Glättungswinkel"
 
 msgid "Operation"
 msgstr "Betrieb"
@@ -3958,9 +3607,6 @@ msgstr "Pfadwinkel vereinfachen"
 msgid "Path Rotation"
 msgstr "Pfadrotation"
 
-msgid "Path Rotation Accurate"
-msgstr "Präzise Pfadrotation"
-
 msgid "Path Local"
 msgstr "Pfad lokal"
 
@@ -4000,53 +3646,35 @@ msgstr "Immer Call Stacks verfolgen"
 msgid "Always Track Local Variables"
 msgstr "Immer lokale Variablen verfolgen"
 
-msgid "Renamed in Godot 4 Hint"
-msgstr "In Godot 4 Hint umbenannt"
-
-msgid "Unassigned Variable"
-msgstr "Nicht zugewiesene Variable"
-
-msgid "Unused Variable"
-msgstr "Nicht verwendete Variable"
-
 msgid "Unused Local Constant"
-msgstr "Nicht verwendete lokale Konstante"
+msgstr "Ungenutzte lokale Konstante"
 
 msgid "Unused Private Class Variable"
-msgstr "Nicht verwendete private Klassenvariable"
+msgstr "Ungenutzte private Klassenvariable"
 
 msgid "Unused Parameter"
-msgstr "Nicht verwendeter Parameter"
+msgstr "Ungenutzter Parameter"
 
 msgid "Unused Signal"
-msgstr "Nicht verwendetes Signal"
+msgstr "Ungenutztes Signal"
 
 msgid "Shadowed Variable"
 msgstr "Schattenvariable"
 
 msgid "Shadowed Variable Base Class"
-msgstr "Schattenvariable der Basisklasse"
+msgstr "Schattenbariable der Basisklasse"
 
 msgid "Unreachable Code"
-msgstr "Unzugänglicher Code"
+msgstr "Unereichbarer Code"
 
 msgid "Unreachable Pattern"
-msgstr "Unzugängliches Muster"
-
-msgid "Standalone Expression"
-msgstr "Eigenständiger Ausdruck"
-
-msgid "Untyped Declaration"
-msgstr "Untypisierte Deklaration"
-
-msgid "Inferred Declaration"
-msgstr "Abgeleitete Deklaration"
+msgstr "Unereichbares Muster"
 
 msgid "Unsafe Property Access"
-msgstr "Unsicherer Eigenschaftszugriff"
+msgstr "Unsichere Eigenschaft Zugriff"
 
 msgid "Unsafe Method Access"
-msgstr "Unsicherer Methodenzugriff"
+msgstr "Unsicherer methoden Zugriff"
 
 msgid "Unsafe Cast"
 msgstr "Unsichere Umwandlung"
@@ -4055,10 +3683,10 @@ msgid "Unsafe Call Argument"
 msgstr "Unsicheres Funktionsargument"
 
 msgid "Unsafe Void Return"
-msgstr "Unsicheres Zurückgeben"
+msgstr "Unsicheres zurückgeben"
 
 msgid "Return Value Discarded"
-msgstr "Rückgabewert verworfen"
+msgstr "Zurückgegebener Wert weggeworfen"
 
 msgid "Missing Tool"
 msgstr "Fehlendes Werkzeug"
@@ -4067,10 +3695,7 @@ msgid "Redundant Static Unload"
 msgstr "Überflüssiges statisches Entladen"
 
 msgid "Redundant Await"
-msgstr "Überflüssiges Await"
-
-msgid "Missing Await"
-msgstr "Fehlendes Await"
+msgstr "Überflüssiger Erwarte"
 
 msgid "Assert Always True"
 msgstr "Assert immer True"
@@ -4090,32 +3715,11 @@ msgstr "Int als Enum ohne Übereinstimmung"
 msgid "Enum Variable Without Default"
 msgstr "Enum-Variable ohne Standardwert"
 
-msgid "Empty File"
-msgstr "Leere Datei"
-
-msgid "Deprecated Keyword"
-msgstr "Veraltetes Schlüsselwort"
-
-msgid "Confusable Identifier"
-msgstr "Verwechselbarer Bezeichner"
-
-msgid "Confusable Local Declaration"
-msgstr "Verwechselbare lokale Deklaration"
-
 msgid "Confusable Local Usage"
-msgstr "Verwechselbare lokale Verwendung"
+msgstr "Verwirrende lokale Verwendung"
 
 msgid "Confusable Capture Reassignment"
 msgstr "Verwechselbare eingefangene Wiederzuweisung"
-
-msgid "Confusable Temporary Modification"
-msgstr "Verwechselbare temporäre Modifikation"
-
-msgid "Get Node Default Without Onready"
-msgstr "Node-Default ohne Onready abrufen"
-
-msgid "Onready With Export"
-msgstr "Onready mit Export"
 
 msgid "Copyright"
 msgstr "Copyright"
@@ -4125,9 +3729,6 @@ msgstr "Back-FPS"
 
 msgid "glTF"
 msgstr "glTF"
-
-msgid "Texture Map Mode"
-msgstr "Textur-Map-Modus"
 
 msgid "Color"
 msgstr "Farbe"
@@ -4142,25 +3743,25 @@ msgid "Range"
 msgstr "Bereich"
 
 msgid "Inner Cone Angle"
-msgstr "Innerer Kegelwinkel"
+msgstr "Innerer Kegel-Winkel"
 
 msgid "Outer Cone Angle"
-msgstr "Äußerer Kegelwinkel"
+msgstr "Äußerer Kegel-Winkel"
 
 msgid "Diffuse Img"
-msgstr "Diffuse-Bild"
+msgstr "Diffuse Bild"
 
 msgid "Diffuse Factor"
-msgstr "Diffuse-Faktor"
+msgstr "Diffuse Faktor"
 
 msgid "Gloss Factor"
-msgstr "Gloss-Faktor"
+msgstr "Gloss Faktor"
 
 msgid "Specular Factor"
-msgstr "Specular-Faktor"
+msgstr "Specular Faktor"
 
 msgid "Spec Gloss Img"
-msgstr "Spec-Gloss-Bild"
+msgstr "Spec Gloss Bild"
 
 msgid "Mass"
 msgstr "Masse"
@@ -4184,7 +3785,7 @@ msgid "Inertia Tensor"
 msgstr "Trägheitstensor"
 
 msgid "Is Trigger"
-msgstr "Ist-Trigger"
+msgstr "Ist Trigger"
 
 msgid "Mesh Index"
 msgstr "Mesh-Index"
@@ -4194,12 +3795,6 @@ msgstr "Importer-Mesh"
 
 msgid "Image Format"
 msgstr "Bildformat"
-
-msgid "Fallback Image Format"
-msgstr "Fallback-Bildformat"
-
-msgid "Fallback Image Quality"
-msgstr "Fallback-Bildqualität"
 
 msgid "Root Node Mode"
 msgstr "Root-Node-Modus"
@@ -4292,7 +3887,7 @@ msgid "Min"
 msgstr "Min"
 
 msgid "Max"
-msgstr "Max."
+msgstr "Max"
 
 msgid "Sparse Count"
 msgstr "Sparse Anzahl"
@@ -4372,23 +3967,8 @@ msgstr "Licht"
 msgid "Visible"
 msgstr "Sichtbar"
 
-msgid "glTF to Godot Expression"
-msgstr "glTF zu Godot Expression"
-
-msgid "Godot to glTF Expression"
-msgstr "Godot zu glTF Expression"
-
-msgid "Node Paths"
-msgstr "Node-Pfade"
-
 msgid "Object Model Type"
 msgstr "Objektmodell-Typ"
-
-msgid "Json Pointers"
-msgstr "JSON-Pointer"
-
-msgid "Variant Type"
-msgstr "Variantentyp"
 
 msgid "Joints"
 msgstr "Gelenke"
@@ -4396,8 +3976,8 @@ msgstr "Gelenke"
 msgid "Roots"
 msgstr "Wurzeln"
 
-msgid "Godot Bone Node"
-msgstr "Godot Knochen-Node"
+msgid "AIR Go Bone Node"
+msgstr "AIR Go Knochen-Node"
 
 msgid "Skin Root"
 msgstr "Skin-Wurzel"
@@ -4408,8 +3988,8 @@ msgstr "Gelenkoriginal"
 msgid "Non Joints"
 msgstr "Nicht-Gelenke"
 
-msgid "Godot Skin"
-msgstr "Godot-Skin"
+msgid "AIR Go Skin"
+msgstr "AIR Go-Skin"
 
 msgid "Src Image"
 msgstr "Quellbild"
@@ -4430,7 +4010,7 @@ msgid "Wrap T"
 msgstr "Wrap T"
 
 msgid "Physics Material"
-msgstr "Physikmaterial"
+msgstr "Physik-Material"
 
 msgid "Cell"
 msgstr "Zelle"
@@ -4454,7 +4034,7 @@ msgid "Bake Navigation"
 msgstr "Navigation backen"
 
 msgid "Clip Count"
-msgstr "Clipanzahl"
+msgstr "Clip-Anzahl"
 
 msgid "Initial Clip"
 msgstr "Initialer Clip"
@@ -4466,19 +4046,7 @@ msgid "Fade Time"
 msgstr "Fade-Zeit"
 
 msgid "Stream Count"
-msgstr "Streamanzahl"
-
-msgid "Jolt Physics 3D"
-msgstr "3D-Jolt-Physik"
-
-msgid "Simulation"
-msgstr "Simulation"
-
-msgid "Velocity Steps"
-msgstr "Geschwindigkeitsschritte"
-
-msgid "Position Steps"
-msgstr "Positionierungsschritte"
+msgstr "Stream-Anzahl"
 
 msgid "Use Enhanced Internal Edge Removal"
 msgstr "Erweiterte interne Kantenentfernung verwenden"
@@ -4486,50 +4054,17 @@ msgstr "Erweiterte interne Kantenentfernung verwenden"
 msgid "Generate All Kinematic Contacts"
 msgstr "Alle kinematischen Kontakte generieren"
 
-msgid "Penetration Slop"
-msgstr "Durchdringungsneigung"
-
 msgid "Baumgarte Stabilization Factor"
 msgstr "Baumgarte-Stabilisierungsfaktor"
 
 msgid "Bounce Velocity Threshold"
 msgstr "Sprung Geschwindigkeit Grenze"
 
-msgid "Continuous CD Movement Threshold"
-msgstr "Kontinuierliche CD-Bewegungsschwelle"
-
 msgid "Queries"
 msgstr "Abfragen"
 
-msgid "Motion Queries"
-msgstr "Bewegungsabfragen"
-
-msgid "Recovery Iterations"
-msgstr "Wiederherstellungsiterationen"
-
-msgid "Recovery Amount"
-msgstr "Wiederherstellungswert"
-
-msgid "Collisions"
-msgstr "Kollisionen"
-
-msgid "World Boundary Shape Size"
-msgstr "Weltgrenze-Formgröße"
-
-msgid "Max Linear Velocity"
-msgstr "Max. lineare Geschwindigkeit"
-
-msgid "Max Angular Velocity"
-msgstr "Max. Winkelgeschwindigkeit"
-
-msgid "Max Bodies"
-msgstr "Max. Körper"
-
 msgid "Max Body Pairs"
 msgstr "Max. Körperpaare"
-
-msgid "Max Contact Constraints"
-msgstr "Max. Kontakt-Begrenzungen"
 
 msgid "Lightmapping"
 msgstr "Lightmapping"
@@ -4538,16 +4073,16 @@ msgid "Bake Quality"
 msgstr "Back-Qualität"
 
 msgid "Low Quality Ray Count"
-msgstr "Strahlenanzahl niedriger Qualität"
+msgstr "Unpräzise Strahlenanzahl"
 
 msgid "Medium Quality Ray Count"
-msgstr "Strahlenanzahl mittlerer Qualität"
+msgstr "Mittelpräzise Strahlenanzahl"
 
 msgid "High Quality Ray Count"
-msgstr "Strahlenanzahl hoher Qualität"
+msgstr "Präzise Strahlenanzahl"
 
 msgid "Ultra Quality Ray Count"
-msgstr "Strahlenanzahl höchster Qualität"
+msgstr "Hochpräzise Strahlenanzahl"
 
 msgid "Bake Performance"
 msgstr "Back-Leistung"
@@ -4558,20 +4093,17 @@ msgstr "Max. Strahlen je Durchlauf"
 msgid "Region Size"
 msgstr "Regionsgröße"
 
-msgid "Max Transparency Rays"
-msgstr "Max. Transparenzstrahlen"
-
 msgid "Low Quality Probe Ray Count"
-msgstr "Probe-Strahlenanzahl niedriger Qualität"
+msgstr "Probe-Strahlenanzahl niedrige Qualität"
 
 msgid "Medium Quality Probe Ray Count"
-msgstr "Probe-Strahlenanzahl mittlerer Qualität"
+msgstr "Probe-Strahlenanzahl mittlere Qualität"
 
 msgid "High Quality Probe Ray Count"
-msgstr "Probe-Strahlenanzahl hoher Qualität"
+msgstr "Probe-Strahlenanzahl hohe Qualität"
 
 msgid "Ultra Quality Probe Ray Count"
-msgstr "Probe-Strahlenanzahl höchster Qualität"
+msgstr "Probe-Strahlenanzahl Ultra-Qualität"
 
 msgid "Max Rays per Probe Pass"
 msgstr "Max. Strahlen pro Probe-Durchlauf"
@@ -4634,13 +4166,10 @@ msgid "Root Path"
 msgstr "Wurzel-Pfad"
 
 msgid "Replication Interval"
-msgstr "Replikationsintervall"
+msgstr "Replikations-Intervall"
 
 msgid "Delta Interval"
 msgstr "Delta-Intervall"
-
-msgid "Replication Config"
-msgstr "Replikationskonfiguration"
 
 msgid "Visibility Update Mode"
 msgstr "Sichtbarkeitsaktualisierungsmodus"
@@ -4759,26 +4288,11 @@ msgstr "Aktionstyp"
 msgid "Toplevel Paths"
 msgstr "Top-Level-Pfade"
 
-msgid "Interaction Profiles"
-msgstr "Interaktionsprofile"
-
-msgid "Actions"
-msgstr "Aktionen"
-
-msgid "Duration"
-msgstr "Dauer"
-
 msgid "Interaction Profile Path"
-msgstr "Interaktionsprofil-Pfad"
+msgstr "Interaktionsprofilpfad"
 
 msgid "Runtime Paths"
 msgstr "Runtime-Pfade"
-
-msgid "Input Path"
-msgstr "Eingabepfad"
-
-msgid "Wedge Angle"
-msgstr "Keilwinkel"
 
 msgid "Is Sticky"
 msgstr "Ist haftend"
@@ -4789,29 +4303,11 @@ msgstr "Haptik aktiviert"
 msgid "Off Haptic"
 msgstr "Haptik deaktiviert"
 
-msgid "On Threshold"
-msgstr "Schwellenwert Ein"
-
-msgid "Off Threshold"
-msgstr "Schwellenwert Aus"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "April Dict"
-msgstr "April-Wörterbuch"
-
-msgid "Marker Type"
-msgstr "Markertyp"
-
-msgid "Marker ID"
-msgstr "Marker-ID"
-
 msgid "Display Refresh Rate"
 msgstr "Aktualisierungsrate anzeigen"
 
 msgid "Render Target Size Multiplier"
-msgstr "Render-Zielgrößen-Faktor"
+msgstr "Renderzielgrößenfaktor"
 
 msgid "Next"
 msgstr "Nächste"
@@ -4827,12 +4323,6 @@ msgstr "Alpha-Blending"
 
 msgid "Enable Hole Punch"
 msgstr "Hole Punch aktivieren"
-
-msgid "Green Swizzle"
-msgstr "Grün Swizzlen"
-
-msgid "Blue Swizzle"
-msgstr "Blau Swizzlen"
 
 msgid "Border Color"
 msgstr "Rahmenfarbe"
@@ -4876,200 +4366,14 @@ msgstr "Knochen-Update"
 msgid "Tracker"
 msgstr "Tracker"
 
-msgid "ID"
-msgstr "ID"
+msgid "Subject"
+msgstr "Subjekt"
 
-msgid "Texture"
-msgstr "Textur"
+msgid "Names"
+msgstr "Namen"
 
-msgid "Margins"
-msgstr "Abstände"
-
-msgid "Separation"
-msgstr "Trennung"
-
-msgid "Texture Region Size"
-msgstr "Textur-Regionsgröße"
-
-msgid "Use Texture Padding"
-msgstr "Textur-Padding verwenden"
-
-msgid "Atlas Coords"
-msgstr "Atlaskoordinaten"
-
-msgid "Size in Atlas"
-msgstr "Größe im Atlas"
-
-msgid "Alternative ID"
-msgstr "Alternative ID"
-
-msgid "Speed"
-msgstr "Geschwindigkeit"
-
-msgid "Frames Count"
-msgstr "Frame-Anzahl"
-
-msgid "Tile Set"
-msgstr "Tile Set"
-
-msgid "Rendering Quadrant Size"
-msgstr "Renderquadrantengröße"
-
-msgid "Collision Animatable"
-msgstr "Kollision animierbar"
-
-msgid "Collision Visibility Mode"
-msgstr "Kollisionssichtbarkeitsmodus"
-
-msgid "Navigation Visibility Mode"
-msgstr "Navigationssichtbarkeitsmodus"
-
-msgid "Y Sort Origin"
-msgstr "Y-Sortierursprung"
-
-msgid "X Draw Order Reversed"
-msgstr "X-Zeichenreihenfolge umgekehrt"
-
-msgid "Collision Enabled"
-msgstr "Kollision aktiviert"
-
-msgid "Use Kinematic Bodies"
-msgstr "Kinematische Bodys verwenden"
-
-msgid "Right Side"
-msgstr "Rechte Seite"
-
-msgid "Right Corner"
-msgstr "Rechte Ecke"
-
-msgid "Bottom Right Side"
-msgstr "Untere rechte Seite"
-
-msgid "Bottom Right Corner"
-msgstr "Untere rechte Ecke"
-
-msgid "Bottom Side"
-msgstr "Untere Seite"
-
-msgid "Bottom Corner"
-msgstr "Untere Ecke"
-
-msgid "Bottom Left Side"
-msgstr "Untere linke Seite"
-
-msgid "Bottom Left Corner"
-msgstr "Untere linke Ecke"
-
-msgid "Left Side"
-msgstr "Linke Seite"
-
-msgid "Left Corner"
-msgstr "Linke Ecke"
-
-msgid "Top Left Side"
-msgstr "Obere linke Seite"
-
-msgid "Top Left Corner"
-msgstr "Obere linke Ecke"
-
-msgid "Top Side"
-msgstr "Obere Seite"
-
-msgid "Top Corner"
-msgstr "Obere Ecke"
-
-msgid "Top Right Side"
-msgstr "Obere rechte Seite"
-
-msgid "Top Right Corner"
-msgstr "Obere rechte Ecke"
-
-msgid "Terrains"
-msgstr "Terrains"
-
-msgid "Custom Data"
-msgstr "Benutzerdefinierte Daten"
-
-msgid "Tile Shape"
-msgstr "Tile-Form"
-
-msgid "Tile Layout"
-msgstr "Tile-Layout"
-
-msgid "Tile Offset Axis"
-msgstr "Tile-Versatzachse"
-
-msgid "Tile Size"
-msgstr "Tile-Größe"
-
-msgid "UV Clipping"
-msgstr "UV-Clipping"
-
-msgid "Occlusion Layers"
-msgstr "Verdeckungsebenen"
-
-msgid "Physics Layers"
-msgstr "Physikebenen"
-
-msgid "Terrain Sets"
-msgstr "Terrain-Sets"
-
-msgid "Custom Data Layers"
-msgstr "Eigene Datenschichten"
-
-msgid "Scenes"
-msgstr "Szenen"
-
-msgid "Scene"
-msgstr "Szene"
-
-msgid "Display Placeholder"
-msgstr "Platzhalter anzeigen"
-
-msgid "Polygons Count"
-msgstr "Polygonanzahl"
-
-msgid "Points"
-msgstr "Punkte"
-
-msgid "One Way"
-msgstr "Einweg"
-
-msgid "One Way Margin"
-msgstr "Einwegabstand"
-
-msgid "Terrains Peering Bit"
-msgstr "Terrain-Peering-Bit"
-
-msgid "Flip H"
-msgstr "H spiegeln"
-
-msgid "Flip V"
-msgstr "V spiegeln"
-
-msgid "Transpose"
-msgstr "Transponieren"
-
-msgid "Texture Origin"
-msgstr "Texturursprung"
-
-msgid "Modulate"
-msgstr "Modulation"
-
-msgid "Z Index"
-msgstr "Z-Index"
-
-msgid "Terrain Set"
-msgstr "Terrain-Set"
-
-msgid "Terrain"
-msgstr "Terrain"
-
-msgid "Miscellaneous"
-msgstr "Sonstiges"
-
-msgid "Probability"
-msgstr "Wahrscheinlichkeit"
+msgid "Strings"
+msgstr "Strings"
 
 msgid "Discover Multicast If"
 msgstr "Multicast ermitteln falls"
@@ -5099,25 +4403,13 @@ msgid "IGD Status"
 msgstr "IGD-Status"
 
 msgid "Output Port for Preview"
-msgstr "Ausgangsport für Vorschau"
+msgstr "Ausgabeport für Vorschau"
 
 msgid "Modes"
 msgstr "Modi"
 
 msgid "Flags"
 msgstr "Flags"
-
-msgid "Stencil"
-msgstr "Stencil"
-
-msgid "Reference"
-msgstr "Referenz"
-
-msgid "Stencil Modes"
-msgstr "Stencilmodi"
-
-msgid "Stencil Flags"
-msgstr "Stencil-Flags"
 
 msgid "Input Name"
 msgstr "Eingabename"
@@ -5127,9 +4419,6 @@ msgstr "Parametername"
 
 msgid "Qualifier"
 msgstr "Qualifier"
-
-msgid "Instance Index"
-msgstr "Instanzindex"
 
 msgid "Tint Color Enabled"
 msgstr "Tönungsfarbe aktiviert"
@@ -5148,12 +4437,6 @@ msgstr "Varying-Name"
 
 msgid "Varying Type"
 msgstr "Varying-Typ"
-
-msgid "Group Name"
-msgstr "Gruppenname"
-
-msgid "Group"
-msgstr "Gruppe"
 
 msgid "Op Type"
 msgstr "Op-Typ"
@@ -5186,13 +4469,10 @@ msgid "Step"
 msgstr "Schritt"
 
 msgid "Default Value Enabled"
-msgstr "Defaultwert aktiviert"
+msgstr "Default-Wert aktiviert"
 
 msgid "Default Value"
-msgstr "Defaultwert"
-
-msgid "Enum Names"
-msgstr "Enum-Namen"
+msgstr "Default-Wert"
 
 msgid "Color Default"
 msgstr "Farb-Default"
@@ -5216,7 +4496,7 @@ msgid "Keep Scale"
 msgstr "Skalierung behalten"
 
 msgid "Mode 2D"
-msgstr "2D-Modus"
+msgstr "Modus 2D"
 
 msgid "Use All Surfaces"
 msgstr "Alle Oberflächen nutzen"
@@ -5254,11 +4534,8 @@ msgstr "Zeitüberschreitung des Handshakes"
 msgid "Max Queued Packets"
 msgstr "Max. Pakete in Warteschlange"
 
-msgid "Heartbeat Interval"
-msgstr "Herzschlagintervall"
-
 msgid "Session Mode"
-msgstr "Sitzungsmodus"
+msgstr "Session-Modus"
 
 msgid "Required Features"
 msgstr "Benötigte Features"
@@ -5269,9 +4546,6 @@ msgstr "Optionale Features"
 msgid "Requested Reference Space Types"
 msgstr "Angefragte Reference-Space-Typen"
 
-msgid "Disable Webxr Layers"
-msgstr "WebXR-Ebenen deaktivieren"
-
 msgid "Reference Space Type"
 msgstr "Reference-Space-Typ"
 
@@ -5281,44 +4555,11 @@ msgstr "Aktivierte Features"
 msgid "Visibility State"
 msgstr "Sichtbarkeitsstatus"
 
-msgid "Debug Keystore"
-msgstr "Debug-Keystore"
-
-msgid "Debug Keystore User"
-msgstr "Debug-Keystore-Nutzer"
-
-msgid "Debug Keystore Pass"
-msgstr "Debug-Keystore-Passwort"
-
-msgid "Build"
-msgstr "Build"
-
-msgid "Automatically Delete Build Directory"
-msgstr "Build-Verzeichnis automatisch löschen"
-
 msgid "Install Exported APK"
 msgstr "Exportierte APK installieren"
 
 msgid "Java SDK Path"
 msgstr "Java-SDK-Pfad"
-
-msgid "Android SDK Path"
-msgstr "Android-SDK-Pfad"
-
-msgid "scrcpy"
-msgstr "scrcpy"
-
-msgid "Virtual Display"
-msgstr "Virtuelle Anzeige"
-
-msgid "No Decorations"
-msgstr "Keine Dekorationen"
-
-msgid "Local IME"
-msgstr "Lokale IME"
-
-msgid "Screen Size"
-msgstr "Bildschirmgröße"
 
 msgid "Force System User"
 msgstr "Systemnutzer erzwingen"
@@ -5335,32 +4576,20 @@ msgstr "WLAN für Remote-Debug verwenden"
 msgid "Wi-Fi Remote Debug Host"
 msgstr "WLAN-Remote-Debug-Host"
 
-msgid "Splash Screen"
-msgstr "Startbildschirm"
-
-msgid "Disable Godot Boot Splash"
-msgstr "Godot-Startbildschirm deaktivieren"
-
 msgid "Background Color"
 msgstr "Hintergrundfarbe"
-
-msgid "Branding Image"
-msgstr "Markenimage"
 
 msgid "Launcher Icons"
 msgstr "Start-Icons"
 
 msgid "Main 192 X 192"
-msgstr "Haupt-Icon 192×192"
+msgstr "Haupt-Icon 192 x 192"
 
 msgid "Adaptive Foreground 432 X 432"
-msgstr "Angepasster Vordergrund 432×432"
+msgstr "Angepasster Vordergrund 432 x 432"
 
 msgid "Adaptive Background 432 X 432"
-msgstr "Angepasster Hintergrund 432×432"
-
-msgid "Adaptive Monochrome 432 X 432"
-msgstr "Angepasstes Monochrom 432×432"
+msgstr "Angepasster Hintergrund 432 x 432"
 
 msgid "Gradle Build"
 msgstr "Gradle-Build"
@@ -5381,13 +4610,10 @@ msgid "Export Format"
 msgstr "Exportformat"
 
 msgid "Min SDK"
-msgstr "Min. SDK"
+msgstr "Min SDK"
 
 msgid "Target SDK"
-msgstr "Ziel-SDK"
-
-msgid "Custom Theme Attributes"
-msgstr "Eigene Theme-Attribute"
+msgstr "Ziel SDK"
 
 msgid "Keystore"
 msgstr "Keystore"
@@ -5455,9 +4681,6 @@ msgstr "Zum Ablehnen wischen"
 msgid "Immersive Mode"
 msgstr "Immersionsmodus"
 
-msgid "Edge to Edge"
-msgstr "Kante zu Kante"
-
 msgid "Support Small"
 msgstr "Kleine Geräte unterstützen"
 
@@ -5515,59 +4738,35 @@ msgstr "Eigene Hintergrundfarbe verwenden"
 msgid "Custom BG Color"
 msgstr "Eigene Hintergrundfarbe"
 
-msgid "Performance Gaming Tier"
-msgstr "Performance-Gaming-Stufe"
-
-msgid "Performance A 12"
-msgstr "Performance A 12"
-
 msgid "Settings 58 X 58"
-msgstr "Einstellungen 58×58"
+msgstr "Einstellungen 58 X 58"
 
 msgid "Settings 87 X 87"
-msgstr "Einstellungen 87×87"
+msgstr "Einstellungen 87 X 87"
 
 msgid "Notification 40 X 40"
-msgstr "Benachrichtigung 40×40"
+msgstr "Benachrichtigung 40 X 40"
 
 msgid "Notification 60 X 60"
-msgstr "Benachrichtigung 60×60"
-
-msgid "Notification 76 X 76"
-msgstr "Benachrichtigung 76×76"
-
-msgid "Notification 114 X 114"
-msgstr "Benachrichtigung 114×114"
+msgstr "Benachrichtigung 60 X 60"
 
 msgid "Spotlight 80 X 80"
-msgstr "Spotlight 80×80"
-
-msgid "Spotlight 120 X 120"
-msgstr "Spotlight 120×120"
+msgstr "Spotlight 80 x 80"
 
 msgid "iPhone 120 X 120"
-msgstr "iPhone 120×120"
+msgstr "iPhone 120 x 120"
 
 msgid "iPhone 180 X 180"
-msgstr "iPhone 180×180"
+msgstr "iPhone 180 x 180"
 
 msgid "iPad 167 X 167"
-msgstr "iPad 167×167"
+msgstr "iPad 167 x 167"
 
 msgid "iPad 152 X 152"
-msgstr "iPad 152×152"
-
-msgid "iOS 128 X 128"
-msgstr "iOS 128×128"
-
-msgid "iOS 192 X 192"
-msgstr "iOS 192×192"
-
-msgid "iOS 136 X 136"
-msgstr "iOS 136×136"
+msgstr "iPad 152 x 152"
 
 msgid "App Store 1024 X 1024"
-msgstr "App Store 1024×1024"
+msgstr "App Store 1024 x 1024"
 
 msgid "Architecture"
 msgstr "Architektur"
@@ -5590,26 +4789,11 @@ msgstr "Skript bereinigen"
 msgid "macOS"
 msgstr "macOS"
 
-msgid "rcodesign"
-msgstr "rcodesign"
-
-msgid "actool"
-msgstr "actool"
-
 msgid "Distribution Type"
 msgstr "Verteilungstyp"
 
-msgid "Liquid Glass Icon"
-msgstr "Liquid-Glass-Icon"
-
 msgid "Copyright Localized"
 msgstr "Copyright-Lokalisierung"
-
-msgid "Min macOS Version x86 64"
-msgstr "Min. macOS-Version x86 64"
-
-msgid "Min macOS Version arm64"
-msgstr "Min. macOS-Version arm64"
 
 msgid "Export Angle"
 msgstr "Winkel exportieren"
@@ -5720,7 +4904,7 @@ msgid "Files Movies"
 msgstr "Videodateien"
 
 msgid "Files User Selected"
-msgstr "Ausgewählte Dateien"
+msgstr "Benutzergewählte Dateien"
 
 msgid "Helper Executables"
 msgstr "Ausführbare Helferdateien"
@@ -5745,18 +4929,6 @@ msgstr "API-Schlüssel"
 
 msgid "API Key ID"
 msgstr "API-Schlüssel-ID"
-
-msgid "Microphone Usage Description"
-msgstr "Mikrofon-Nutzungsbeschreibung"
-
-msgid "Microphone Usage Description Localized"
-msgstr "Mikrofon-Nutzungsbeschreibung Lokalisierung"
-
-msgid "Camera Usage Description"
-msgstr "Kamera-Nutzungsbeschreibung"
-
-msgid "Camera Usage Description Localized"
-msgstr "Kamera-Nutzungsbeschreibung Lokalisierung"
 
 msgid "Location Usage Description"
 msgstr "Standortnutzungsbeschreibung"
@@ -5812,9 +4984,6 @@ msgstr "Entfernbare-Laufwerke-Nutzungsbeschreibung"
 msgid "Removable Volumes Usage Description Localized"
 msgstr "Entfernbare-Laufwerke-Nutzungsbeschreibung, lokalisiert"
 
-msgid "Min visionOS Version"
-msgstr "Min. visionOS-Version"
-
 msgid "Web"
 msgstr "Web"
 
@@ -5843,7 +5012,7 @@ msgid "Thread Support"
 msgstr "Thread-Unterstützung"
 
 msgid "VRAM Texture Compression"
-msgstr "VRAM-Texturkomprimierung"
+msgstr "VRAM-Texturkompression"
 
 msgid "For Desktop"
 msgstr "Für Desktop"
@@ -5890,17 +5059,8 @@ msgstr "Icon 180×180"
 msgid "Icon 512 X 512"
 msgstr "Icon 512×512"
 
-msgid "Emscripten Pool Size"
-msgstr "Emscripten-Poolgröße"
-
-msgid "Godot Pool Size"
-msgstr "Godot-Poolgröße"
-
 msgid "signtool"
 msgstr "Signiertool"
-
-msgid "osslsigncode"
-msgstr "osslsigncode"
 
 msgid "Identity Type"
 msgstr "Identitäts-Typ"
@@ -5956,6 +5116,12 @@ msgstr "Geschwindigkeitsskalierung"
 msgid "Centered"
 msgstr "Zentriert"
 
+msgid "Flip H"
+msgstr "H spiegeln"
+
+msgid "Flip V"
+msgstr "V spiegeln"
+
 msgid "Current"
 msgstr "Aktuell"
 
@@ -5975,7 +5141,7 @@ msgid "Stream Paused"
 msgstr "Abspielen pausiert"
 
 msgid "Max Distance"
-msgstr "Max. Distanz"
+msgstr "Max Distanz"
 
 msgid "Attenuation"
 msgstr "Abschwächung"
@@ -6003,9 +5169,6 @@ msgstr "Ankermodus"
 
 msgid "Ignore Rotation"
 msgstr "Rotation ignorieren"
-
-msgid "Custom Viewport"
-msgstr "Eigener Viewport"
 
 msgid "Process Callback"
 msgstr "Prozess-Callback"
@@ -6097,9 +5260,6 @@ msgstr "Explosivität"
 msgid "Randomness"
 msgstr "Zufälligkeit"
 
-msgid "Use Fixed Seed"
-msgstr "Fester Seed verwenden"
-
 msgid "Lifetime Randomness"
 msgstr "Lebensdauer-Zufälligkeit"
 
@@ -6129,6 +5289,9 @@ msgstr "Kugelradius"
 
 msgid "Rect Extents"
 msgstr "Rechteckausmaße"
+
+msgid "Points"
+msgstr "Punkte"
 
 msgid "Normals"
 msgstr "Normalen"
@@ -6179,7 +5342,7 @@ msgid "Accel Min"
 msgstr "Beschleunigung Min"
 
 msgid "Accel Max"
-msgstr "Max. Beschleunigung"
+msgstr "Beschleunigung Max"
 
 msgid "Accel Curve"
 msgstr "Beschleunigungskurve"
@@ -6197,7 +5360,7 @@ msgid "Damping Min"
 msgstr "Dämpfung Min"
 
 msgid "Damping Max"
-msgstr "Max. Dämpfung"
+msgstr "Dämpfung Max"
 
 msgid "Damping Curve"
 msgstr "Dämpfungskurve"
@@ -6209,7 +5372,7 @@ msgid "Angle Min"
 msgstr "Winkel Min"
 
 msgid "Angle Max"
-msgstr "Max. Winkel"
+msgstr "Winkel Max"
 
 msgid "Angle Curve"
 msgstr "Winkelkurve"
@@ -6392,7 +5555,7 @@ msgid "Target Desired Distance"
 msgstr "Gewünschte Zieldistanz"
 
 msgid "Path Max Distance"
-msgstr "Max. Pfad-Distanz"
+msgstr "Max Pfad-Distanz"
 
 msgid "Pathfinding Algorithm"
 msgstr "Wegfindungs-Algorithmus"
@@ -6401,16 +5564,13 @@ msgid "Path Postprocessing"
 msgstr "Pfad-Postprocessing"
 
 msgid "Path Metadata Flags"
-msgstr "Pfad-Metadaten-Flags"
+msgstr "Pfad-Metadaten Flags"
 
 msgid "Simplify Path"
 msgstr "Pfad vereinfachen"
 
 msgid "Simplify Epsilon"
 msgstr "Epsilon vereinfachen"
-
-msgid "Path Search Max Distance"
-msgstr "Max. Pfad-Suchdistanz"
 
 msgid "Neighbor Distance"
 msgstr "Nachbardistanz"
@@ -6466,14 +5626,11 @@ msgstr "Reisekosten"
 msgid "Vertices"
 msgstr "Vertices"
 
-msgid "NavigationPolygon"
-msgstr "NavigationPolygon"
-
 msgid "Affect Navigation Mesh"
 msgstr "Navigations-Mesh beeinflussen"
 
 msgid "Carve Navigation Mesh"
-msgstr "Navigations-Mesh einschneiden"
+msgstr "Navigation Mesh einschneiden"
 
 msgid "Navigation Polygon"
 msgstr "Navigationspolygon"
@@ -6855,7 +6012,7 @@ msgid "Rest"
 msgstr "Standardpose"
 
 msgid "Modification Stack"
-msgstr "Modifikationsstack"
+msgstr "Modifikations-Stack"
 
 msgid "Hframes"
 msgstr "H-Frames"
@@ -6868,6 +6025,33 @@ msgstr "Framekoordinaten"
 
 msgid "Filter Clip Enabled"
 msgstr "Filter-Clip aktiviert"
+
+msgid "Tile Set"
+msgstr "Tile Set"
+
+msgid "Rendering Quadrant Size"
+msgstr "Renderquadrantengröße"
+
+msgid "Collision Animatable"
+msgstr "Kollision animierbar"
+
+msgid "Collision Visibility Mode"
+msgstr "Kollisionssichtbarkeitsmodus"
+
+msgid "Navigation Visibility Mode"
+msgstr "Navigationssichtbarkeitsmodus"
+
+msgid "Y Sort Origin"
+msgstr "Y-Sortierungsursprung"
+
+msgid "X Draw Order Reversed"
+msgstr "X-Zeichenreihenfolge umgekehrt"
+
+msgid "Collision Enabled"
+msgstr "Kollision aktiviert"
+
+msgid "Use Kinematic Bodies"
+msgstr "Kinematische Bodys verwenden"
 
 msgid "Enabling"
 msgstr "Aktivieren"
@@ -6882,10 +6066,10 @@ msgid "Attenuation Model"
 msgstr "Dämpfungsmodell"
 
 msgid "Unit Size"
-msgstr "Einheitengröße"
+msgstr "Einheit Größe"
 
 msgid "Max dB"
-msgstr "Max. dB"
+msgstr "Max dB"
 
 msgid "Emission Angle"
 msgstr "Emissionswinkel"
@@ -6897,7 +6081,7 @@ msgid "Filter Attenuation dB"
 msgstr "Filterdämpfung dB"
 
 msgid "Attenuation Filter"
-msgstr "Dämpfungsfilter"
+msgstr "Dämfungsfilter"
 
 msgid "Cutoff Hz"
 msgstr "Cutoff-Frequenz Hz"
@@ -6918,13 +6102,7 @@ msgid "Bone Idx"
 msgstr "Knochenindex"
 
 msgid "Override Pose"
-msgstr "Pose überschreiben"
-
-msgid "Use External Skeleton"
-msgstr "Externes Skelett verwenden"
-
-msgid "External Skeleton"
-msgstr "Externes Skelett"
+msgstr "Überschreibe Pose"
 
 msgid "Keep Aspect"
 msgstr "Seitenverhältnis beibehalten"
@@ -6993,6 +6171,9 @@ msgstr "Parameter"
 msgid "Emission Energy"
 msgstr "Emissionsenergie"
 
+msgid "Modulate"
+msgstr "Modulation"
+
 msgid "Albedo Mix"
 msgstr "Albedo-Mix"
 
@@ -7054,10 +6235,10 @@ msgid "Fade Mode"
 msgstr "Fading-Modus"
 
 msgid "Max Iterations"
-msgstr "Max. Iterationen"
+msgstr "Max Iterationen"
 
 msgid "Min Distance"
-msgstr "Min. Distanz"
+msgstr "Min Distanz"
 
 msgid "Deterministic"
 msgstr "Deterministisch"
@@ -7096,16 +6277,19 @@ msgid "Alpha Antialiasing Edge"
 msgstr "Alpha-Antialiasing-Kante"
 
 msgid "Render Priority"
-msgstr "Renderpriorität"
+msgstr "Render-Priorität"
 
 msgid "Outline Render Priority"
-msgstr "Renderpriorität"
+msgstr "Render-Priorität"
 
 msgid "Text"
 msgstr "Text"
 
 msgid "Outline Modulate"
 msgstr "Übersicht ändern"
+
+msgid "Font"
+msgstr "Schriftart"
 
 msgid "Horizontal Alignment"
 msgstr "Horizontale Ausrichtung"
@@ -7176,9 +6360,6 @@ msgstr "Deckkraft"
 msgid "Blur"
 msgstr "Unschärfe"
 
-msgid "Sky Mode"
-msgstr "Himmelsmodus"
-
 msgid "Directional Shadow"
 msgstr "Gerichteter Schatten"
 
@@ -7200,6 +6381,9 @@ msgstr "Fading-Start"
 msgid "Pancake Size"
 msgstr "Pancake-Größe"
 
+msgid "Sky Mode"
+msgstr "Himmelsmodus"
+
 msgid "Omni"
 msgstr "Omni"
 
@@ -7212,29 +6396,8 @@ msgstr "Scheinwerfer"
 msgid "Angle Attenuation"
 msgstr "Winkel-Abschwächung"
 
-msgid "Area"
-msgstr "Gebiet"
-
-msgid "Normalize Energy"
-msgstr "Energie normalisieren"
-
-msgid "Lightmap Textures"
-msgstr "Lightmap-Texturen"
-
-msgid "Shadowmask Textures"
-msgstr "Schattenmaske-Texturen"
-
-msgid "Light Texture"
-msgstr "Lichttextur"
-
 msgid "Quality"
 msgstr "Qualität"
-
-msgid "Supersampling"
-msgstr "Supersampling"
-
-msgid "Supersampling Factor"
-msgstr "Supersampling-Faktor"
 
 msgid "Bounces"
 msgstr "Abprälle"
@@ -7244,9 +6407,6 @@ msgstr "Indirekte Energie abprallen"
 
 msgid "Directional"
 msgstr "Direktional"
-
-msgid "Shadowmask Mode"
-msgstr "Schattenmaske-Modus"
 
 msgid "Use Texture for Bounces"
 msgstr "Textur für Abprallen verwenden"
@@ -7293,62 +6453,17 @@ msgstr "Lichtdaten"
 msgid "Exclude"
 msgstr "Ausschließen"
 
-msgid "Chains"
-msgstr "Ketten"
-
 msgid "Target Node"
 msgstr "Ziel-Node"
 
 msgid "Use Secondary Rotation"
 msgstr "Sekundärdrehung verwenden"
 
-msgid "Origin Settings"
-msgstr "Ursprungseinstellungen"
-
 msgid "From"
 msgstr "Von"
 
-msgid "External Node"
-msgstr "Externer Node"
-
-msgid "Time Based Interpolation"
-msgstr "Zeitbasierte Interpolation"
-
-msgid "Transition Type"
-msgstr "Übergangstyp"
-
-msgid "Angle Limitation"
-msgstr "Winkelbegrenzung"
-
-msgid "Use Angle Limitation"
-msgstr "Winkelbegrenzung verwenden"
-
-msgid "Primary Positive Limit Angle"
-msgstr "Primärer positiver Grenzwinkel"
-
-msgid "Primary Positive Damp Threshold"
-msgstr "Primäre positive Dämpfungsschwelle"
-
-msgid "Primary Negative Limit Angle"
-msgstr "Primärer negativer Grenzwinkel"
-
-msgid "Primary Negative Damp Threshold"
-msgstr "Primäre negative Dämpfungsschwelle"
-
-msgid "Secondary Positive Limit Angle"
-msgstr "Sekundärer positiver Grenzwinkel"
-
-msgid "Secondary Positive Damp Threshold"
-msgstr "Sekundäre positive Dämpfungsschwelle"
-
-msgid "Secondary Negative Limit Angle"
-msgstr "Sekundärer negativer Grenzwinkel"
-
-msgid "Secondary Negative Damp Threshold"
-msgstr "Sekundäre negative Dämpfungsschwelle"
-
 msgid "Surface Material Override"
-msgstr "Oberflächen-Materialüberschreibung"
+msgstr "Oberflächen-Material-Überschreibung"
 
 msgid "Path Height Offset"
 msgstr "Pfadhöhenversatz"
@@ -7483,7 +6598,7 @@ msgid "Params"
 msgstr "Parameter"
 
 msgid "Max Impulse"
-msgstr "Max. Impuls"
+msgstr "Max Impuls"
 
 msgid "Solver Priority"
 msgstr "Solver-Priorität"
@@ -7699,7 +6814,7 @@ msgid "Travel"
 msgstr "Reisen"
 
 msgid "Max Force"
-msgstr "Max. Kraft"
+msgstr "Max Kraft"
 
 msgid "Origin Offset"
 msgstr "Ursprungsversatz"
@@ -7749,6 +6864,9 @@ msgstr "Wurzelknochen"
 msgid "Tip Bone"
 msgstr "Endknochen"
 
+msgid "Target"
+msgstr "Ziel"
+
 msgid "Override Tip Basis"
 msgstr "Endknochen-Basis überschreiben"
 
@@ -7767,17 +6885,11 @@ msgstr "Einfluss"
 msgid "Position Offset"
 msgstr "Positionsversatz"
 
-msgid "Rotation Offset"
-msgstr "Rotationsversatz"
-
 msgid "Inside"
 msgstr "Innerhalb"
 
-msgid "External Force"
-msgstr "Externe Kraft"
-
-msgid "Max Length"
-msgstr "Maximale Länge"
+msgid "Track Physics Step"
+msgstr "Physikschritt verfolgen"
 
 msgid "Sorting"
 msgstr "Sortierung"
@@ -7786,10 +6898,10 @@ msgid "Geometry"
 msgstr "Geometrie"
 
 msgid "Material Override"
-msgstr "Materialüberschreibung"
+msgstr "Material-Überschreibung"
 
 msgid "Material Overlay"
-msgstr "Materialüberlagerung"
+msgstr "Material-Überlagerung"
 
 msgid "Transparency"
 msgstr "Transparenz"
@@ -7808,9 +6920,6 @@ msgstr "Occlusion-Culling ignorieren"
 
 msgid "Global Illumination"
 msgstr "Global Illumination"
-
-msgid "Lightmap Texel Scale"
-msgstr "Lightmap-Texel-Skalierung"
 
 msgid "Lightmap Scale"
 msgstr "Lightmap-Skalierung"
@@ -7848,9 +6957,6 @@ msgstr "Weltskalierung"
 msgid "Play Mode"
 msgstr "Abspielmodus"
 
-msgid "Advance on Start"
-msgstr "Vorlauf beim Start"
-
 msgid "Use Custom Timeline"
 msgstr "Eigene Zeitleiste verwenden"
 
@@ -7881,9 +6987,6 @@ msgstr "Fade-Out-Kurve"
 msgid "Break Loop at End"
 msgstr "Schleife am Ende abbrechen"
 
-msgid "Abort on Reset"
-msgstr "Bei Reset abbrechen"
-
 msgid "Auto Restart"
 msgstr "Auto-Neustarten"
 
@@ -7895,9 +6998,6 @@ msgstr "Zeitverzögerung"
 
 msgid "Random Delay"
 msgstr "Zufällige Zeitverzögerung"
-
-msgid "Explicit Elapse"
-msgstr "Expliziter Zeitablauf"
 
 msgid "Xfade Time"
 msgstr "Cross-Fade-Zeit"
@@ -7949,9 +7049,6 @@ msgstr "Wurzelbewegung"
 
 msgid "Track"
 msgstr "Track"
-
-msgid "Local"
-msgstr "Lokal"
 
 msgid "Callback Mode"
 msgstr "Callback-Modus"
@@ -8073,125 +7170,11 @@ msgstr "Vertikale Icon-Ausrichtung"
 msgid "Expand Icon"
 msgstr "Icon vergrößern"
 
-msgid "Normal Mirrored"
-msgstr "Normal gespiegelt"
-
-msgid "Pressed Mirrored"
-msgstr "Gedrückt gespiegelt"
-
-msgid "Hover"
-msgstr "Schweben"
-
-msgid "Hover Mirrored"
-msgstr "Darüberfahren gespiegelt"
-
-msgid "Hover Pressed"
-msgstr "Darüberfahren gedrückt"
-
-msgid "Disabled Mirrored"
-msgstr "Deaktiviert gespiegelt"
-
-msgid "Font Focus Color"
-msgstr "Schriftfarbe Fokus"
-
-msgid "Font Pressed Color"
-msgstr "Schriftfarbe gedrückt"
-
-msgid "Font Hover Color"
-msgstr "Schriftfarbe darüberfahren"
-
-msgid "Font Hover Pressed Color"
-msgstr "Schriftfarbe darüberfahren gedrückt"
-
-msgid "Font Disabled Color"
-msgstr "Schriftfarbe deaktiviert"
-
-msgid "Font Outline Color"
-msgstr "Schriftfarbe Umriss"
-
-msgid "Icon Normal Color"
-msgstr "Iconfarbe normal"
-
-msgid "Icon Focus Color"
-msgstr "Iconfarbe Fokus"
-
-msgid "Icon Pressed Color"
-msgstr "Iconfarbe gedrückt"
-
-msgid "Icon Hover Color"
-msgstr "Iconfarbe darüberfahren"
-
-msgid "Icon Hover Pressed Color"
-msgstr "Iconfarbe darüberfahren gedrückt"
-
-msgid "Icon Disabled Color"
-msgstr "Iconfarbe deaktiviert"
-
-msgid "H Separation"
-msgstr "H-Trennung"
-
-msgid "Icon Max Width"
-msgstr "Max. Iconbreite"
-
-msgid "Align to Largest Stylebox"
-msgstr "An größter Stylebox ausrichten"
-
 msgid "Use Top Left"
 msgstr "Oben-Links verwenden"
 
-msgid "Check V Offset"
-msgstr "V-Versatz angekreuzt"
-
-msgid "Unchecked"
-msgstr "Nicht angekreuzt"
-
-msgid "Radio Checked"
-msgstr "Radiobutton ausgewählt"
-
-msgid "Radio Unchecked"
-msgstr "Radiobutton nicht ausgewählt"
-
-msgid "Checked Disabled"
-msgstr "Angekreuzt deaktiviert"
-
-msgid "Unchecked Disabled"
-msgstr "Nicht angekreuzt deaktiviert"
-
-msgid "Radio Checked Disabled"
-msgstr "Radiobutton ausgewählt deaktiviert"
-
-msgid "Radio Unchecked Disabled"
-msgstr "Radiobutton nicht ausgewählt deaktiviert"
-
-msgid "Checkbox Checked Color"
-msgstr "Farbe ausgewähltes Kontrollkästchen"
-
-msgid "Checkbox Unchecked Color"
-msgstr "Farbe nicht ausgewähltes Kontrollkästchen"
-
-msgid "Checked Mirrored"
-msgstr "Angekreuzt gespiegelt"
-
-msgid "Unchecked Mirrored"
-msgstr "Nicht angekreuzt gespiegelt"
-
-msgid "Checked Disabled Mirrored"
-msgstr "Angekreuzt deaktiviert gespiegelt"
-
-msgid "Unchecked Disabled Mirrored"
-msgstr "Nicht angekreuzt deaktiviert gespiegelt"
-
-msgid "Button Checked Color"
-msgstr "Farbe ausgewählter Button"
-
-msgid "Button Unchecked Color"
-msgstr "Farbe nicht ausgewählter Button"
-
 msgid "Symbol Lookup on Click"
-msgstr "Icon bei Klick nachschlagen"
-
-msgid "Symbol Tooltip on Hover"
-msgstr "Icon-Tooltip beim Darüberfahren"
+msgstr "Symbol bei Klick nachschlagen"
 
 msgid "Line Folding"
 msgstr "Zeileneinklappen"
@@ -8250,83 +7233,8 @@ msgstr "Hervorhebung von Treffern"
 msgid "Pairs"
 msgstr "Paare"
 
-msgid "Code Folding Color"
-msgstr "Codeeinklappen-Farbe"
-
-msgid "Folded Code Region Color"
-msgstr "Eingeklappte Code-Region Farbe"
-
-msgid "Can Fold"
-msgstr "Kann einklappen"
-
-msgid "Folded"
-msgstr "Eingeklappt"
-
-msgid "Can Fold Code Region"
-msgstr "Kann Coderegion einklappen"
-
-msgid "Folded Code Region"
-msgstr "Einklappte Coderegion"
-
-msgid "Folded EOL Icon"
-msgstr "Eingeklapptes EOL-Icon"
-
-msgid "Breakpoint Color"
-msgstr "Haltepunktfarbe"
-
-msgid "Breakpoint"
-msgstr "Haltepunkt"
-
-msgid "Bookmark Color"
-msgstr "Lesezeichenfarbe"
-
-msgid "Bookmark"
-msgstr "Lesezeichen"
-
-msgid "Executing Line Color"
-msgstr "Ausführende-Zeile-Farbe"
-
-msgid "Executing Line"
-msgstr "Ausführende Zeile"
-
-msgid "Line Number Color"
-msgstr "Zeilennummerfarbe"
-
-msgid "Completion Max Width"
-msgstr "Vervollständigung maximale Breite"
-
-msgid "Completion Lines"
-msgstr "Vervollständigung Zeilen"
-
-msgid "Completion Scroll Width"
-msgstr "Vervollständigung Scrollbreite"
-
-msgid "Completion Scroll Color"
-msgstr "Vervollständigung Scrollen-Farbe"
-
-msgid "Completion Scroll Hovered Color"
-msgstr "Vervollständigung Scrollen-Hover-Farbe"
-
-msgid "Completion Background Color"
-msgstr "Vervollständigung Hintergrundfarbe"
-
-msgid "Completion Selected Color"
-msgstr "Vervollständigung Auswahlfarbe"
-
-msgid "Completion Existing Color"
-msgstr "Vervollständigung-Existierend Farbe"
-
-msgid "Line Length Guideline Color"
-msgstr "Zeilenlängen-Hilfslinienfarbe"
-
-msgid "Brace Mismatch Color"
-msgstr "Klammerfehlerfarbe"
-
 msgid "Edit Alpha"
 msgstr "Alpha bearbeiten"
-
-msgid "Edit Intensity"
-msgstr "Intensität bearbeiten"
 
 msgid "Color Mode"
 msgstr "Farbmodus"
@@ -8358,75 +7266,6 @@ msgstr "Hex sichtbar"
 msgid "Presets Visible"
 msgstr "Vorgaben sichtbar"
 
-msgid "Label Width"
-msgstr "Labelbreite"
-
-msgid "SV Width"
-msgstr "SV-Breite"
-
-msgid "SV Height"
-msgstr "SV-Höhe"
-
-msgid "H Width"
-msgstr "H-Breite"
-
-msgid "Center Slider Grabbers"
-msgstr "Schiebereglergreifer zentrieren"
-
-msgid "Screen Picker"
-msgstr "Farbauswähler"
-
-msgid "Expanded Arrow"
-msgstr "Expandierter Pfeil"
-
-msgid "Folded Arrow"
-msgstr "Eingeklappter Pfeil"
-
-msgid "Add Preset"
-msgstr "Vorgabe hinzufügen"
-
-msgid "Shape Rect"
-msgstr "Shape Rechteck"
-
-msgid "Shape Rect Wheel"
-msgstr "Shape Rechtecksrad"
-
-msgid "Shape Circle"
-msgstr "Shape Kreis"
-
-msgid "Bar Arrow"
-msgstr "Leistenpfeil"
-
-msgid "Sample BG"
-msgstr "Beispiel-HG"
-
-msgid "Sample Revert"
-msgstr "Sample rückgängig"
-
-msgid "Overbright Indicator"
-msgstr "Überhellanzeiger"
-
-msgid "Picker Cursor"
-msgstr "Pipetten-Mauszeiger"
-
-msgid "Color Hue"
-msgstr "Farbton"
-
-msgid "Tab Unselected"
-msgstr "Tab nicht ausgewählt"
-
-msgid "Tab Selected"
-msgstr "Tab ausgewählt"
-
-msgid "BG"
-msgstr "BG"
-
-msgid "Preset FG"
-msgstr "Vorgabe VG"
-
-msgid "Preset BG"
-msgstr "Vorgabe HG"
-
 msgid "Theme Overrides"
 msgstr "Theme-Überschreibungen"
 
@@ -8441,12 +7280,6 @@ msgstr "Stile"
 
 msgid "Custom Minimum Size"
 msgstr "Benutzerdefinierte Minimalgröße"
-
-msgid "Custom Maximum Size"
-msgstr "Benutzerdefinierte Maximalgröße"
-
-msgid "Propagate Maximum Size"
-msgstr "Maximalgröße übertragen"
 
 msgid "Clip Contents"
 msgstr "Inhalte abschneiden"
@@ -8475,29 +7308,17 @@ msgstr "Containergröße"
 msgid "Stretch Ratio"
 msgstr "Streckungsverhältnis"
 
-msgid "Pivot"
-msgstr "Pivot"
-
-msgid "Pivot Ratio"
-msgstr "Pivot-Verhältnis"
-
-msgid "Visual Only"
-msgstr "Nur visuell"
-
 msgid "Localize Numeral System"
 msgstr "Zahlensystem lokalisieren"
 
 msgid "Layout Direction"
 msgstr "Layout-Richtung"
 
-msgid "Translation Context"
-msgstr "Übersetzungskontext"
-
 msgid "Tooltip"
 msgstr "Tooltip"
 
-msgid "Auto Translate Mode"
-msgstr "Automatischer Übersetzungsmodus"
+msgid "Focus"
+msgstr "Fokus"
 
 msgid "Neighbor Left"
 msgstr "Nachbar links"
@@ -8514,9 +7335,6 @@ msgstr "Nachbar unten"
 msgid "Previous"
 msgstr "Vorherige"
 
-msgid "Behavior Recursive"
-msgstr "Rekursives Verhalten"
-
 msgid "Mouse"
 msgstr "Maus"
 
@@ -8531,12 +7349,6 @@ msgstr "Tastenkürzelkontext"
 
 msgid "Live"
 msgstr "Live"
-
-msgid "Described by Nodes"
-msgstr "Durch Nodes beschrieben"
-
-msgid "Labeled by Nodes"
-msgstr "Durch Nodes gekennzeichnet"
 
 msgid "Type Variation"
 msgstr "Typvariation"
@@ -8555,9 +7367,6 @@ msgstr "Bei Escape schließen"
 
 msgid "Autowrap"
 msgstr "Autoumbrechen"
-
-msgid "Buttons Separation"
-msgstr "Button-Trennung"
 
 msgid "Cancel Button Text"
 msgstr "Abbrechen-Button-Text"
@@ -8583,107 +7392,14 @@ msgstr "Nativen Dialog verwenden"
 msgid "Options"
 msgstr "Optionen"
 
-msgid "Favorites Enabled"
-msgstr "Favoriten aktiviert"
-
-msgid "Recent List Enabled"
-msgstr "Aktuelle Liste aktiviert"
-
-msgid "Layout Toggle Enabled"
-msgstr "Layout-Umschalter aktiviert"
-
-msgid "Deleting Enabled"
-msgstr "Löschen aktiviert"
-
-msgid "Parent Folder"
-msgstr "Übergeordneter Ordner"
-
-msgid "Forward Folder"
-msgstr "Ordner vorwärts"
-
-msgid "Back Folder"
-msgstr "Ordner zurück"
-
-msgid "Reload"
-msgstr "Neu laden"
-
-msgid "Favorite"
-msgstr "Favorit"
-
-msgid "Toggle Hidden"
-msgstr "Versteckte ein-/ausschalten"
-
-msgid "Folder"
-msgstr "Ordner"
-
-msgid "Toggle Filename Filter"
-msgstr "Dateinamensfilter umschalten"
-
-msgid "File"
-msgstr "Datei"
-
-msgid "Create Folder"
-msgstr "Ordner erstellen"
-
-msgid "Sort"
-msgstr "Sortieren"
-
-msgid "Favorite Up"
-msgstr "Favorit hoch"
-
-msgid "Favorite Down"
-msgstr "Favorit runter"
-
-msgid "Thumbnail Mode"
-msgstr "Vorschaubildmodus"
-
-msgid "List Mode"
-msgstr "Listenmodus"
-
-msgid "File Thumbnail"
-msgstr "Datei-Vorschaubild"
-
-msgid "Folder Thumbnail"
-msgstr "Ordner-Vorschaubild"
-
-msgid "Folder Icon Color"
-msgstr "Ordner-Icon-Farbe"
-
-msgid "File Icon Color"
-msgstr "Datei-Icon-Farbe"
-
-msgid "File Disabled Color"
-msgstr "Dateifarbe deaktiviert"
-
 msgid "Last Wrap Alignment"
 msgstr "Ausrichtung des letzten Umbruchs"
 
 msgid "Reverse Fill"
 msgstr "Füllung Rückseite"
 
-msgid "V Separation"
-msgstr "V-Trennung"
-
-msgid "Title Alignment"
-msgstr "Titelausrichtung"
-
-msgid "Title Position"
-msgstr "Titelposition"
-
-msgid "Foldable Group"
-msgstr "Einklappbare Gruppe"
-
-msgid "Title Panel"
-msgstr "Panel-Titel"
-
-msgid "Allow Folding All"
-msgstr "Einklappen für alle erlauben"
-
-msgid "Resizer"
-msgstr "Versteller"
-
-msgid "Resizer Color"
-msgstr "Versteller-Farbe"
+msgid "Folded"
+msgstr "Eingeklappt"
 
 msgid "Show Grid"
 msgstr "Raster anzeigen"
@@ -8700,23 +7416,17 @@ msgstr "Panning-Vorgabe"
 msgid "Right Disconnects"
 msgstr "Rechts trennt Verbindung"
 
-msgid "Type Names"
-msgstr "Typnamen"
-
 msgid "Connection Lines"
 msgstr "Verbindungslinien"
 
 msgid "Curvature"
 msgstr "Krümmung"
 
-msgid "Connections"
-msgstr "Verbindungen"
-
 msgid "Zoom Min"
 msgstr "Zoom Min"
 
 msgid "Zoom Max"
-msgstr "Max. Zoom"
+msgstr "Zoom Max"
 
 msgid "Zoom Step"
 msgstr "Zoom-Schrittweite"
@@ -8742,68 +7452,11 @@ msgstr "Übersichtskarten-Button anzeigen"
 msgid "Show Arrange Button"
 msgstr "Anordnungs-Button anzeigen"
 
-msgid "Panel Focus"
-msgstr "Panelfokus"
-
-msgid "Grid Major"
-msgstr "Hauptraster"
-
-msgid "Grid Minor"
-msgstr "Nebenraster"
-
-msgid "Activity"
-msgstr "Aktivität"
-
-msgid "Connection Hover Tint Color"
-msgstr "Farbton Verbindungs-Schweben"
-
-msgid "Connection Valid Target Tint Color"
-msgstr "Farbton Verbindung Gültiges Ziel"
-
-msgid "Connection Rim Color"
-msgstr "Randfarbe Verbindung"
-
-msgid "Selection Fill"
-msgstr "Auswahlfüllung"
-
-msgid "Selection Stroke"
-msgstr "Auswahlstrichart"
-
-msgid "Menu Panel"
-msgstr "Menüpanel"
-
-msgid "Zoom In"
-msgstr "Hereinzoomen"
-
-msgid "Zoom Out"
-msgstr "Hinauszoomen"
-
-msgid "Zoom Reset"
-msgstr "Zoom zurücksetzen"
-
-msgid "Snapping Toggle"
-msgstr "Einrasten ein/-ausschalten"
-
-msgid "Grid Toggle"
-msgstr "Raster ein-/ausschalten"
-
-msgid "Minimap Toggle"
-msgstr "Übersichtskarte ein-/ausschalten"
-
-msgid "Port Hotzone Inner Extent"
-msgstr "Port-Hotzone inneres Ausmaß"
-
-msgid "Port Hotzone Outer Extent"
-msgstr "Port-Hotzone äußeres Ausmaß"
-
 msgid "Draggable"
 msgstr "Ziehbar"
 
 msgid "Selected"
 msgstr "Ausgewählt"
-
-msgid "Scaling Menus"
-msgstr "Menüs skalieren"
 
 msgid "Autoshrink Enabled"
 msgstr "Auto-Schrumpfen aktiviert"
@@ -8814,26 +7467,8 @@ msgstr "Autoschrumpf-Rand"
 msgid "Drag Margin"
 msgstr "Schlepprand"
 
-msgid "Panel Selected"
-msgstr "Panel ausgewählt"
-
-msgid "Titlebar"
-msgstr "Titelleiste"
-
-msgid "Titlebar Selected"
-msgstr "Titelleiste ausgewählt"
-
 msgid "Ignore Invalid Connection Type"
 msgstr "Ungültigen Verbindungstyp ignorieren"
-
-msgid "Slot"
-msgstr "Slot"
-
-msgid "Slot Selected"
-msgstr "Slot ausgewählt"
-
-msgid "Port H Offset"
-msgstr "Port-H-Versatz"
 
 msgid "Select Mode"
 msgstr "Auswahlmodus"
@@ -8848,10 +7483,7 @@ msgid "Allow Search"
 msgstr "Suchen erlauben"
 
 msgid "Max Text Lines"
-msgstr "Max. Textzeilen"
-
-msgid "Auto Width"
-msgstr "Automatische Breite"
+msgstr "Max Textzeilen"
 
 msgid "Auto Height"
 msgstr "Automatische Höhe"
@@ -8876,48 +7508,6 @@ msgstr "Icon-Skalierung"
 
 msgid "Fixed Icon Size"
 msgstr "Feste Icon-Größe"
-
-msgid "Scrollbar Margin Left"
-msgstr "Scrollbar Abstand links"
-
-msgid "Scrollbar Margin Top"
-msgstr "Scrollbar Abstand oben"
-
-msgid "Scrollbar Margin Right"
-msgstr "Scrollbar Abstand rechts"
-
-msgid "Scrollbar Margin Bottom"
-msgstr "Scrollbar Abstand unten"
-
-msgid "Scrollbar H Separation"
-msgstr "Scrollbar H-Trennung"
-
-msgid "Font Hovered Color"
-msgstr "Schriftfarbe darüberfahren"
-
-msgid "Font Selected Color"
-msgstr "Schriftfarbe ausgewählt"
-
-msgid "Scroll Hint"
-msgstr "Scrollhinweis"
-
-msgid "Icon Margin"
-msgstr "Icon-Rand"
-
-msgid "Hovered"
-msgstr "Darüberfahren"
-
-msgid "Selected Focus"
-msgstr "Ausgewählt Fokus"
-
-msgid "Cursor Unfocused"
-msgstr "Mauszeiger nicht fokussiert"
-
-msgid "Cursor"
-msgstr "Mauszeiger"
-
-msgid "Guide Color"
-msgstr "Hinweisfarbe"
 
 msgid "Label Settings"
 msgstr "Label-Einstellungen"
@@ -8946,26 +7536,17 @@ msgstr "Verhalten sichtbarer Zeichen"
 msgid "Visible Ratio"
 msgstr "Sichtbar-Verhältnis"
 
-msgid "Font Shadow Color"
-msgstr "Schriftfarbe Schatten"
-
-msgid "Shadow Outline Size"
-msgstr "Schattenumrissgröße"
-
 msgid "Placeholder Text"
 msgstr "Platzhaltertext"
 
-msgid "Keep Editing on Text Submit"
-msgstr "Bearbeitung bei Textübermittlung fortsetzen"
+msgid "Max Length"
+msgstr "Maximale Länge"
 
 msgid "Expand to Text Length"
 msgstr "Zu Textlänge expandieren"
 
 msgid "Context Menu Enabled"
 msgstr "Kontextmenü aktiviert"
-
-msgid "Emoji Menu Enabled"
-msgstr "Emoji-Menü aktiviert"
 
 msgid "Clear Button Enabled"
 msgstr "Löschen-Button aktiviert"
@@ -8991,9 +7572,6 @@ msgstr "Steuerzeichen zeichnen"
 msgid "Select All on Focus"
 msgstr "Alles bei Fokus auswählen"
 
-msgid "Virtual Keyboard"
-msgstr "Virtuelle Tastatur"
-
 msgid "Blink"
 msgstr "Blinken"
 
@@ -9012,35 +7590,8 @@ msgstr "Zwischen Graphemen"
 msgid "Secret"
 msgstr "Geheimnis"
 
-msgid "Character"
-msgstr "Zeichen"
-
 msgid "Right Icon"
 msgstr "Rechtes Icon"
-
-msgid "Font Placeholder Color"
-msgstr "Schriftfarbe Platzhalter"
-
-msgid "Caret Width"
-msgstr "Textcursor-Breite"
-
-msgid "Caret Color"
-msgstr "Textcursorfarbe"
-
-msgid "Minimum Character Width"
-msgstr "Minimale Zeichenbreite"
-
-msgid "Selection Color"
-msgstr "Auswahlfarbe"
-
-msgid "Clear"
-msgstr "Löschen"
-
-msgid "Clear Button Color"
-msgstr "Farbe Löschen-Button"
-
-msgid "Clear Button Color Pressed"
-msgstr "Farbe gedrückter Löschen-Button"
 
 msgid "Underline"
 msgstr "Unterstreichen"
@@ -9048,26 +7599,11 @@ msgstr "Unterstreichen"
 msgid "URI"
 msgstr "URI"
 
-msgid "Underline Spacing"
-msgstr "Unterstreichung-Zwischenraum"
-
-msgid "Margin Left"
-msgstr "Abstand Links"
-
-msgid "Margin Top"
-msgstr "Abstand Oben"
-
-msgid "Margin Right"
-msgstr "Abstand Rechts"
-
-msgid "Margin Bottom"
-msgstr "Abstand Unten"
-
 msgid "Start Index"
 msgstr "Startindex"
 
 msgid "Switch on Hover"
-msgstr "Beim Darüberfahren wechseln"
+msgstr "Bei Überfahren wechseln"
 
 msgid "Prefer Global Menu"
 msgstr "Globales Menü bevorzugen"
@@ -9087,24 +7623,6 @@ msgstr "Achsen strecken"
 msgid "Fit to Longest Item"
 msgstr "An das längste Element anpassen"
 
-msgid "Search Bar"
-msgstr "Suchleiste"
-
-msgid "Fuzzy Search Enabled"
-msgstr "Ungefähre Suche aktiviert"
-
-msgid "Fuzzy Search Max Misses"
-msgstr "Max. Fehler bei ungefährer Suche"
-
-msgid "Arrow"
-msgstr "Pfeil"
-
-msgid "Arrow Margin"
-msgstr "Pfeilbegrenzung"
-
-msgid "Modulate Arrow"
-msgstr "Pfeil modulieren"
-
 msgid "Hide on Item Selection"
 msgstr "Bei Elementauswahl verstecken"
 
@@ -9115,7 +7633,7 @@ msgid "Hide on State Item Selection"
 msgstr "Bei Status-Elementauswahl verstecken"
 
 msgid "Submenu Popup Delay"
-msgstr "Untermenü Pop-up-Verzögerung"
+msgstr "Untermenü Popup-Verzögerung"
 
 msgid "System Menu ID"
 msgstr "System-Menü-ID"
@@ -9123,71 +7641,17 @@ msgstr "System-Menü-ID"
 msgid "Prefer Native Menu"
 msgstr "Natives Menü bevorzugen"
 
-msgid "Shrink Height"
-msgstr "Schrumpfhöhe"
-
-msgid "Shrink Width"
-msgstr "Schrumpfbreite"
-
-msgid "Separator"
-msgstr "Trenner"
-
-msgid "Labeled Separator Left"
-msgstr "Benannter Trenner Links"
-
-msgid "Labeled Separator Right"
-msgstr "Benannter Trenner Rechts"
-
-msgid "Item Start Padding"
-msgstr "Element-Padding, Start"
-
-msgid "Item End Padding"
-msgstr "Element-Padding, Ende"
-
-msgid "Indeterminate"
-msgstr "Unbestimmte"
-
-msgid "Indeterminate Disabled"
-msgstr "Unbestimmte"
-
-msgid "Search"
-msgstr "Suchen"
-
-msgid "Submenu"
-msgstr "Untermenü"
-
-msgid "Submenu Mirrored"
-msgstr "Untermenü gespiegelt"
-
-msgid "Font Separator"
-msgstr "Schrifttrennzeichen"
-
-msgid "Font Separator Size"
-msgstr "Schrifttrennzeichengröße"
-
-msgid "Font Accelerator Color"
-msgstr "Schriftbeschleunigerfarbe"
-
-msgid "Font Separator Color"
-msgstr "Schrifttrennzeichenfarbe"
-
-msgid "Separator Outline Size"
-msgstr "Trennzeichenumrissfarbe"
-
-msgid "Font Separator Outline Color"
-msgstr "Schrifttrennzeichenumrissfarbe"
-
 msgid "Fill Mode"
 msgstr "Füllmodus"
 
 msgid "Show Percentage"
 msgstr "Prozentzahl anzeigen"
 
+msgid "Indeterminate"
+msgstr "Unbestimmte"
+
 msgid "Preview Indeterminate"
 msgstr "Vorschau Unbestimmte"
-
-msgid "Background"
-msgstr "Hintergrund"
 
 msgid "Min Value"
 msgstr "Minimalwert"
@@ -9259,112 +7723,22 @@ msgid "Meta Underlined"
 msgstr "Meta unterstrichen"
 
 msgid "Hint Underlined"
-msgstr "Hinweis unterstrichen"
+msgstr "Hint unterstrichen"
 
 msgid "Threaded"
 msgstr "Mit Threads"
 
 msgid "Progress Bar Delay"
-msgstr "Fortschrittsbalken-Verzögerung"
+msgstr "Fortschrittsbalkenverzögerung"
 
 msgid "Text Selection"
 msgstr "Textauswahl"
 
-msgid "Normal Font"
-msgstr "Normale Schriftart"
-
-msgid "Normal Font Size"
-msgstr "Normale Schriftgröße"
-
-msgid "Shadow Offset X"
-msgstr "Schattenversatz X"
-
-msgid "Shadow Offset Y"
-msgstr "Schattenversatz Y"
-
-msgid "Bold Font"
-msgstr "Fette Schriftart"
-
-msgid "Bold Font Size"
-msgstr "Fette Schriftgröße"
-
-msgid "Bold Italics Font"
-msgstr "Fette kursive Schriftart"
-
-msgid "Bold Italics Font Size"
-msgstr "Fette kursive Schriftgröße"
-
-msgid "Italics Font"
-msgstr "Kursive Schriftart"
-
-msgid "Italics Font Size"
-msgstr "Kursive Schriftgröße"
-
-msgid "Mono Font"
-msgstr "Monoschriftart"
-
-msgid "Mono Font Size"
-msgstr "Monoschriftgröße"
-
-msgid "Text Highlight H Padding"
-msgstr "Texthervorhebung H-Padding"
-
-msgid "Text Highlight V Padding"
-msgstr "Texthervorhebung V-Padding"
-
-msgid "Table H Separation"
-msgstr "Tabellen-H-Trennung"
-
-msgid "Table V Separation"
-msgstr "Tabellen-V-Trennung"
-
-msgid "Table Odd Row BG"
-msgstr "Ungerade Tabellenzeile HG"
-
-msgid "Table Even Row BG"
-msgstr "Gerade Tabellenzeile HG"
-
-msgid "Table Border"
-msgstr "Tabellenrand"
-
 msgid "Custom Step"
 msgstr "Eigener Schritt"
 
-msgid "Scroll Focus"
-msgstr "Scroll-Fokus"
-
-msgid "Grabber Pressed"
-msgstr "Greifer gedrückt"
-
-msgid "Increment"
-msgstr "Zunahme"
-
-msgid "Increment Highlight"
-msgstr "Zunahme-Hervorhebung"
-
-msgid "Increment Pressed"
-msgstr "Zunahme gedrückt"
-
-msgid "Decrement"
-msgstr "Abnahme"
-
-msgid "Decrement Highlight"
-msgstr "Abnahme-Hervorhebung"
-
-msgid "Decrement Pressed"
-msgstr "Abnahme gedrückt"
-
 msgid "Follow Focus"
 msgstr "Dem Fokus folgen"
-
-msgid "Scrollbar"
-msgstr "Scrollbar"
-
-msgid "Scroll Horizontal"
-msgstr "Horizontal scrollen"
-
-msgid "Scroll Vertical"
-msgstr "Vertikal scrollen"
 
 msgid "Horizontal Scroll Mode"
 msgstr "Horizontaler Scrollmodus"
@@ -9372,14 +7746,8 @@ msgstr "Horizontaler Scrollmodus"
 msgid "Vertical Scroll Mode"
 msgstr "Vertikaler Scrollmodus"
 
-msgid "Scroll Horizontal by Default"
-msgstr "Standardmäßig horizontal scrollen"
-
 msgid "Scroll Deadzone"
 msgstr "Scroll-Totzone"
-
-msgid "Scrollbar V Separation"
-msgstr "Scrollbar V-Trennung"
 
 msgid "Default Scroll Deadzone"
 msgstr "Default-Scroll-Totzone"
@@ -9393,89 +7761,17 @@ msgstr "Tick-Anzahl"
 msgid "Ticks on Borders"
 msgstr "Ticks an Rändern"
 
-msgid "Ticks Position"
-msgstr "Ticks-Position"
-
-msgid "Slider"
-msgstr "Schieberegler"
-
-msgid "Grabber Area"
-msgstr "Greifer-Bereich"
-
-msgid "Grabber Area Highlight"
-msgstr "Greifer-Bereich-Hervorhebung"
-
-msgid "Grabber Disabled"
-msgstr "Greifer deaktiviert"
-
-msgid "Tick"
-msgstr "Tick"
-
-msgid "Center Grabber"
-msgstr "Mittel-Greifer"
-
-msgid "Grabber Offset"
-msgstr "Greiferversatz"
-
 msgid "Update on Text Changed"
 msgstr "Bei Textänderung aktualisieren"
 
 msgid "Custom Arrow Step"
 msgstr "Benutzerdefinierter Pfeilschritt"
 
-msgid "Format"
-msgstr "Format"
-
-msgid "Buttons Vertical Separation"
-msgstr "Vertikale Trennung Buttons"
-
-msgid "Buttons Width"
-msgstr "Button-Breite"
-
-msgid "Set Min Buttons Width From Icons"
-msgstr "Breite der Buttons anhand der Icons festlegen"
-
-msgid "Up"
-msgstr "Oben"
-
-msgid "Up Pressed"
-msgstr "Hoch gedrückt"
-
-msgid "Up Disabled"
-msgstr "Hoch deaktiviert"
-
-msgid "Down"
-msgstr "Unten"
-
-msgid "Down Pressed"
-msgstr "Gedrückt"
-
-msgid "Down Disabled"
-msgstr "Gedrückt deaktiviert"
-
-msgid "Down Background"
-msgstr "Gedrückt Hintergrund"
-
-msgid "Down Background Disabled"
-msgstr "Gedrückt Hintergrund deaktiviert"
-
 msgid "Collapsed"
 msgstr "Eingeklappt"
 
 msgid "Dragger Visibility"
 msgstr "Trennersichtbarkeit"
-
-msgid "Minimum Grab Thickness"
-msgstr "Minimale Greifdicke"
-
-msgid "Autohide"
-msgstr "Autoverbergen"
-
-msgid "H Grabber"
-msgstr "H-Greifer"
-
-msgid "V Grabber"
-msgstr "V-Greifer"
 
 msgid "Split Offset"
 msgstr "Versatz des Trenners"
@@ -9510,38 +7806,11 @@ msgstr "Tab-Umordnungsgruppe"
 msgid "Scroll to Selected"
 msgstr "Zu Auswahl scrollen"
 
-msgid "Select with RMB"
-msgstr "Mit RMT auswählen"
-
 msgid "Deselect Enabled"
-msgstr "Auswahl aufheben aktiviert"
+msgstr "Auswahl Aufheben aktiviert"
 
 msgid "Tabs"
 msgstr "Tabs"
-
-msgid "Tab Hovered"
-msgstr "Tab darüberfahren"
-
-msgid "Tab Disabled"
-msgstr "Tab deaktiviert"
-
-msgid "Tab Focus"
-msgstr "Tabfokus"
-
-msgid "Drop Mark"
-msgstr "Drop-Markierung"
-
-msgid "Drop Mark Color"
-msgstr "Drop-Markierungsfarbe"
-
-msgid "Font Unselected Color"
-msgstr "Schriftfarbe nicht ausgewählt"
-
-msgid "Close"
-msgstr "Schließen"
-
-msgid "Button Highlight"
-msgstr "Button-Hervorhebung"
 
 msgid "Tabs Position"
 msgstr "Tabs-Position"
@@ -9555,24 +7824,6 @@ msgstr "Versteckte Tabs für min. Größe verwenden"
 msgid "Tab Focus Mode"
 msgstr "Tabfokusmodus"
 
-msgid "Side Margin"
-msgstr "Seiten-Abstand"
-
-msgid "Tabbar Background"
-msgstr "Tableisten-Hintergrund"
-
-msgid "Menu"
-msgstr "Menü"
-
-msgid "Menu Highlight"
-msgstr "Menü-Hervorhebung"
-
-msgid "Icon Separation"
-msgstr "Icon-Trennung"
-
-msgid "Empty Selection Clipboard Enabled"
-msgstr "Auswahl-Zwischenablage leeren aktiviert"
-
 msgid "Wrap Mode"
 msgstr "Umbruch-Modus"
 
@@ -9585,9 +7836,6 @@ msgstr "Über das Dateiende hinaus"
 msgid "Fit Content Height"
 msgstr "An Inhaltshöhe anpassen"
 
-msgid "Fit Content Width"
-msgstr "An Inhaltsbreite anpassen"
-
 msgid "Draw When Editable Disabled"
 msgstr "Zeichnen, wenn Bearbeitbarkeit deaktiviert"
 
@@ -9596,9 +7844,6 @@ msgstr "Bei Rechtsklick bewegen"
 
 msgid "Multiple"
 msgstr "Mehrere"
-
-msgid "Word Separators"
-msgstr "Worttrennzeichen"
 
 msgid "Syntax Highlighter"
 msgstr "Syntaxhervorhebung"
@@ -9612,35 +7857,18 @@ msgstr "Steuerzeichen"
 msgid "Spaces"
 msgstr "Leerzeichen"
 
-msgid "Search Result Color"
-msgstr "Suchergebnisfarbe"
-
-msgid "Search Result Border Color"
-msgstr "Suchergebnisrahmenfarbe"
-
-msgid "Caret Background Color"
-msgstr "Textcursor-Hintergrundfarbe"
-
-msgid "Tab"
-msgstr "Tab"
-
-msgid "Space"
-msgstr "Leerzeichen"
-
-msgid "Font Readonly Color"
-msgstr "Schriftfarbe nur lesen"
-
-msgid "Current Line Color"
-msgstr "Aktuelle-Zeilen-Farbe"
-
-msgid "Word Highlighted Color"
-msgstr "Worthervorhebungsfarbe"
-
 msgid "Text Edit Idle Detect (sec)"
 msgstr "Text Edit-Inaktivitätserkennung (Sek.)"
 
 msgid "Text Edit Undo Stack Max Size"
 msgstr "Max. Text Edit-Rückgängig-Stackgröße"
+
+msgctxt "Ordinary"
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Hover"
+msgstr "Schweben"
 
 msgid "Focused"
 msgstr "Im Fokus"
@@ -9664,10 +7892,10 @@ msgid "Center Offset"
 msgstr "Mitteversatz"
 
 msgid "Nine Patch Stretch"
-msgstr "Neun-Feld-Streckmethode"
+msgstr "Neun-Feld-Streck-Methode"
 
 msgid "Stretch Margin"
-msgstr "Streckabstand"
+msgstr "Streck-Abstand"
 
 msgid "Under"
 msgstr "Unter"
@@ -9676,7 +7904,7 @@ msgid "Over"
 msgstr "Über"
 
 msgid "Progress Offset"
-msgstr "Fortschrittsversatz"
+msgstr "Fortschritt Versatz"
 
 msgid "Tint"
 msgstr "Färbung"
@@ -9702,110 +7930,14 @@ msgstr "Wurzel verbergen"
 msgid "Drop Mode Flags"
 msgstr "Drop-Modus-Optionen"
 
-msgid "Auto Tooltip"
-msgstr "Autom. Tooltip"
-
 msgid "Scroll Horizontal Enabled"
 msgstr "Horizontales Scrollen aktiviert"
 
 msgid "Scroll Vertical Enabled"
 msgstr "Vertikales Scrollen aktiviert"
 
-msgid "Title Button Font"
-msgstr "Titel-Button-Schriftart"
-
-msgid "Title Button Font Size"
-msgstr "Titel-Button-Schriftgröße"
-
-msgid "Button Hover"
-msgstr "Button darüberfahren"
-
-msgid "Arrow Collapsed"
-msgstr "Pfeil eingeklappt"
-
-msgid "Arrow Collapsed Mirrored"
-msgstr "Pfeil eingeklappt gespiegelt"
-
-msgid "Select Arrow"
-msgstr "Auswahlpfeil"
-
-msgid "Custom Button"
-msgstr "Benutzerdefinierter Button"
-
-msgid "Custom Button Hover"
-msgstr "Benutzerdefinierter Button darüberfahren"
-
-msgid "Custom Button Pressed"
-msgstr "Benutzerdefinierter Button gedrückt"
-
-msgid "Custom Button Font Highlight"
-msgstr "Benutzerdefinierter Button Schrifthervorhebung"
-
-msgid "Drop Position Color"
-msgstr "Fallpositionfarbe"
-
-msgid "Inner Item Margin Bottom"
-msgstr "Innerer Elementabstand unten"
-
-msgid "Inner Item Margin Left"
-msgstr "Innerer Elementabstand links"
-
-msgid "Inner Item Margin Right"
-msgstr "Innerer Elementabstand rechts"
-
-msgid "Inner Item Margin Top"
-msgstr "Innerer Elementabstand oben"
-
-msgid "Item Margin"
-msgstr "Element-Abstand"
-
-msgid "Button Margin"
-msgstr "Button-Rand"
-
-msgid "Draw Guides"
-msgstr "Hinweislinien zeichnen"
-
-msgid "Relationship Line Width"
-msgstr "Verbindungslinienbreite"
-
-msgid "Parent HL Line Width"
-msgstr "Parent-Hervorh.-Zeilenbreite"
-
-msgid "Children HL Line Width"
-msgstr "Child-Hervorh.-Zeilenbreite"
-
-msgid "Parent HL Line Margin"
-msgstr "Parent-Hervorh.-Zeilenabstand"
-
-msgid "Relationship Line Color"
-msgstr "Verbindungslinienfarbe"
-
-msgid "Parent HL Line Color"
-msgstr "Parent-Hervorh.-Zeilenfarbe"
-
-msgid "Children HL Line Color"
-msgstr "Child-Hervorh.-Zeilenfarbe"
-
-msgid "Scroll Border"
-msgstr "Scrollrand"
-
-msgid "Scroll Speed"
-msgstr "Scrollgeschwindigkeit"
-
-msgid "Title Button Normal"
-msgstr "Titel-Button normal"
-
-msgid "Title Button Pressed"
-msgstr "Titel-Button gedrückt"
-
-msgid "Title Button Hover"
-msgstr "Titel-Button darüberfahren"
-
-msgid "Title Button Color"
-msgstr "Titel-Button-Farbe"
-
 msgid "Audio Track"
-msgstr "Audiotrack"
+msgstr "Audio-Track"
 
 msgid "Paused"
 msgstr "Pausiert"
@@ -9816,38 +7948,14 @@ msgstr "Ausdehnen"
 msgid "Buffering Msec"
 msgstr "Puffer ms"
 
-msgid "Joystick Mode"
-msgstr "Joystickmodus"
-
-msgid "Joystick Size"
-msgstr "Joystikgröße"
-
-msgid "Deadzone Ratio"
-msgstr "Totzone-Verhältnis"
-
-msgid "Action Left"
-msgstr "Aktion links"
-
-msgid "Action Right"
-msgstr "Aktion rechts"
-
-msgid "Action Up"
-msgstr "Aktion oben"
-
-msgid "Action Down"
-msgstr "Aktion unten"
-
 msgid "Self Modulate"
 msgstr "Eigenmodulation"
 
 msgid "Show Behind Parent"
-msgstr "Hinter Parent zeichnen"
+msgstr "Zeichne hinter Parent"
 
 msgid "Clip Children"
 msgstr "Child-Elemente auf Parent-Ausschnitt begrenzen"
-
-msgid "Oversampling with Scale"
-msgstr "Oversampling mit Skalierung"
 
 msgid "Light Mask"
 msgstr "Lichtmaske"
@@ -9857,6 +7965,9 @@ msgstr "Sichtbarkeitsebene"
 
 msgid "Ordering"
 msgstr "Reihenfolge"
+
+msgid "Z Index"
+msgstr "Z-Index"
 
 msgid "Z as Relative"
 msgstr "Z als relativ"
@@ -9880,7 +7991,7 @@ msgid "Download File"
 msgstr "Datei herunterladen"
 
 msgid "Download Chunk Size"
-msgstr "Chunk-Größe herunterladen"
+msgstr "Download Chunk-Größe"
 
 msgid "Accept Gzip"
 msgstr "Gzip akzeptieren"
@@ -9894,9 +8005,6 @@ msgstr "Maximale Weiterleitungen"
 msgid "Timeout"
 msgstr "Zeitüberschreitung"
 
-msgid "Multiplayer Peer"
-msgstr "Multiplayer-Peer"
-
 msgid "Transfer Mode"
 msgstr "Übertragungsmodus"
 
@@ -9909,17 +8017,14 @@ msgstr "Nodenamen-Zahl-Trenner"
 msgid "Node Name Casing"
 msgstr "Nodenamen-Groß-/Kleinschreibung"
 
-msgid "Owner"
-msgstr "Besitzer"
-
-msgid "Multiplayer"
-msgstr "Multiplayer"
-
 msgid "Physics Priority"
 msgstr "Physik-Priorität"
 
 msgid "Thread Group"
 msgstr "Thread-Gruppe"
+
+msgid "Group"
+msgstr "Gruppe"
 
 msgid "Group Order"
 msgstr "Gruppenreihenfolge"
@@ -9945,11 +8050,8 @@ msgstr "Pfadhinweise debuggen"
 msgid "Debug Navigation Hint"
 msgstr "Navigationshinweise debuggen"
 
-msgid "Current Scene"
-msgstr "Aktuelle Szene"
-
 msgid "Multiplayer Poll"
-msgstr "Multiplayer-Poll"
+msgstr "Mehrspieler-Poll"
 
 msgid "Shape Color"
 msgstr "Shape-Farbe"
@@ -9982,7 +8084,7 @@ msgid "Anti Aliasing"
 msgstr "Antialiasing"
 
 msgid "Screen Space AA"
-msgstr "Screen-Space-AA"
+msgstr "Screen-Space AA"
 
 msgid "Use TAA"
 msgstr "TAA verwenden"
@@ -10044,14 +8146,14 @@ msgstr "Default-Environment"
 msgid "Enable Object Picking"
 msgstr "Objektauswahl aktivieren"
 
+msgid "Menu"
+msgstr "Menü"
+
 msgid "Wait Time"
 msgstr "Wartezeit"
 
 msgid "Autostart"
 msgstr "Autostart"
-
-msgid "Ignore Time Scale"
-msgstr "Zeitleisten-Skalierung ignorieren"
 
 msgid "Viewport Path"
 msgstr "Viewport-Pfad"
@@ -10063,13 +8165,10 @@ msgid "Use XR"
 msgstr "XR verwenden"
 
 msgid "Own World 3D"
-msgstr "Eigene 3D-Welt"
+msgstr "Eigene Welt 3D"
 
 msgid "World 3D"
-msgstr "3D-Welt"
-
-msgid "World 2D"
-msgstr "2D-Welt"
+msgstr "Welt 3D"
 
 msgid "Transparent BG"
 msgstr "Transparenter HG"
@@ -10078,10 +8177,10 @@ msgid "Handle Input Locally"
 msgstr "Eingaben lokal behandeln"
 
 msgid "MSAA 2D"
-msgstr "2D-MSAA"
+msgstr "MSAA 2D"
 
 msgid "MSAA 3D"
-msgstr "3D-MSAA"
+msgstr "MSAA 3D"
 
 msgid "Use Debanding"
 msgstr "Debanding verwenden"
@@ -10090,13 +8189,13 @@ msgid "Debug Draw"
 msgstr "Debug-Zeichnen"
 
 msgid "Use HDR 2D"
-msgstr "2D-HDR verwenden"
+msgstr "HDR 2D verwenden"
 
 msgid "Scaling 3D"
 msgstr "3D-Skalierung"
 
 msgid "Scaling 3D Mode"
-msgstr "3D-Skalierungsmodus"
+msgstr "3D-Skalierung-Modus"
 
 msgid "Scaling 3D Scale"
 msgstr "3D-Skala-Skalierung"
@@ -10158,9 +8257,6 @@ msgstr "Quad 3"
 msgid "Canvas Cull Mask"
 msgstr "Canvas-Cull-Maske"
 
-msgid "Oversampling Override"
-msgstr "Oversampling-Übersteuerung"
-
 msgid "Size 2D Override"
 msgstr "2D-Größenüberschreibung"
 
@@ -10198,67 +8294,25 @@ msgid "Unfocusable"
 msgstr "Unfokussierbar"
 
 msgid "Popup Window"
-msgstr "Pop-up-Fenster"
+msgstr "Popup-Fenster"
 
 msgid "Mouse Passthrough"
 msgstr "Maus-Passthrough"
-
-msgid "Exclude From Capture"
-msgstr "Von Erfassung ausschließen"
 
 msgid "Force Native"
 msgstr "Nativ erzwingen"
 
 msgid "Min Size"
-msgstr "Min. Größe"
+msgstr "Min Größe"
 
 msgid "Max Size"
-msgstr "Max. Größe"
+msgstr "Max Größe"
 
 msgid "Keep Title Visible"
 msgstr "Titel sichtbar halten"
 
 msgid "Content Scale"
 msgstr "Inhaltsskalierung"
-
-msgid "HDR Output"
-msgstr "HDR-Ausgabe"
-
-msgid "Requested"
-msgstr "Angefragt"
-
-msgid "Embedded Border"
-msgstr "Eingebetteter Rand"
-
-msgid "Embedded Unfocused Border"
-msgstr "Eingebetteter nicht fokussierter Rand"
-
-msgid "Title Font"
-msgstr "Titelschrift"
-
-msgid "Title Font Size"
-msgstr "Titelschriftgröße"
-
-msgid "Title Height"
-msgstr "Titelhöhe"
-
-msgid "Title Outline Modulate"
-msgstr "Titelumriss modulieren"
-
-msgid "Title Outline Size"
-msgstr "Titelumrissgröße"
-
-msgid "Close Pressed"
-msgstr "Schließen gedrückt"
-
-msgid "Close H Offset"
-msgstr "Schließen-H-Versatz"
-
-msgid "Close V Offset"
-msgstr "Schließen-V-Versatz"
-
-msgid "Resize Margin"
-msgstr "Abstandgröße anpassen"
 
 msgid "Swap Cancel OK"
 msgstr "OK/Abbrechen vertauschen"
@@ -10371,6 +8425,126 @@ msgstr "Biegerichtung spiegeln"
 msgid "Modification Count"
 msgstr "Modifikationsanzahl"
 
+msgid "Right Side"
+msgstr "Rechte Seite"
+
+msgid "Right Corner"
+msgstr "Rechte Ecke"
+
+msgid "Bottom Right Side"
+msgstr "Untere rechte Seite"
+
+msgid "Bottom Right Corner"
+msgstr "Untere rechte Ecke"
+
+msgid "Bottom Side"
+msgstr "Untere Seite"
+
+msgid "Bottom Corner"
+msgstr "Untere Ecke"
+
+msgid "Bottom Left Side"
+msgstr "Untere linke Seite"
+
+msgid "Bottom Left Corner"
+msgstr "Untere linke Ecke"
+
+msgid "Left Side"
+msgstr "Linke Seite"
+
+msgid "Left Corner"
+msgstr "Linke Ecke"
+
+msgid "Top Left Side"
+msgstr "Obere linke Seite"
+
+msgid "Top Left Corner"
+msgstr "Obere linke Ecke"
+
+msgid "Top Side"
+msgstr "Obere Seite"
+
+msgid "Top Corner"
+msgstr "Obere Ecke"
+
+msgid "Top Right Side"
+msgstr "Obere rechte Seite"
+
+msgid "Top Right Corner"
+msgstr "Obere rechte Ecke"
+
+msgid "Terrains"
+msgstr "Terrains"
+
+msgid "Custom Data"
+msgstr "Benutzerdefinierte Daten"
+
+msgid "Tile Shape"
+msgstr "Tile-Form"
+
+msgid "Tile Layout"
+msgstr "Tile-Layout"
+
+msgid "Tile Offset Axis"
+msgstr "Tile-Versatzachse"
+
+msgid "Tile Size"
+msgstr "Tile-Größe"
+
+msgid "UV Clipping"
+msgstr "UV-Clipping"
+
+msgid "Occlusion Layers"
+msgstr "Verdeckungsebenen"
+
+msgid "Physics Layers"
+msgstr "Physik-Ebenen"
+
+msgid "Terrain Sets"
+msgstr "Terrain-Sets"
+
+msgid "Custom Data Layers"
+msgstr "Eigene Datenschichten"
+
+msgid "Scenes"
+msgstr "Szenen"
+
+msgid "Scene"
+msgstr "Szene"
+
+msgid "Display Placeholder"
+msgstr "Platzhalter anzeigen"
+
+msgid "Polygons Count"
+msgstr "Polygonanzahl"
+
+msgid "One Way"
+msgstr "Einweg"
+
+msgid "One Way Margin"
+msgstr "Einwegabstand"
+
+msgid "Terrains Peering Bit"
+msgstr "Terrain-Peering-Bit"
+
+msgid "Transpose"
+msgstr "Transponieren"
+
+msgid "Texture Origin"
+msgstr "Texturursprung"
+
+msgid "Terrain Set"
+msgstr "Terrain-Set"
+
+msgid "Terrain"
+msgstr "Terrain"
+
+msgid "Miscellaneous"
+msgstr "Sonstiges"
+
+msgid "Probability"
+msgstr "Wahrscheinlichkeit"
+
 msgid "Distance"
 msgstr "Distanz"
 
@@ -10397,6 +8571,9 @@ msgstr "Kartentiefe"
 
 msgid "Map Data"
 msgstr "Kartendaten"
+
+msgid "Item"
+msgstr "Element"
 
 msgid "Add UV2"
 msgstr "UV2 hinzufügen"
@@ -10530,23 +8707,14 @@ msgstr "Atlas"
 msgid "Filter Clip"
 msgstr "Clip filtern"
 
-msgid "Mix Rate"
-msgstr "Mischrate"
-
-msgid "Buffer Length"
-msgstr "Pufferlänge"
-
 msgid "Polyphony"
 msgstr "Polyphonie"
 
-msgid "Playback Mode"
-msgstr "Abspielmodus"
+msgid "Format"
+msgstr "Format"
 
-msgid "Random Volume Offset dB"
-msgstr "Zufallslautstärkenversatz dB"
-
-msgid "Streams"
-msgstr "Streams"
+msgid "Mix Rate"
+msgstr "Mischrate"
 
 msgid "Stereo"
 msgstr "Stereo"
@@ -10662,12 +8830,6 @@ msgstr "Kompositor-Effekte"
 msgid "Load Path"
 msgstr "Ladepfad"
 
-msgid "Min Domain"
-msgstr "Min. Domain"
-
-msgid "Max Domain"
-msgstr "Max. Domain"
-
 msgid "Bake Resolution"
 msgstr "Backauflösung"
 
@@ -10685,6 +8847,9 @@ msgstr "Kurve Y"
 
 msgid "Curve Z"
 msgstr "Kurve Z"
+
+msgid "Background"
+msgstr "Hintergrund"
 
 msgid "Canvas Max Layer"
 msgstr "Max. Canvas-Ebene"
@@ -10706,12 +8871,6 @@ msgstr "Tonemap"
 
 msgid "White"
 msgstr "Weiß"
-
-msgid "Agx White"
-msgstr "Agx-Weiß"
-
-msgid "Agx Contrast"
-msgstr "Agx-Kontrast"
 
 msgid "SSR"
 msgstr "SSR"
@@ -10813,7 +8972,7 @@ msgid "Bloom"
 msgstr "Bloom"
 
 msgid "HDR Threshold"
-msgstr "HDR-Schwelle"
+msgstr "HDR Schwelle"
 
 msgid "HDR Scale"
 msgstr "HDR-Skalierung"
@@ -10896,14 +9055,11 @@ msgstr "Extrazwischenraum"
 msgid "Glyph"
 msgstr "Glyphe"
 
+msgid "Space"
+msgstr "Leerzeichen"
+
 msgid "Baseline"
 msgstr "Grundlinie"
-
-msgid "Palette"
-msgstr "Palette"
-
-msgid "Custom Colors"
-msgstr "Eigene Farben"
 
 msgid "Font Names"
 msgstr "Schriftnamen"
@@ -10954,16 +9110,13 @@ msgid "Diffuse Mode"
 msgstr "Diffusmodus"
 
 msgid "Specular Mode"
-msgstr "Spiegelungsmodus"
+msgstr "Spiegelndmodus"
 
 msgid "Disable Ambient Light"
 msgstr "Umgebungslicht deaktivieren"
 
 msgid "Disable Fog"
 msgstr "Nebel deaktivieren"
-
-msgid "Disable Specular Occlusion"
-msgstr "Specular Occlusion deaktivieren"
 
 msgid "Vertex Color"
 msgstr "Vertex-Farbe"
@@ -11002,7 +9155,7 @@ msgid "Flowmap"
 msgstr "Flowmap"
 
 msgid "Ambient Occlusion"
-msgstr "Ambient Occlusion"
+msgstr "Umgebungsverdeckung"
 
 msgid "Deep Parallax"
 msgstr "Tiefer Parallax"
@@ -11088,12 +9241,6 @@ msgstr "Punktgröße"
 msgid "Use Particle Trails"
 msgstr "Partikel-Trails verwenden"
 
-msgid "Use FOV Override"
-msgstr "FOV-Überschreibung verwenden"
-
-msgid "FOV Override"
-msgstr "FOV-Überschreibung"
-
 msgid "Proximity Fade"
 msgstr "Nah-Fading"
 
@@ -11102,9 +9249,6 @@ msgstr "MSDF"
 
 msgid "Pixel Range"
 msgstr "Pixelbereich"
-
-msgid "Compare"
-msgstr "Vergleichen"
 
 msgid "Convex Hull Downsampling"
 msgstr "Konvexhüllen-Downsampling"
@@ -11158,7 +9302,7 @@ msgid "Merge Size"
 msgstr "Größe der Zusammenführung"
 
 msgid "Max Error"
-msgstr "Max. Fehler"
+msgstr "Max Fehler"
 
 msgid "Vertices per Polygon"
 msgstr "Vertices pro Polygon"
@@ -11170,7 +9314,7 @@ msgid "Sample Distance"
 msgstr "Sample-Distanz"
 
 msgid "Sample Max Error"
-msgstr "Max. Sample-Fehler"
+msgstr "Sample Max Fehler"
 
 msgid "Low Hanging Obstacles"
 msgstr "Tief hängende Hindernisse"
@@ -11229,20 +9373,8 @@ msgstr "Emissions-Ring-Radius"
 msgid "Emission Ring Inner Radius"
 msgstr "Emissions-Ring-Innenradius"
 
-msgid "Emission Ring Cone Angle"
-msgstr "Emissions-Ring-Kegelwinkel"
-
-msgid "Rotation 3D"
-msgstr "3D-Rotation"
-
-msgid "Rotation 3D Min"
-msgstr "Min. 3D-Rotation"
-
-msgid "Rotation 3D Max"
-msgstr "Max. 3D-Rotation"
-
 msgid "Inherit Velocity Ratio"
-msgstr "Geschwindigkeitsverhältnis vererben"
+msgstr "Geschwindigkeits-Verhältnis erben"
 
 msgid "Velocity Pivot"
 msgstr "Geschwindigkeits-Pivot"
@@ -11251,7 +9383,7 @@ msgid "Animated Velocity"
 msgstr "Animierte Geschwindigkeit"
 
 msgid "Velocity Limit"
-msgstr "Geschwindigkeitslimit"
+msgstr "Geschwindigkeits-Limit"
 
 msgid "Directional Velocity"
 msgstr "Richtungsgeschwindigkeit"
@@ -11260,34 +9392,13 @@ msgid "Radial Velocity"
 msgstr "Radialgeschwindigkeit"
 
 msgid "Velocity Limit Curve"
-msgstr "Geschwindigkeitslimitkurve"
-
-msgid "Rotation Velocity 3D"
-msgstr "3D-Rotationsgeschwindigkeit"
-
-msgid "Rotation Velocity 3D Min"
-msgstr "Min. 3D-Rotationsgeschwindigkeit"
-
-msgid "Rotation Velocity 3D Max"
-msgstr "Max. 3D-Rotationsgeschwindigkeit"
-
-msgid "Rotation Velocity 3D Curve"
-msgstr "3D-Kurve-Rotationsgeschwindigkeit"
+msgstr "Geschwindigkeits-Limit-Kurve"
 
 msgid "Accelerations"
 msgstr "Beschleunigungen"
 
 msgid "Attractor Interaction"
 msgstr "Attraktor-Interaktion"
-
-msgid "Use Scale 3D"
-msgstr "3D-Skalierung verwenden"
-
-msgid "Scale 3D Min"
-msgstr "Min. 3D-Skalierung"
-
-msgid "Scale 3D Max"
-msgstr "Max. 3D-Skalierung"
 
 msgid "Scale Curve"
 msgstr "Skalierungskurve"
@@ -11296,7 +9407,7 @@ msgid "Scale Over Velocity"
 msgstr "Skalierung über Geschwindigkeit"
 
 msgid "Scale over Velocity Curve"
-msgstr "Skalierung Geschwindigkeitskurve"
+msgstr "Skalierung Geschwindigkeits-Kurve"
 
 msgid "Color Curves"
 msgstr "Farbkurven"
@@ -11329,13 +9440,10 @@ msgid "Use Scale"
 msgstr "Skalierung verwenden"
 
 msgid "Amount at End"
-msgstr "Anzahl am Ende"
+msgstr "Anzahl bei Ende"
 
 msgid "Amount at Collision"
 msgstr "Anzahl bei Kollision"
-
-msgid "Amount at Start"
-msgstr "Anzahl am Start"
 
 msgid "Keep Velocity"
 msgstr "Geschwindigkeit behalten"
@@ -11371,7 +9479,7 @@ msgid "Radiance Size"
 msgstr "Strahlungsgröße"
 
 msgid "Content Margins"
-msgstr "Inhaltsränder"
+msgstr "Inhalts-Ränder"
 
 msgid "Blend"
 msgstr "Blending"
@@ -11410,7 +9518,7 @@ msgid "Number Color"
 msgstr "Zahlenfarbe"
 
 msgid "Symbol Color"
-msgstr "Iconfarbe"
+msgstr "Symbolfarbe"
 
 msgid "Function Color"
 msgstr "Funktionenfarbe"
@@ -11448,6 +9556,885 @@ msgstr "Default-Schriftart"
 msgid "Default Font Size"
 msgstr "Default-Schriftgröße"
 
+msgid "File"
+msgstr "Datei"
+
+msgid "Font Pressed Color"
+msgstr "Schriftfarbe gedrückt"
+
+msgid "Font Hover Color"
+msgstr "Schriftfarbe überfahren"
+
+msgid "Font Focus Color"
+msgstr "Schriftfarbe Fokus"
+
+msgid "Font Hover Pressed Color"
+msgstr "Schriftfarbe überfahren gedrückt"
+
+msgid "Font Disabled Color"
+msgstr "Schriftfarbe deaktiviert"
+
+msgid "Font Outline Color"
+msgstr "Schriftfarbe Umriss"
+
+msgid "Icon Normal Color"
+msgstr "Iconfarbe normal"
+
+msgid "Icon Pressed Color"
+msgstr "Iconfarbe gedrückt"
+
+msgid "Icon Hover Color"
+msgstr "Iconfarbe überfahren"
+
+msgid "Icon Hover Pressed Color"
+msgstr "Iconfarbe überfahren gedrückt"
+
+msgid "Icon Focus Color"
+msgstr "Iconfarbe Fokus"
+
+msgid "Icon Disabled Color"
+msgstr "Iconfarbe deaktiviert"
+
+msgid "H Separation"
+msgstr "H-Trennung"
+
+msgid "Icon Max Width"
+msgstr "Max. Iconbreite"
+
+msgid "Align to Largest Stylebox"
+msgstr "An größter Stylebox ausrichten"
+
+msgid "Underline Spacing"
+msgstr "Unterstreichung-Zwischenraum"
+
+msgid "Normal Mirrored"
+msgstr "Normal gespiegelt"
+
+msgid "Hover Mirrored"
+msgstr "Überfahren gespiegelt"
+
+msgid "Pressed Mirrored"
+msgstr "Gedrückt gespiegelt"
+
+msgid "Disabled Mirrored"
+msgstr "Deaktiviert gespiegelt"
+
+msgid "Arrow"
+msgstr "Pfeil"
+
+msgid "Arrow Margin"
+msgstr "Pfeilbegrenzung"
+
+msgid "Modulate Arrow"
+msgstr "Pfeil modulieren"
+
+msgid "Hover Pressed"
+msgstr "Überfahren gedrückt"
+
+msgid "Checked Disabled"
+msgstr "Angekreuzt deaktiviert"
+
+msgid "Unchecked"
+msgstr "Nicht angekreuzt"
+
+msgid "Unchecked Disabled"
+msgstr "Nicht angekreuzt deaktiviert"
+
+msgid "Radio Checked"
+msgstr "Radioknopf ausgewählt"
+
+msgid "Radio Checked Disabled"
+msgstr "Radioknopf ausgewählt deaktiviert"
+
+msgid "Radio Unchecked"
+msgstr "Radioknopf unausgewählt"
+
+msgid "Radio Unchecked Disabled"
+msgstr "Radioknopf unausgewählt deaktiviert"
+
+msgid "Check V Offset"
+msgstr "V-Versatz angekreuzt"
+
+msgid "Checked Mirrored"
+msgstr "Angekreuzt gespiegelt"
+
+msgid "Checked Disabled Mirrored"
+msgstr "Angekreuzt deaktiviert gespiegelt"
+
+msgid "Unchecked Mirrored"
+msgstr "Nicht angekreuzt gespiegelt"
+
+msgid "Unchecked Disabled Mirrored"
+msgstr "Nicht angekreuzt deaktiviert gespiegelt"
+
+msgid "Font Shadow Color"
+msgstr "Schriftfarbe Schatten"
+
+msgid "Shadow Offset X"
+msgstr "Schattenversatz X"
+
+msgid "Shadow Offset Y"
+msgstr "Schattenversatz Y"
+
+msgid "Shadow Outline Size"
+msgstr "Schattenumrissgröße"
+
+msgid "Font Selected Color"
+msgstr "Schriftfarbe ausgewählt"
+
+msgid "Font Uneditable Color"
+msgstr "Schriftfarbe nicht bearbeitbar"
+
+msgid "Font Placeholder Color"
+msgstr "Schriftfarbe Platzhalter"
+
+msgid "Caret Color"
+msgstr "Textcursorfarbe"
+
+msgid "Selection Color"
+msgstr "Auswahlfarbe"
+
+msgid "Clear Button Color"
+msgstr "Farbe Löschen-Button"
+
+msgid "Clear Button Color Pressed"
+msgstr "Farbe gedrückter Löschen-Button"
+
+msgid "Minimum Character Width"
+msgstr "Minimale Zeichenbreite"
+
+msgid "Caret Width"
+msgstr "Textcursor-Breite"
+
+msgid "Clear"
+msgstr "Löschen"
+
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Font Readonly Color"
+msgstr "Schriftfarbe nur lesen"
+
+msgid "Current Line Color"
+msgstr "Aktuelle-Zeilen-Farbe"
+
+msgid "Caret Background Color"
+msgstr "Textcursor-Hintergrundfarbe"
+
+msgid "Word Highlighted Color"
+msgstr "Worthervorhebungsfarbe"
+
+msgid "Search Result Color"
+msgstr "Suchergebnisfarbe"
+
+msgid "Search Result Border Color"
+msgstr "Suchergebnisrahmenfarbe"
+
+msgid "Breakpoint"
+msgstr "Haltepunkt"
+
+msgid "Bookmark"
+msgstr "Lesezeichen"
+
+msgid "Executing Line"
+msgstr "Ausführende Zeile"
+
+msgid "Can Fold"
+msgstr "Kann einklappen"
+
+msgid "Can Fold Code Region"
+msgstr "Kann Coderegion einklappen"
+
+msgid "Folded Code Region"
+msgstr "Einklappte Coderegion"
+
+msgid "Folded EOL Icon"
+msgstr "Eingeklapptes EOL-Icon"
+
+msgid "Completion Background Color"
+msgstr "Vervollständigung Hintergrundfarbe"
+
+msgid "Completion Selected Color"
+msgstr "Vervollständigung Auswahlfarbe"
+
+msgid "Completion Existing Color"
+msgstr "Vervollständigung-Existierend Farbe"
+
+msgid "Completion Scroll Color"
+msgstr "Vervollständigung Scrollen-Farbe"
+
+msgid "Completion Scroll Hovered Color"
+msgstr "Vervollständigung Scrollen-Hover-Farbe"
+
+msgid "Bookmark Color"
+msgstr "Lesezeichenfarbe"
+
+msgid "Breakpoint Color"
+msgstr "Haltepunktfarbe"
+
+msgid "Executing Line Color"
+msgstr "Ausführende-Zeile-Farbe"
+
+msgid "Code Folding Color"
+msgstr "Codeeinklappen-Farbe"
+
+msgid "Folded Code Region Color"
+msgstr "Eingeklappte Code-Region Farbe"
+
+msgid "Brace Mismatch Color"
+msgstr "Klammerfehlerfarbe"
+
+msgid "Line Number Color"
+msgstr "Zeilennummerfarbe"
+
+msgid "Line Length Guideline Color"
+msgstr "Zeilenlängen-Hilfslinienfarbe"
+
+msgid "Completion Lines"
+msgstr "Vervollständigung Zeilen"
+
+msgid "Completion Max Width"
+msgstr "Vervollständigung maximale Breite"
+
+msgid "Completion Scroll Width"
+msgstr "Vervollständigung Scrollbreite"
+
+msgid "Scroll Focus"
+msgstr "Scrollen Fokus"
+
+msgid "Grabber"
+msgstr "Greifer"
+
+msgid "Grabber Highlight"
+msgstr "Greifer-Hervorhebung"
+
+msgid "Grabber Pressed"
+msgstr "Greifer gedrückt"
+
+msgid "Increment"
+msgstr "Zunahme"
+
+msgid "Increment Highlight"
+msgstr "Zunahme-Hervorhebung"
+
+msgid "Increment Pressed"
+msgstr "Zunahme gedrückt"
+
+msgid "Decrement"
+msgstr "Abnahme"
+
+msgid "Decrement Highlight"
+msgstr "Abnahme-Hervorhebung"
+
+msgid "Decrement Pressed"
+msgstr "Abnahme gedrückt"
+
+msgid "Slider"
+msgstr "Schieberegler"
+
+msgid "Grabber Area"
+msgstr "Greifer-Bereich"
+
+msgid "Grabber Area Highlight"
+msgstr "Greifer-Bereich-Hervorhebung"
+
+msgid "Grabber Disabled"
+msgstr "Greifer deaktiviert"
+
+msgid "Tick"
+msgstr "Tick"
+
+msgid "Center Grabber"
+msgstr "Mittel-Greifer"
+
+msgid "Grabber Offset"
+msgstr "Greiferversatz"
+
+msgid "Updown"
+msgstr "Hochrunter"
+
+msgid "Up"
+msgstr "Oben"
+
+msgid "Up Hover"
+msgstr "Hoch drüber"
+
+msgid "Up Pressed"
+msgstr "Hoch gedrückt"
+
+msgid "Up Disabled"
+msgstr "Hoch deaktiviert"
+
+msgid "Down"
+msgstr "Unten"
+
+msgid "Down Hover"
+msgstr "Gedrückt drüber"
+
+msgid "Down Pressed"
+msgstr "Gedrückt"
+
+msgid "Down Disabled"
+msgstr "Gedrückt deaktiviert"
+
+msgid "Up Background"
+msgstr "Hoch hintergrund"
+
+msgid "Up Background Hovered"
+msgstr "Hoch Hintergrund"
+
+msgid "Up Background Pressed"
+msgstr "Drüber Hintergrund gedrückt"
+
+msgid "Up Background Disabled"
+msgstr "Drüber Hintergrund deaktiviert"
+
+msgid "Down Background"
+msgstr "Gedrückt Hintergrund"
+
+msgid "Down Background Hovered"
+msgstr "Gedrückt Hintergrund drüber Farbe"
+
+msgid "Down Background Pressed"
+msgstr "Gedrückt Hintergrund"
+
+msgid "Down Background Disabled"
+msgstr "Gedrückt Hintergrund deaktiviert"
+
+msgid "Buttons Vertical Separation"
+msgstr "Knöpfe vertical Trennung"
+
+msgid "Buttons Width"
+msgstr "Knopfbreite"
+
+msgid "Set Min Buttons Width From Icons"
+msgstr "Setze minimum Knöpfen Breite von Symbolen"
+
+msgid "Embedded Border"
+msgstr "Eingebetteter Rand"
+
+msgid "Embedded Unfocused Border"
+msgstr "Eingebetteter nicht fokussierter Rand"
+
+msgid "Title Font"
+msgstr "Titelschrift"
+
+msgid "Title Font Size"
+msgstr "Titelschriftgröße"
+
+msgid "Title Outline Modulate"
+msgstr "Titelumriss modulieren"
+
+msgid "Title Outline Size"
+msgstr "Titelumrissgröße"
+
+msgid "Title Height"
+msgstr "Titelhöhe"
+
+msgid "Resize Margin"
+msgstr "Abstandgröße anpassen"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Close Pressed"
+msgstr "Schließen gedrückt"
+
+msgid "Close H Offset"
+msgstr "Schließen-H-Versatz"
+
+msgid "Close V Offset"
+msgstr "Schließen-V-Versatz"
+
+msgid "Buttons Separation"
+msgstr "Button-Trennung"
+
+msgid "Load"
+msgstr "Laden"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Parent Folder"
+msgstr "Parent-Ordner"
+
+msgid "Back Folder"
+msgstr "Ordner zurück"
+
+msgid "Forward Folder"
+msgstr "Ordner vorwärts"
+
+msgid "Reload"
+msgstr "Neu laden"
+
+msgid "Favorite"
+msgstr "Lieblings"
+
+msgid "Toggle Hidden"
+msgstr "Versteckte ein-/ausschalten"
+
+msgid "Toggle Filename Filter"
+msgstr "Dateinamensfilter umschalten"
+
+msgid "Folder"
+msgstr "Ordner"
+
+msgid "Thumbnail Mode"
+msgstr "Vorschaubildmodus"
+
+msgid "List Mode"
+msgstr "Listen modus"
+
+msgid "Create Folder"
+msgstr "Ordner erstellen"
+
+msgid "Sort"
+msgstr "Sortiren"
+
+msgid "Favorite Up"
+msgstr "Favorite hoch"
+
+msgid "Favorite Down"
+msgstr "Favorite runter"
+
+msgid "File Thumbnail"
+msgstr "Datei Vorschaubild"
+
+msgid "Folder Thumbnail"
+msgstr "Ordner Vorschaubild"
+
+msgid "Folder Icon Color"
+msgstr "Ordner-Icon-Farbe"
+
+msgid "File Icon Color"
+msgstr "Datei-Icon-Farbe"
+
+msgid "File Disabled Color"
+msgstr "Dateifarbe deaktiviert"
+
+msgid "Separator"
+msgstr "Trenner"
+
+msgid "Labeled Separator Left"
+msgstr "Benannter Trenner Links"
+
+msgid "Labeled Separator Right"
+msgstr "Benannter Trenner Rechts"
+
+msgid "Submenu"
+msgstr "Untermenü"
+
+msgid "Submenu Mirrored"
+msgstr "Untermenü gespiegelt"
+
+msgid "Font Separator"
+msgstr "Schrifttrennzeichen"
+
+msgid "Font Separator Size"
+msgstr "Schrifttrennzeichengröße"
+
+msgid "Font Accelerator Color"
+msgstr "Schriftbeschleunigerfarbe"
+
+msgid "Font Separator Color"
+msgstr "Schrifttrennzeichenfarbe"
+
+msgid "Font Separator Outline Color"
+msgstr "Schrifttrennzeichenumrissfarbe"
+
+msgid "V Separation"
+msgstr "V-Trennung"
+
+msgid "Separator Outline Size"
+msgstr "Trennzeichenumrissfarbe"
+
+msgid "Item Start Padding"
+msgstr "Element-Padding, Start"
+
+msgid "Item End Padding"
+msgstr "Element-Padding, Ende"
+
+msgid "Panel Selected"
+msgstr "Panel ausgewählt"
+
+msgid "Titlebar"
+msgstr "Titelleiste"
+
+msgid "Titlebar Selected"
+msgstr "Titelleiste ausgewählt"
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Resizer"
+msgstr "Versteller"
+
+msgid "Resizer Color"
+msgstr "Versteller-Farbe"
+
+msgid "Port H Offset"
+msgstr "Port-H-Versatz"
+
+msgid "Hovered"
+msgstr "Überfahren"
+
+msgid "Selected Focus"
+msgstr "Ausgewählt Fokus"
+
+msgid "Cursor"
+msgstr "Mauszeiger"
+
+msgid "Cursor Unfocused"
+msgstr "Mauszeiger nicht fokussiert"
+
+msgid "Title Button Normal"
+msgstr "Titel-Button normal"
+
+msgid "Title Button Pressed"
+msgstr "Titel-Button gedrückt"
+
+msgid "Title Button Hover"
+msgstr "Titel-Button überfahren"
+
+msgid "Custom Button"
+msgstr "Benutzerdefinierter Button"
+
+msgid "Custom Button Pressed"
+msgstr "Benutzerdefinierter Button gedrückt"
+
+msgid "Custom Button Hover"
+msgstr "Benutzerdefinierter Button überfahren"
+
+msgid "Indeterminate Disabled"
+msgstr "Unbestimmte"
+
+msgid "Select Arrow"
+msgstr "Auswahlpfeil"
+
+msgid "Arrow Collapsed"
+msgstr "Pfeil eingeklappt"
+
+msgid "Arrow Collapsed Mirrored"
+msgstr "Pfeil eingeklappt gespiegelt"
+
+msgid "Title Button Font"
+msgstr "Titel-Button-Schriftart"
+
+msgid "Title Button Font Size"
+msgstr "Titel-Button-Schriftgröße"
+
+msgid "Title Button Color"
+msgstr "Titel-Button-Farbe"
+
+msgid "Font Hovered Color"
+msgstr "Schriftfarbe überfahren"
+
+msgid "Guide Color"
+msgstr "Hinweisfarbe"
+
+msgid "Drop Position Color"
+msgstr "Fallpositionfarbe"
+
+msgid "Relationship Line Color"
+msgstr "Verbindungslinienfarbe"
+
+msgid "Parent HL Line Color"
+msgstr "Parent-Hervorh.-Zeilenfarbe"
+
+msgid "Children HL Line Color"
+msgstr "Child-Hervorh.-Zeilenfarbe"
+
+msgid "Custom Button Font Highlight"
+msgstr "Benutzerdefinierter Button Schrifthervorhebung"
+
+msgid "Item Margin"
+msgstr "Element-Abstand"
+
+msgid "Inner Item Margin Bottom"
+msgstr "Innerer Elementabstand unten"
+
+msgid "Inner Item Margin Left"
+msgstr "Innerer Elementabstand links"
+
+msgid "Inner Item Margin Right"
+msgstr "Innerer Elementabstand rechts"
+
+msgid "Inner Item Margin Top"
+msgstr "Innerer Elementabstand oben"
+
+msgid "Button Margin"
+msgstr "Button-Rand"
+
+msgid "Relationship Line Width"
+msgstr "Verbindungslinienbreite"
+
+msgid "Parent HL Line Width"
+msgstr "Parent-Hervorh.-Zeilenbreite"
+
+msgid "Children HL Line Width"
+msgstr "Child-Hervorh.-Zeilenbreite"
+
+msgid "Parent HL Line Margin"
+msgstr "Parent-Hervorh.-Zeilenabstand"
+
+msgid "Draw Guides"
+msgstr "Hinweislinien zeichnen"
+
+msgid "Scroll Border"
+msgstr "Scrollrand"
+
+msgid "Scroll Speed"
+msgstr "Scrollgeschwindigkeit"
+
+msgid "Scrollbar Margin Left"
+msgstr "Scrollleiste Abstand links"
+
+msgid "Scrollbar Margin Top"
+msgstr "Scrollleiste Abstand oben"
+
+msgid "Scrollbar Margin Right"
+msgstr "Scrollleiste Abstand rechts"
+
+msgid "Scrollbar Margin Bottom"
+msgstr "Scrollleiste Abstand unten"
+
+msgid "Scrollbar H Separation"
+msgstr "Scrollleiste H-Trennung"
+
+msgid "Scrollbar V Separation"
+msgstr "Scrollleiste V-Trennung"
+
+msgid "Icon Margin"
+msgstr "Icon-Rand"
+
+msgid "Tab Selected"
+msgstr "Tab ausgewählt"
+
+msgid "Tab Hovered"
+msgstr "Tab überfahren"
+
+msgid "Tab Unselected"
+msgstr "Tab nicht ausgewählt"
+
+msgid "Tab Disabled"
+msgstr "Tab deaktiviert"
+
+msgid "Tab Focus"
+msgstr "Tabfokus"
+
+msgid "Tabbar Background"
+msgstr "Tableiste Hintergrund"
+
+msgid "Drop Mark"
+msgstr "Drop-Markierung"
+
+msgid "Menu Highlight"
+msgstr "Menü-Hervorhebung"
+
+msgid "Font Unselected Color"
+msgstr "Schriftfarbe nicht ausgewählt"
+
+msgid "Drop Mark Color"
+msgstr "Drop-Markierungsfarbe"
+
+msgid "Side Margin"
+msgstr "Seiten-Abstand"
+
+msgid "Icon Separation"
+msgstr "Icon-Trennung"
+
+msgid "Button Highlight"
+msgstr "Button-Hervorhebung"
+
+msgid "SV Width"
+msgstr "SV-Breite"
+
+msgid "SV Height"
+msgstr "SV-Höhe"
+
+msgid "H Width"
+msgstr "H-Breite"
+
+msgid "Label Width"
+msgstr "Labelbreite"
+
+msgid "Center Slider Grabbers"
+msgstr "Schiebereglergreifer zentrieren"
+
+msgid "Folded Arrow"
+msgstr "Eingeklappter Pfeil"
+
+msgid "Expanded Arrow"
+msgstr "Expandierter Pfeil"
+
+msgid "Screen Picker"
+msgstr "Farbauswähler"
+
+msgid "Shape Circle"
+msgstr "Shape Kreis"
+
+msgid "Shape Rect"
+msgstr "Shape Rechteck"
+
+msgid "Shape Rect Wheel"
+msgstr "Shape Rechtecksrad"
+
+msgid "Add Preset"
+msgstr "Vorgabe hinzufügen"
+
+msgid "Sample BG"
+msgstr "Beispiel-HG"
+
+msgid "Sample Revert"
+msgstr "Sample rückgängig"
+
+msgid "Overbright Indicator"
+msgstr "Überhellanzeiger"
+
+msgid "Bar Arrow"
+msgstr "Leistenpfeil"
+
+msgid "Picker Cursor"
+msgstr "Pipetten-Mauszeiger"
+
+msgid "Color Hue"
+msgstr "Farbton"
+
+msgid "BG"
+msgstr "BG"
+
+msgid "Preset FG"
+msgstr "Vorgabe VG"
+
+msgid "Preset BG"
+msgstr "Vorgabe HG"
+
+msgid "Normal Font"
+msgstr "Normale Schriftart"
+
+msgid "Bold Font"
+msgstr "Fette Schriftart"
+
+msgid "Italics Font"
+msgstr "Kursive Schriftart"
+
+msgid "Bold Italics Font"
+msgstr "Fette kursive Schriftart"
+
+msgid "Mono Font"
+msgstr "Monoschriftart"
+
+msgid "Normal Font Size"
+msgstr "Normale Schriftgröße"
+
+msgid "Bold Font Size"
+msgstr "Fette Schriftgröße"
+
+msgid "Italics Font Size"
+msgstr "Kursive Schriftgröße"
+
+msgid "Bold Italics Font Size"
+msgstr "Fette kursive Schriftgröße"
+
+msgid "Mono Font Size"
+msgstr "Monoschriftgröße"
+
+msgid "Table H Separation"
+msgstr "Tabellen-H-Trennung"
+
+msgid "Table V Separation"
+msgstr "Tabellen-V-Trennung"
+
+msgid "Table Odd Row BG"
+msgstr "Ungerade Tabellenzeile HG"
+
+msgid "Table Even Row BG"
+msgstr "Gerade Tabellenzeile HG"
+
+msgid "Table Border"
+msgstr "Tabellenrand"
+
+msgid "Text Highlight H Padding"
+msgstr "Texthervorhebung H-Padding"
+
+msgid "Text Highlight V Padding"
+msgstr "Texthervorhebung V-Padding"
+
+msgid "H Grabber"
+msgstr "H-Greifer"
+
+msgid "V Grabber"
+msgstr "V-Greifer"
+
+msgid "Margin Left"
+msgstr "Abstand Links"
+
+msgid "Margin Top"
+msgstr "Abstand Oben"
+
+msgid "Margin Right"
+msgstr "Abstand Rechts"
+
+msgid "Margin Bottom"
+msgstr "Abstand Unten"
+
+msgid "Minimum Grab Thickness"
+msgstr "Minimale Greifdicke"
+
+msgid "Autohide"
+msgstr "Autoverbergen"
+
+msgid "Zoom Out"
+msgstr "Hinauszoomen"
+
+msgid "Zoom In"
+msgstr "Hereinzoomen"
+
+msgid "Zoom Reset"
+msgstr "Zoom zurücksetzen"
+
+msgid "Grid Toggle"
+msgstr "Raster ein-/ausschalten"
+
+msgid "Minimap Toggle"
+msgstr "Übersichtskarte ein-/ausschalten"
+
+msgid "Snapping Toggle"
+msgstr "Einrasten ein/-ausschalten"
+
+msgid "Menu Panel"
+msgstr "Menüpanel"
+
+msgid "Grid Minor"
+msgstr "Nebenraster"
+
+msgid "Grid Major"
+msgstr "Hauptraster"
+
+msgid "Selection Fill"
+msgstr "Auswahlfüllung"
+
+msgid "Selection Stroke"
+msgstr "Auswahlstrichart"
+
+msgid "Activity"
+msgstr "Aktivität"
+
+msgid "Connection Hover Tint Color"
+msgstr "Farbton Verbindungs-Schweben"
+
+msgid "Connection Valid Target Tint Color"
+msgstr "Farbton Verbindung Gültiges Ziel"
+
+msgid "Connection Rim Color"
+msgstr "Randfarbe Verbindung"
+
+msgid "Port Hotzone Inner Extent"
+msgstr "Port-Hotzone inneres Ausmaß"
+
+msgid "Port Hotzone Outer Extent"
+msgstr "Port-Hotzone äußeres Ausmaß"
+
 msgid "Default Theme Scale"
 msgstr "Default-Theme-Skalierung"
 
@@ -11459,9 +10446,6 @@ msgstr "Benutzerdefinierte Schrift"
 
 msgid "Fallback values"
 msgstr "Fallback-Werte"
-
-msgid "Stylebox"
-msgstr "Stylebox"
 
 msgid "Enable Input"
 msgstr "Eingabe aktivieren"
@@ -11487,8 +10471,20 @@ msgstr "Eingabegerät"
 msgid "Playback Speed Scale"
 msgstr "Playback-Geschwindigkeitsskalierung"
 
+msgid "Playback Mode"
+msgstr "Abspielmodus"
+
+msgid "Random Volume Offset dB"
+msgstr "Zufallslautstärkenversatz dB"
+
+msgid "Streams"
+msgstr "Streams"
+
+msgid "Buffer Length"
+msgstr "Pufferlänge"
+
 msgid "Voice Count"
-msgstr "Stimmenanzahl"
+msgstr "Stimmen Anzahl"
 
 msgid "Dry"
 msgstr "Trocken"
@@ -11554,22 +10550,22 @@ msgid "Pre Gain dB"
 msgstr "Pre-Gain-dB"
 
 msgid "Ceiling dB"
-msgstr "Spitzen-dB"
+msgstr "Spitzen dB"
 
 msgid "Threshold dB"
-msgstr "Schwellen-dB"
+msgstr "Schwellen dB"
 
 msgid "Soft Clip dB"
-msgstr "Soft-Clip-dB"
+msgstr "Soft-Clip dB"
 
 msgid "Soft Clip Ratio"
 msgstr "Soft-Clip-Ratio"
 
 msgid "Range Min Hz"
-msgstr "Min. Hz-Bereich"
+msgstr "Min Hz Bereich"
 
 msgid "Range Max Hz"
-msgstr "Max. Hz-Bereich"
+msgstr "Max Hz Bereich"
 
 msgid "FFT Size"
 msgstr "FTT-Größe"
@@ -11605,22 +10601,13 @@ msgid "Movie Writer"
 msgstr "Filmschreiber"
 
 msgid "Speaker Mode"
-msgstr "Speakermodus"
+msgstr "Speaker-Modus"
 
 msgid "Video Quality"
-msgstr "Videoqualität"
-
-msgid "Audio Bit Depth"
-msgstr "Audio-Bittiefe"
-
-msgid "OGV"
-msgstr "OGV"
+msgstr "Video-Qualität"
 
 msgid "Audio Quality"
-msgstr "Tonqualität"
-
-msgid "Encoding Speed"
-msgstr "Encoding-Geschwindigkeit"
+msgstr "Ton Qualität"
 
 msgid "Movie File"
 msgstr "Filmdatei"
@@ -11635,7 +10622,7 @@ msgid "Excluded Regions"
 msgstr "Ausgeschlossene Regionen"
 
 msgid "Included Regions"
-msgstr "Enthaltene Regionen"
+msgstr "Eingeschlossene regionen"
 
 msgid "Path Types"
 msgstr "Pfadtypen"
@@ -11647,7 +10634,7 @@ msgid "Path Owner IDs"
 msgstr "Pfad-Owner-IDs"
 
 msgid "Path Length"
-msgstr "Pfadlänge"
+msgstr "Pfad länge"
 
 msgid "Default Cell Size"
 msgstr "Default-Zellengröße"
@@ -11704,22 +10691,22 @@ msgid "Agent Path Point Size"
 msgstr "Agentpfadpunktgröße"
 
 msgid "Agents Radius Color"
-msgstr "Agentenradius-Farbe"
+msgstr "Agentenradiusfarbe"
 
 msgid "Obstacles Radius Color"
-msgstr "Hindernisradius-Farbe"
+msgstr "Hindernisradiusfarbe"
 
 msgid "Obstacles Static Face Pushin Color"
-msgstr "Statische Hindernisflächen-Einschubfarbe"
+msgstr "Statische Hindernisflächeneinschubfarbe"
 
 msgid "Obstacles Static Edge Pushin Color"
-msgstr "Statische Hinderniskanten-Einschubfarbe"
+msgstr "Statische Hinderniskanteneinschubfarbe"
 
 msgid "Obstacles Static Face Pushout Color"
-msgstr "Statische Hindernisflächen-Ausschubfarbe"
+msgstr "Statische Hindernisflächenausschubfarbe"
 
 msgid "Obstacles Static Edge Pushout Color"
-msgstr "Statische Hinderniskanten-Ausschubfarbe"
+msgstr "Statische Hinderniskantenausschubfarbe"
 
 msgid "Enable Agents Radius"
 msgstr "Agentenradius aktivieren"
@@ -11766,6 +10753,24 @@ msgstr "Totale Gravitation"
 msgid "Center of Mass Local"
 msgstr "Schwerpunkt lokal"
 
+msgid "Canvas Instance ID"
+msgstr "Canvas-Instanz-ID"
+
+msgid "Shape RID"
+msgstr "Shape RID"
+
+msgid "Collide Separation Ray"
+msgstr "Kollision Trennungsstrahl"
+
+msgid "Exclude Bodies"
+msgstr "Bodies ausschließen"
+
+msgid "Exclude Objects"
+msgstr "Objekte ausschließen"
+
+msgid "Recovery as Collision"
+msgstr "Als Kollision wiederherstellen"
+
 msgid "Default Gravity"
 msgstr "Default-Gravitation"
 
@@ -11793,6 +10798,12 @@ msgstr "Solver-Iterationen"
 msgid "Contact Recycle Radius"
 msgstr "Kontakt-Recycle-Radius"
 
+msgid "Contact Max Separation"
+msgstr "Kontakt Max. Trennung"
+
+msgid "Contact Max Allowed Penetration"
+msgstr "Kontakt Max. erlaubte Durchdringung"
+
 msgid "Default Contact Bias"
 msgstr "Default-Kontakt-Bias"
 
@@ -11802,32 +10813,14 @@ msgstr "Default-Einschränkungs-Bias"
 msgid "Physics Engine"
 msgstr "Physikengine"
 
-msgid "Max Collisions"
-msgstr "Max. Kollisionen"
-
-msgid "Canvas Instance ID"
-msgstr "Canvas-Instanz-ID"
-
-msgid "Shape RID"
-msgstr "Shape RID"
-
-msgid "Collide Separation Ray"
-msgstr "Kollision Trennungsstrahl"
-
-msgid "Exclude Bodies"
-msgstr "Bodies ausschließen"
-
-msgid "Exclude Objects"
-msgstr "Objekte ausschließen"
-
-msgid "Recovery as Collision"
-msgstr "Als Kollision wiederherstellen"
-
 msgid "Inverse Inertia Tensor"
 msgstr "Inverser Trägheitstensor"
 
 msgid "Principal Inertia Axes"
 msgstr "Hauptträgheitsachse"
+
+msgid "Max Collisions"
+msgstr "Max. Kollisionen"
 
 msgid "Debug Redraw Time"
 msgstr "Zeit Debug-Neuzeichnen"
@@ -11852,12 +10845,6 @@ msgstr "Tesselation-Evaluation"
 
 msgid "Compute"
 msgstr "Berechnen"
-
-msgid "Any Hit"
-msgstr "Beliebiger Treffer"
-
-msgid "Closest Hit"
-msgstr "Nächster Treffer"
 
 msgid "Syntax"
 msgstr "Syntax"
@@ -11884,19 +10871,13 @@ msgid "Render Loop Enabled"
 msgstr "Render-Schleife aktiviert"
 
 msgid "VRAM Compression"
-msgstr "VRAM-Komprimierung"
+msgstr "VRAM-Kompression"
 
 msgid "Import S3TC BPTC"
 msgstr "S3TC BPTC importieren"
 
 msgid "Import ETC2 ASTC"
 msgstr "ETC2 ASTC importieren"
-
-msgid "Compress with GPU"
-msgstr "Mit GPU komprimieren"
-
-msgid "Cache GPU Compressor"
-msgstr "GPU-Cache-Kompressor"
 
 msgid "Lossless Compression"
 msgstr "Verlustfreie Komprimierung"
@@ -11970,9 +10951,6 @@ msgstr "Reflexionsgröße"
 msgid "Reflection Count"
 msgstr "Reflexionsanzahl"
 
-msgid "Specular Occlusion"
-msgstr "Specular Occlusion"
-
 msgid "GI"
 msgstr "GI"
 
@@ -12028,13 +11006,10 @@ msgid "Fadeout To"
 msgstr "Fade-Out nach"
 
 msgid "HDR 2D"
-msgstr "2D-HDR"
+msgstr "HDR 2D"
 
 msgid "Screen Space Roughness Limiter"
 msgstr "Screen-Space-Grobheitsbegrenzer"
-
-msgid "SMAA Edge Detection Threshold"
-msgstr "SMAA-Kantenerkennungsschwelle"
 
 msgid "Decals"
 msgstr "Decals"
@@ -12081,12 +11056,6 @@ msgstr "Primitive Meshes"
 msgid "Texel Size"
 msgstr "Texelgröße"
 
-msgid "Lightmap GI"
-msgstr "Lightmap-GI"
-
-msgid "Use Bicubic Filter"
-msgstr "Bikubischen Filter verwenden"
-
 msgid "Probe Ray Count"
 msgstr "Probe-Strahlenzahl"
 
@@ -12095,9 +11064,6 @@ msgstr "Frames zum Konvergieren"
 
 msgid "Frames to Update Lights"
 msgstr "Frames zum Aktualisieren der Lichter"
-
-msgid "Use Legacy Blending"
-msgstr "Legacy Blending verwenden"
 
 msgid "Volume Size"
 msgstr "Volumengröße"
@@ -12112,7 +11078,7 @@ msgid "Update Iterations per Frame"
 msgstr "Interationen pro Frame aktualisieren"
 
 msgid "Threaded Cull Minimum Instances"
-msgstr "Minimale Instanzen für Culling mit Threading"
+msgstr "minimale Instanzen für Culling mit Threading"
 
 msgid "Cluster Builder"
 msgstr "Cluster Builder"
@@ -12125,9 +11091,6 @@ msgstr "OpenGL"
 
 msgid "Max Renderable Elements"
 msgstr "Max. renderbare Elemente"
-
-msgid "Max Decals"
-msgstr "Max. Decals"
 
 msgid "Max Renderable Lights"
 msgstr "Max. renderbare Lichter"
@@ -12157,7 +11120,7 @@ msgid "Cull"
 msgstr "Cull"
 
 msgid "Unshaded"
-msgstr "Kein Shading"
+msgstr "kein Shading"
 
 msgid "Wireframe"
 msgstr "Drahtgitter"
@@ -12195,15 +11158,6 @@ msgstr "Debug-Schattentrennungen"
 msgid "Fog Disabled"
 msgstr "Nebel deaktiviert"
 
-msgid "Specular Occlusion Disabled"
-msgstr "Specular Occlusion deaktiviert"
-
-msgid "Read"
-msgstr "Lesen"
-
-msgid "Write"
-msgstr "Schreiben"
-
 msgid "Light Only"
 msgstr "Nur Licht"
 
@@ -12226,28 +11180,13 @@ msgid "Use Quarter Res Pass"
 msgstr "Viertel-Auflösung-Durchlauf verwenden"
 
 msgid "Unused Constant"
-msgstr "Nicht verwendete Konstante"
+msgstr "Unbenutzte Konstante"
 
 msgid "Unused Function"
-msgstr "Nicht verwendete Funktion"
-
-msgid "Unused Struct"
-msgstr "Nicht verwendetes Struct"
-
-msgid "Unused Uniform"
-msgstr "Nicht verwendetes Uniform"
-
-msgid "Unused Varying"
-msgstr "Nicht verwendetes Varying"
-
-msgid "Unused Local Variable"
-msgstr "Nicht verwendete lokale Variable"
+msgstr "Unbenutzte Funktion"
 
 msgid "Formatting Error"
 msgstr "Formatierungsfehler"
-
-msgid "Device Limit Exceeded"
-msgstr "Gerätelimit überschritten"
 
 msgid "Internal Size"
 msgstr "Interne Größe"
@@ -12313,10 +11252,7 @@ msgid "Primary Interface"
 msgstr "Primäre Schnittstelle"
 
 msgid "VRS Min Radius"
-msgstr "VRS min. Radius"
+msgstr "VRS Min-Radius"
 
 msgid "VRS Strength"
 msgstr "VRS-Stärke"
-
-msgid "VRS Render Region"
-msgstr "VRS-Renderbereich"

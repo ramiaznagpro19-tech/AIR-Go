@@ -67,8 +67,6 @@
     {
       FT_UInt   rangeCount = FT_NEXT_USHORT( p );
       FT_Byte*  limit      = p + rangeCount * 6;
-      FT_UInt   startGlyphID;
-      FT_UInt   endGlyphID = 0;
 
 
       if ( table_limit < limit )
@@ -76,15 +74,14 @@
 
       while ( p < limit )
       {
-        startGlyphID = FT_NEXT_USHORT( p );
-        if ( startGlyphID < endGlyphID )
+        FT_UInt  startGlyphID = FT_NEXT_USHORT( p );
+        FT_UInt  endGlyphID   = FT_NEXT_USHORT( p );
+
+
+        if ( startGlyphID > endGlyphID )
           return FALSE;
 
-        endGlyphID = FT_NEXT_USHORT( p );
-        if ( endGlyphID < startGlyphID )
-          return FALSE;
-
-        count += ++endGlyphID - startGlyphID;
+        count += endGlyphID - startGlyphID + 1;
 
         /* We don't validate coverage indices. */
         p += 2;
@@ -232,8 +229,7 @@
       if ( lookupType == 7 )
       {
         /* Substitution extension. */
-        FT_Byte*   q = subtable;
-        FT_UInt32  offset;
+        FT_Byte*  q = subtable;
 
 
         if ( table_limit < q + 8 )
@@ -247,11 +243,7 @@
         else if ( real_lookupType != FT_NEXT_USHORT( q ) )
           return FALSE;
 
-        offset = FT_PEEK_ULONG( q );
-        if ( offset > table_limit - table )
-          return FALSE;
-
-        subtable += offset;
+        subtable += FT_PEEK_ULONG( q );
       }
       else
         real_lookupType = lookupType;

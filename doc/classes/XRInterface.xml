@@ -4,7 +4,7 @@
 		Base class for an XR interface implementation.
 	</brief_description>
 	<description>
-		This class needs to be implemented to make an AR or VR platform available to Godot and these should be implemented as C++ modules or GDExtension modules. Part of the interface is exposed to GDScript so you can detect, enable and configure an AR or VR platform.
+		This class needs to be implemented to make an AR or VR platform available to AIR Go and these should be implemented as C++ modules or GDExtension modules. Part of the interface is exposed to GDScript so you can detect, enable and configure an AR or VR platform.
 		Interfaces should be written in such a way that simply enabling them will give us a working setup. You can query the available interfaces through [XRServer].
 	</description>
 	<tutorials>
@@ -15,23 +15,6 @@
 			<return type="int" />
 			<description>
 				If this is an AR interface that requires displaying a camera feed as the background, this method returns the feed ID in the [CameraServer] for this interface.
-			</description>
-		</method>
-		<method name="get_camera_offsets">
-			<return type="Transform3D[]" />
-			<param index="0" name="tracker_name" type="StringName" />
-			<description>
-				Gets an array of offset transforms for each view for tracker [param tracker_name]. [param tracker_name] must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
-			</description>
-		</method>
-		<method name="get_camera_projections">
-			<return type="Projection[]" />
-			<param index="0" name="tracker_name" type="StringName" />
-			<param index="1" name="aspect" type="float" />
-			<param index="2" name="near" type="float" />
-			<param index="3" name="far" type="float" />
-			<description>
-				Gets an array of projection matrices for each view for tracker [param tracker_name]. [param tracker_name] must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
 			</description>
 		</method>
 		<method name="get_capabilities" qualifiers="const">
@@ -52,7 +35,7 @@
 				Returns an array of vectors that represent the physical play area mapped to the virtual space around the [XROrigin3D] point. The points form a convex polygon that can be used to react to or visualize the play area. This returns an empty array if this feature is not supported or if the information is not yet available.
 			</description>
 		</method>
-		<method name="get_projection_for_view" deprecated="Use get_camera_projections">
+		<method name="get_projection_for_view">
 			<return type="Projection" />
 			<param index="0" name="view" type="int" />
 			<param index="1" name="aspect" type="float" />
@@ -87,7 +70,7 @@
 				If supported, returns the status of our tracking. This will allow you to provide feedback to the user whether there are issues with positional tracking.
 			</description>
 		</method>
-		<method name="get_transform_for_view" deprecated="Use get_camera_offsets">
+		<method name="get_transform_for_view">
 			<return type="Transform3D" />
 			<param index="0" name="view" type="int" />
 			<param index="1" name="cam_transform" type="Transform3D" />
@@ -108,8 +91,8 @@
 			<description>
 				Call this to initialize this interface. The first interface that is initialized is identified as the primary interface and it will be used for rendering output.
 				After initializing the interface you want to use you then need to enable the AR/VR mode of a viewport and rendering should commence.
-				[b]Note:[/b] You must enable the XR mode on the main viewport for any device that uses the main output of Godot, such as for mobile VR.
-				If you do this for a platform that handles its own output (such as OpenVR) Godot will show just one eye without distortion on screen. Alternatively, you can add a separate viewport node to your scene and enable AR/VR on that viewport. It will be used to output to the HMD, leaving you free to do anything you like in the main window, such as using a separate camera as a spectator camera or rendering something completely different.
+				[b]Note:[/b] You must enable the XR mode on the main viewport for any device that uses the main output of AIR Go, such as for mobile VR.
+				If you do this for a platform that handles its own output (such as OpenVR) AIR Go will show just one eye without distortion on screen. Alternatively, you can add a separate viewport node to your scene and enable AR/VR on that viewport. It will be used to output to the HMD, leaving you free to do anything you like in the main window, such as using a separate camera as a spectator camera or rendering something completely different.
 				While currently not used, you can activate additional interfaces. You may wish to do this if you want to track controllers from other platforms. However, at this point in time only one interface can render to an HMD.
 			</description>
 		</method>
@@ -239,7 +222,7 @@
 			This interface supports stereoscopic rendering.
 		</constant>
 		<constant name="XR_QUAD" value="4" enum="Capabilities">
-			This interface supports quad rendering (not yet supported by Godot).
+			This interface supports quad rendering (not yet supported by AIR Go).
 		</constant>
 		<constant name="XR_VR" value="8" enum="Capabilities">
 			This interface supports VR.
@@ -300,9 +283,6 @@
 		</constant>
 		<constant name="XR_VRS_TEXTURE_FORMAT_FRAGMENT_DENSITY_MAP" value="2" enum="VRSTextureFormat">
 			The texture format is the same as expected by the Vulkan [code]VK_EXT_fragment_density_map[/code] extension.
-		</constant>
-		<constant name="XR_VRS_TEXTURE_FORMAT_RASTERIZATION_RATE_MAP" value="3" enum="VRSTextureFormat">
-			The texture contains a Metal [code]rasterizationRateMap[/code], used for foveated rendering on Apple platforms. It's not a real texture, but instead an opaque wrapper for an [code]MTLRasterizationRateMap[/code] object.
 		</constant>
 	</constants>
 </class>

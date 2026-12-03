@@ -28,7 +28,6 @@
 #define HB_OT_HMTX_TABLE_HH
 
 #include "hb-open-type.hh"
-#include "hb-ot-dual.hh"
 #include "hb-ot-maxp-table.hh"
 #include "hb-ot-hhea-table.hh"
 #include "hb-ot-os2-table.hh"
@@ -43,9 +42,7 @@
  * https://docs.microsoft.com/en-us/typography/opentype/spec/vmtx
  */
 #define HB_OT_TAG_hmtx HB_TAG('h','m','t','x')
-#define HB_OT_TAG_HMTX HB_TAG('H','M','T','X')
 #define HB_OT_TAG_vmtx HB_TAG('v','m','t','x')
-#define HB_OT_TAG_VMTX HB_TAG('V','M','T','X')
 
 
 namespace OT {
@@ -196,8 +193,11 @@ struct hmtxvmtx
 	lm.advance = mtx.first;
 	lm.sb = mtx.second;
       }
-      else
+      // TODO(beyond-64k): This assumes that maxp.numGlyphs is 0xFFFF.
+      else if (gid < 0x10000u)
         short_metrics[gid] = mtx.second;
+      else
+        ((UFWORD*) short_metrics)[gid] = mtx.first;
     }
   }
 
@@ -216,7 +216,7 @@ struct hmtxvmtx
 
       // TODO Don't consider retaingid holes here.
 
-      num_long_metrics = hb_min (plan->num_output_glyphs (), H::long_metric_count_max ());
+      num_long_metrics = hb_min (plan->num_output_glyphs (), 0xFFFFu);
       unsigned int last_advance = get_new_gid_advance_unscaled (plan, mtx_map, num_long_metrics - 1, _mtx);
       while (num_long_metrics > 1 &&
 	     last_advance == get_new_gid_advance_unscaled (plan, mtx_map, num_long_metrics - 2, _mtx))
@@ -264,13 +264,9 @@ struct hmtxvmtx
   {
     friend struct hmtxvmtx;
 
-    accelerator_t (hb_face_t *face) :
-      accelerator_t (face, T::tableTag, get_num_long_metrics (face))
-    {}
-
-    accelerator_t (hb_face_t *face, hb_tag_t tableTag, unsigned num_long_metrics_)
+    accelerator_t (hb_face_t *face)
     {
-      table = hb_sanitize_context_t ().reference_table<hmtxvmtx> (face, tableTag);
+      table = hb_sanitize_context_t ().reference_table<hmtxvmtx> (face, T::tableTag);
       var_table = hb_sanitize_context_t ().reference_table<V> (face, T::variationsTag);
 
       default_advance = T::is_horizontal ? hb_face_get_upem (face) / 2 : hb_face_get_upem (face);
@@ -281,8 +277,15 @@ struct hmtxvmtx
       if (len & 1)
         len--;
 
-      num_long_metrics = num_long_metrics_;
-      if (unlikely (num_long_metrics > len / 4))
+      num_long_metrics = T::is_horizontal ?
+			 face->table.hhea->numberOfLongMetrics :
+#ifndef HB_NO_VERTICAL
+			 face->table.vhea->numberOfLongMetrics
+#else
+			 0
+#endif
+			 ;
+      if (unlikely (num_long_metrics * 4 > len))
 	num_long_metrics = len / 4;
       len -= num_long_metrics * 4;
 
@@ -333,15 +336,33 @@ struct hmtxvmtx
 
     unsigned int get_advance_without_var_unscaled (hb_codepoint_t glyph) const
     {
+      /* OpenType case. */
       if (glyph < num_bearings)
 	return table->longMetricZ[hb_min (glyph, (uint32_t) num_long_metrics - 1)].advance;
 
       /* If num_advances is zero, it means we don't have the metrics table
-       * for this direction: return default advance. */
+       * for this direction: return default advance.  Otherwise, there's a
+       * well-defined answer. */
       if (unlikely (!num_advances))
 	return default_advance;
 
+#ifdef HB_NO_BEYOND_64K
       return 0;
+#endif
+
+      if (unlikely (glyph >= num_glyphs))
+        return 0;
+
+      /* num_bearings <= glyph < num_glyphs;
+       * num_bearings <= num_advances */
+
+      if (num_bearings == num_advances)
+        return get_advance_without_var_unscaled (num_bearings - 1);
+
+      const FWORD *bearings = (const FWORD *) &table->longMetricZ[num_long_metrics];
+      const UFWORD *advances = (const UFWORD *) &bearings[num_bearings - num_long_metrics];
+
+      return advances[hb_min (glyph - num_bearings, num_advances - num_bearings - 1)];
     }
 
 #ifndef HB_NO_VAR
@@ -350,7 +371,7 @@ struct hmtxvmtx
 					    hb_scalar_cache_t *store_cache = nullptr) const
     {
       unsigned int advance = get_advance_without_var_unscaled (glyph);
-      return hb_clamp_to<unsigned> (advance + roundf (var_table->get_advance_delta_unscaled (glyph,
+      return hb_max(0.0f, advance + roundf (var_table->get_advance_delta_unscaled (glyph,
 								      font->coords, font->num_coords,
 								      store_cache)));
     }
@@ -368,15 +389,6 @@ struct hmtxvmtx
     public:
     hb_blob_ptr_t<hmtxvmtx> table;
     hb_blob_ptr_t<V> var_table;
-
-    private:
-    static unsigned get_num_long_metrics (hb_face_t *face)
-    {
-      hb_blob_ptr_t<H> hea = hb_sanitize_context_t ().reference_table<H> (face);
-      unsigned ret = hea->numberOfLongMetrics;
-      hea.destroy ();
-      return ret;
-    }
   };
 
   /* get advance: when no variations, call get_advance_without_var_unscaled.
@@ -430,107 +442,18 @@ struct hmtx : hmtxvmtx<hmtx, hhea, HVAR> {
   static constexpr hb_tag_t variationsTag = HB_OT_TAG_HVAR;
   static constexpr bool is_horizontal = true;
 };
-struct HMTX : hmtxvmtx<HMTX, HHEA, HVAR> {
-  static constexpr hb_tag_t tableTag = HB_OT_TAG_HMTX;
-  static constexpr hb_tag_t variationsTag = HB_OT_TAG_HVAR;
-  static constexpr bool is_horizontal = true;
-};
 struct vmtx : hmtxvmtx<vmtx, vhea, VVAR> {
   static constexpr hb_tag_t tableTag = HB_OT_TAG_vmtx;
   static constexpr hb_tag_t variationsTag = HB_OT_TAG_VVAR;
   static constexpr bool is_horizontal = false;
 };
-struct VMTX : hmtxvmtx<VMTX, VHEA, VVAR> {
-  static constexpr hb_tag_t tableTag = HB_OT_TAG_VMTX;
-  static constexpr hb_tag_t variationsTag = HB_OT_TAG_VVAR;
-  static constexpr bool is_horizontal = false;
+
+struct hmtx_accelerator_t : hmtx::accelerator_t {
+  hmtx_accelerator_t (hb_face_t *face) : hmtx::accelerator_t (face) {}
 };
-
-struct hmtx_accelerator_t : hb_dual_accelerator_t<hmtx::accelerator_t,
-						  HMTX::accelerator_t>
-{
-  hmtx_accelerator_t (hb_face_t *face) :
-    hb_dual_accelerator_t<hmtx::accelerator_t, HMTX::accelerator_t> (face)
-  {
-    var_table = hb_sanitize_context_t ().reference_table<HVAR> (face);
-  }
-
-  ~hmtx_accelerator_t ()
-  {
-    var_table.destroy ();
-  }
-
-  void get_leading_bearing_without_var_unscaled (hb_codepoint_t glyph,
-						 int *lsb) const
-  {
-    HB_DUAL_GET (*this, get_leading_bearing_without_var_unscaled (glyph, lsb));
-  }
-
-  unsigned int get_advance_without_var_unscaled (hb_codepoint_t glyph) const
-  {
-    return HB_DUAL_GET (*this, get_advance_without_var_unscaled (glyph));
-  }
-
-#ifndef HB_NO_VAR
-  unsigned get_advance_with_var_unscaled (hb_codepoint_t     glyph,
-					  hb_font_t         *font,
-					  hb_scalar_cache_t *store_cache = nullptr) const
-  {
-    unsigned int advance = get_advance_without_var_unscaled (glyph);
-    return hb_clamp_to<unsigned> (advance + roundf (var_table->get_advance_delta_unscaled (glyph,
-								    font->coords, font->num_coords,
-								    store_cache)));
-  }
-#endif
-
-  hb_blob_ptr_t<HVAR> var_table;
-};
-
-#ifndef HB_NO_VERTICAL
-struct vmtx_accelerator_t : hb_dual_accelerator_t<vmtx::accelerator_t,
-						  VMTX::accelerator_t>
-{
-  vmtx_accelerator_t (hb_face_t *face) :
-    hb_dual_accelerator_t<vmtx::accelerator_t, VMTX::accelerator_t> (face)
-  {
-    var_table = hb_sanitize_context_t ().reference_table<VVAR> (face);
-  }
-
-  ~vmtx_accelerator_t ()
-  {
-    var_table.destroy ();
-  }
-
-  void get_leading_bearing_without_var_unscaled (hb_codepoint_t glyph,
-						 int *lsb) const
-  {
-    HB_DUAL_GET (*this, get_leading_bearing_without_var_unscaled (glyph, lsb));
-  }
-
-  unsigned int get_advance_without_var_unscaled (hb_codepoint_t glyph) const
-  {
-    return HB_DUAL_GET (*this, get_advance_without_var_unscaled (glyph));
-  }
-
-#ifndef HB_NO_VAR
-  unsigned get_advance_with_var_unscaled (hb_codepoint_t     glyph,
-					  hb_font_t         *font,
-					  hb_scalar_cache_t *store_cache = nullptr) const
-  {
-    unsigned int advance = get_advance_without_var_unscaled (glyph);
-    return hb_clamp_to<unsigned> (advance + roundf (var_table->get_advance_delta_unscaled (glyph,
-								    font->coords, font->num_coords,
-								    store_cache)));
-  }
-#endif
-
-  hb_blob_ptr_t<VVAR> var_table;
-};
-#else
 struct vmtx_accelerator_t : vmtx::accelerator_t {
   vmtx_accelerator_t (hb_face_t *face) : vmtx::accelerator_t (face) {}
 };
-#endif
 
 } /* namespace OT */
 

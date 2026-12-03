@@ -143,13 +143,13 @@ struct BreakpointLocation {
 
 struct Capabilities {
 	bool supportsConfigurationDoneRequest = true;
-	bool supportsEvaluateForHovers = false;
-	bool supportsSetVariable = false;
+	bool supportsEvaluateForHovers = true;
+	bool supportsSetVariable = true;
 	String supportedChecksumAlgorithms[2] = { "MD5", "SHA256" };
 	bool supportsRestartRequest = true;
-	bool supportsValueFormattingOptions = false;
-	bool supportTerminateDebuggee = false;
-	bool supportSuspendDebuggee = false;
+	bool supportsValueFormattingOptions = true;
+	bool supportTerminateDebuggee = true;
+	bool supportSuspendDebuggee = true;
 	bool supportsTerminateRequest = true;
 	bool supportsBreakpointLocationsRequest = true;
 

@@ -69,7 +69,7 @@
 
 		func _webxr_session_started():
 			$Button.visible = false
-			# This tells Godot to start rendering to the headset.
+			# This tells AIR Go to start rendering to the headset.
 			get_viewport().use_xr = true
 			# This will be the reference space type you ultimately got, out of the
 			# types that you requested above. This is useful if you want the game to
@@ -81,7 +81,7 @@
 
 		func _webxr_session_ended():
 			$Button.visible = true
-			# If the user exits immersive mode, then we tell Godot to render to the web
+			# If the user exits immersive mode, then we tell AIR Go to render to the web
 			# page again.
 			get_viewport().use_xr = false
 
@@ -89,12 +89,12 @@
 			OS.alert("Failed to initialize: " + message)
 		[/codeblock]
 		There are a couple ways to handle "controller" input:
-		- Using [XRController3D] nodes and their [signal XRController3D.button_pressed] and [signal XRController3D.button_released] signals. This is how controllers are typically handled in XR apps in Godot, however, this will only work with advanced VR controllers like the Oculus Touch or Index controllers, for example.
+		- Using [XRController3D] nodes and their [signal XRController3D.button_pressed] and [signal XRController3D.button_released] signals. This is how controllers are typically handled in XR apps in AIR Go, however, this will only work with advanced VR controllers like the Oculus Touch or Index controllers, for example.
 		- Using the [signal select], [signal squeeze] and related signals. This method will work for both advanced VR controllers, and non-traditional input sources like a tap on the screen, a spoken voice command or a button press on the device itself.
 		You can use both methods to allow your game or app to support a wider or narrower set of devices and input methods, or to allow more advanced interactions with more advanced devices.
 	</description>
 	<tutorials>
-		<link title="How to make a VR game for WebXR with Godot 4">https://www.snopekgames.com/tutorial/2023/how-make-vr-game-webxr-godot-4</link>
+		<link title="How to make a VR game for WebXR with AIR Go 4">https://www.snopekgames.com/tutorial/2023/how-make-vr-game-webxr-godot-4</link>
 	</tutorials>
 	<methods>
 		<method name="get_available_display_refresh_rates" qualifiers="const">
@@ -157,18 +157,13 @@
 		</method>
 	</methods>
 	<members>
-		<member name="disable_webxr_layers" type="bool" setter="set_disable_webxr_layers" getter="get_disable_webxr_layers">
-			If [code]true[/code], the WebXR Layers API won't be used even when the browser supports it.
-			Godot falls back to this mode automatically when the browser doesn't support WebXR Layers and the polyfill isn't in use.
-			This doesn't have any effect on the interface when already initialized.
-		</member>
 		<member name="enabled_features" type="String" setter="" getter="get_enabled_features">
 			A comma-separated list of features that were successfully enabled by [method XRInterface.initialize] when setting up the WebXR session.
 			This may include features requested by setting [member required_features] and [member optional_features], and will only be available after [signal session_started] has been emitted.
-			[b]Note:[/b] This may not be supported by all web browsers, in which case it will be an empty string.
+			[b]Note:[/b] This may not be support by all web browsers, in which case it will be an empty string.
 		</member>
 		<member name="optional_features" type="String" setter="set_optional_features" getter="get_optional_features">
-			A comma-separated list of optional features used by [method XRInterface.initialize] when setting up the WebXR session.
+			A comma-seperated list of optional features used by [method XRInterface.initialize] when setting up the WebXR session.
 			If a user's browser or device doesn't support one of the given features, initialization will continue, but you won't be able to use the requested feature.
 			This doesn't have any effect on the interface when already initialized.
 			See the MDN documentation on [url=https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession#session_features]WebXR's session features[/url] for a list of possible values.
@@ -178,13 +173,13 @@
 			Possible values come from [url=https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpaceType]WebXR's XRReferenceSpaceType[/url]. If you want to use a particular reference space type, it must be listed in either [member required_features] or [member optional_features].
 		</member>
 		<member name="requested_reference_space_types" type="String" setter="set_requested_reference_space_types" getter="get_requested_reference_space_types">
-			A comma-separated list of reference space types used by [method XRInterface.initialize] when setting up the WebXR session.
+			A comma-seperated list of reference space types used by [method XRInterface.initialize] when setting up the WebXR session.
 			The reference space types are requested in order, and the first one supported by the user's device or browser will be used. The [member reference_space_type] property contains the reference space type that was ultimately selected.
 			This doesn't have any effect on the interface when already initialized.
 			Possible values come from [url=https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpaceType]WebXR's XRReferenceSpaceType[/url]. If you want to use a particular reference space type, it must be listed in either [member required_features] or [member optional_features].
 		</member>
 		<member name="required_features" type="String" setter="set_required_features" getter="get_required_features">
-			A comma-separated list of required features used by [method XRInterface.initialize] when setting up the WebXR session.
+			A comma-seperated list of required features used by [method XRInterface.initialize] when setting up the WebXR session.
 			If a user's browser or device doesn't support one of the given features, initialization will fail and [signal session_failed] will be emitted.
 			This doesn't have any effect on the interface when already initialized.
 			See the MDN documentation on [url=https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession#session_features]WebXR's session features[/url] for a list of possible values.
@@ -236,7 +231,7 @@
 		<signal name="session_ended">
 			<description>
 				Emitted when the user ends the WebXR session (which can be done using UI from the browser or device).
-				At this point, you should do [code]get_viewport().use_xr = false[/code] to instruct Godot to resume rendering to the screen.
+				At this point, you should do [code]get_viewport().use_xr = false[/code] to instruct AIR Go to resume rendering to the screen.
 			</description>
 		</signal>
 		<signal name="session_failed">
@@ -249,7 +244,7 @@
 		<signal name="session_started">
 			<description>
 				Emitted by [method XRInterface.initialize] if the session is successfully started.
-				At this point, it's safe to do [code]get_viewport().use_xr = true[/code] to instruct Godot to start rendering to the XR device.
+				At this point, it's safe to do [code]get_viewport().use_xr = true[/code] to instruct AIR Go to start rendering to the XR device.
 			</description>
 		</signal>
 		<signal name="session_supported">

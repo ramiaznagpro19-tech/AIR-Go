@@ -529,8 +529,6 @@
 
         if ( extra > 0 )
         {
-          /* `item->pair_count` is not a power of two;  */
-          /* check value and adjust `base` if necessary */
           p = base + extra * size;
 
           if ( twobytes )
@@ -543,15 +541,14 @@
 
           if ( cpair < pair )
           {
-            if ( twobytes )
-              p -= 4;
+            if ( twobyte_adj )
+              p += 2;
             else
-              p -= 2;
+              p++;
             base = p;
           }
         }
 
-        /* do a power-of-two binary search */
         while ( probe > size )
         {
           probe >>= 1;

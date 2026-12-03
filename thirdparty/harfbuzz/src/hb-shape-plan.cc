@@ -52,20 +52,6 @@
  * Most client programs will not need to deal with shape plans directly.
  **/
 
-#ifdef HAVE_HARFRUST
-extern "C" void _hb_harfrust_shape_plan_destroy_rs (void *data);
-#endif
-
-hb_shape_plan_t::~hb_shape_plan_t ()
-{
-#ifdef HAVE_HARFRUST
-  void *data = harfrust_data.get_relaxed ();
-  if (data)
-    _hb_harfrust_shape_plan_destroy_rs (data);
-#endif
-  key.fini ();
-}
-
 
 /*
  * hb_shape_plan_key_t
@@ -103,8 +89,7 @@ hb_shape_plan_key_t::init (bool                           copy,
   this->shaper_func = nullptr;
   this->shaper_name = nullptr;
 #ifndef HB_NO_OT_SHAPE
-  if (unlikely (!this->ot.init (face, coords, num_coords)))
-    goto bail;
+  this->ot.init (face, coords, num_coords);
 #endif
 
   /*
@@ -130,7 +115,6 @@ hb_shape_plan_key_t::init (bool                           copy,
       else if (0 == strcmp (*shaper_list, #shaper)) \
 	HB_SHAPER_PLAN (shaper);
 #include "hb-shaper-list.hh"
-
 #undef HB_SHAPER_IMPLEMENT
   }
   else
@@ -148,9 +132,6 @@ hb_shape_plan_key_t::init (bool                           copy,
 #undef HB_SHAPER_PLAN
 
 bail:
-#ifndef HB_NO_OT_SHAPE
-  this->ot.fini ();
-#endif
   ::hb_free (features);
   return false;
 }

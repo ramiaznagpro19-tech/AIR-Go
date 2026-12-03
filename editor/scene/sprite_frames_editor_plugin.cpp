@@ -741,7 +741,7 @@ void SpriteFramesEditor::_notification(int p_what) {
 
 		case NOTIFICATION_TRANSLATION_CHANGED: {
 			_update_show_settings();
-			anim_speed->set_format("%s FPS");
+			anim_speed->set_suffix(TTR("FPS"));
 
 			// Similar to `_update_library_impl()`, but only updates text for "empty" items.
 			if (frames.is_valid()) {
@@ -1624,12 +1624,6 @@ void SpriteFramesEditor::_update_anim_loop_button() {
 		return;
 	}
 
-	if (!frames->has_animation(edited_anim)) {
-		anim_loop->set_disabled(true);
-		return;
-	}
-	anim_loop->set_disabled(false);
-
 	SpriteFrames::LoopMode loop = frames->get_animation_loop_mode(edited_anim);
 	anim_loop->set_pressed_no_signal(loop != SpriteFrames::LOOP_NONE);
 
@@ -1643,17 +1637,6 @@ void SpriteFramesEditor::_update_anim_loop_button() {
 		} break;
 	}
 }
-
-void SpriteFramesEditor::_update_anim_speed_spin() {
-	if (!frames->has_animation(edited_anim)) {
-		anim_speed->set_editable(false);
-		return;
-	}
-	anim_speed->set_editable(true);
-
-	anim_speed->set_value_no_signal(frames->get_animation_speed(edited_anim));
-}
-
 void SpriteFramesEditor::_update_library(bool p_skip_selector) {
 	if (!p_skip_selector) {
 		animations_dirty = true;
@@ -1690,8 +1673,6 @@ void SpriteFramesEditor::_update_library_impl() {
 			missing_anim_label->show();
 			anim_frames_vb->hide();
 			updating = false;
-			_update_anim_loop_button();
-			_update_anim_speed_spin();
 			return;
 		}
 		missing_anim_label->hide();
@@ -1809,7 +1790,7 @@ void SpriteFramesEditor::_update_library_impl() {
 		}
 	}
 
-	_update_anim_speed_spin();
+	anim_speed->set_value_no_signal(frames->get_animation_speed(edited_anim));
 	_update_anim_loop_button();
 	updating = false;
 }
@@ -2062,7 +2043,9 @@ void SpriteFramesEditor::_fetch_sprite_node() {
 	}
 
 	bool show_node_edit = false;
-	if (selected && selected->has_method("get_sprite_frames")) {
+	AnimatedSprite2D *as2d = Object::cast_to<AnimatedSprite2D>(selected);
+	AnimatedSprite3D *as3d = Object::cast_to<AnimatedSprite3D>(selected);
+	if (as2d || as3d) {
 		if (frames != selected->call("get_sprite_frames")) {
 			_remove_sprite_node();
 		} else {
@@ -2256,7 +2239,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	hbc_animlist->add_child(anim_loop);
 
 	anim_speed = memnew(SpinBox);
-	anim_speed->set_format(TTR("%s FPS"));
+	anim_speed->set_suffix(TTR("FPS"));
 	anim_speed->set_min(0);
 	anim_speed->set_max(120);
 	anim_speed->set_step(0.01);
@@ -2417,7 +2400,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	hbc_frame_duration->add_child(label);
 
 	frame_duration = memnew(SpinBox);
-	frame_duration->set_format(U"×%s");
+	frame_duration->set_prefix(String::utf8("×"));
 	frame_duration->set_min(SPRITE_FRAME_MINIMUM_DURATION); // Avoid zero div.
 	frame_duration->set_max(10);
 	frame_duration->set_step(0.01);
@@ -2477,7 +2460,6 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	sub_vb->add_child(frame_list);
 
 	dialog = memnew(AcceptDialog);
-	dialog->set_flag(Window::FLAG_RESIZE_DISABLED, true);
 	add_child(dialog);
 
 	load->connect(SceneStringName(pressed), callable_mp(this, &SpriteFramesEditor::_load_pressed));
@@ -2528,7 +2510,6 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	edited_anim = SceneStringName(default_);
 
 	delete_dialog = memnew(ConfirmationDialog);
-	delete_dialog->set_flag(Window::FLAG_RESIZE_DISABLED, true);
 	add_child(delete_dialog);
 	delete_dialog->connect(SceneStringName(confirmed), callable_mp(this, &SpriteFramesEditor::_animation_remove_confirmed));
 
@@ -2611,8 +2592,8 @@ SpriteFramesEditor::SpriteFramesEditor() {
 
 	MarginContainer *split_sheet_zoom_margin = memnew(MarginContainer);
 	split_sheet_panel->add_child(split_sheet_zoom_margin);
-	split_sheet_zoom_margin->set_h_size_flags(SIZE_SHRINK_BEGIN);
-	split_sheet_zoom_margin->set_v_size_flags(SIZE_SHRINK_BEGIN);
+	split_sheet_zoom_margin->set_h_size_flags(0);
+	split_sheet_zoom_margin->set_v_size_flags(0);
 	split_sheet_zoom_margin->add_theme_constant_override("margin_top", 5);
 	split_sheet_zoom_margin->add_theme_constant_override("margin_left", 5);
 	HBoxContainer *split_sheet_zoom_hb = memnew(HBoxContainer);
@@ -2699,7 +2680,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	split_sheet_size_x->set_h_size_flags(SIZE_EXPAND_FILL);
 	split_sheet_size_x->set_min(1);
 	split_sheet_size_x->set_step(1);
-	split_sheet_size_x->set_format("%s px");
+	split_sheet_size_x->set_suffix("px");
 	split_sheet_size_x->set_select_all_on_focus(true);
 	split_sheet_size_x->set_accessibility_name(TTRC("X Size"));
 	split_sheet_size_x->connect(SceneStringName(value_changed), callable_mp(this, &SpriteFramesEditor::_sheet_spin_changed).bind(PARAM_SIZE));
@@ -2708,7 +2689,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	split_sheet_size_y->set_h_size_flags(SIZE_EXPAND_FILL);
 	split_sheet_size_y->set_min(1);
 	split_sheet_size_y->set_step(1);
-	split_sheet_size_y->set_format("%s px");
+	split_sheet_size_y->set_suffix("px");
 	split_sheet_size_y->set_select_all_on_focus(true);
 	split_sheet_size_y->set_accessibility_name(TTRC("Y Size"));
 	split_sheet_size_y->connect(SceneStringName(value_changed), callable_mp(this, &SpriteFramesEditor::_sheet_spin_changed).bind(PARAM_SIZE));
@@ -2729,7 +2710,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	split_sheet_sep_x = memnew(SpinBox);
 	split_sheet_sep_x->set_min(0);
 	split_sheet_sep_x->set_step(1);
-	split_sheet_sep_x->set_format("%s px");
+	split_sheet_sep_x->set_suffix("px");
 	split_sheet_sep_x->set_select_all_on_focus(true);
 	split_sheet_sep_x->set_accessibility_name(TTRC("X Separation"));
 	split_sheet_sep_x->connect(SceneStringName(value_changed), callable_mp(this, &SpriteFramesEditor::_sheet_spin_changed).bind(PARAM_USE_CURRENT));
@@ -2737,7 +2718,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	split_sheet_sep_y = memnew(SpinBox);
 	split_sheet_sep_y->set_min(0);
 	split_sheet_sep_y->set_step(1);
-	split_sheet_sep_y->set_format("%s px");
+	split_sheet_sep_y->set_suffix("px");
 	split_sheet_sep_y->set_select_all_on_focus(true);
 	split_sheet_sep_y->set_accessibility_name(TTRC("Y Separation"));
 	split_sheet_sep_y->connect(SceneStringName(value_changed), callable_mp(this, &SpriteFramesEditor::_sheet_spin_changed).bind(PARAM_USE_CURRENT));
@@ -2758,7 +2739,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	split_sheet_offset_x = memnew(SpinBox);
 	split_sheet_offset_x->set_min(0);
 	split_sheet_offset_x->set_step(1);
-	split_sheet_offset_x->set_format("%s px");
+	split_sheet_offset_x->set_suffix("px");
 	split_sheet_offset_x->set_select_all_on_focus(true);
 	split_sheet_offset_x->set_accessibility_name(TTRC("X Offset"));
 	split_sheet_offset_x->connect(SceneStringName(value_changed), callable_mp(this, &SpriteFramesEditor::_sheet_spin_changed).bind(PARAM_USE_CURRENT));
@@ -2766,7 +2747,7 @@ SpriteFramesEditor::SpriteFramesEditor() {
 	split_sheet_offset_y = memnew(SpinBox);
 	split_sheet_offset_y->set_min(0);
 	split_sheet_offset_y->set_step(1);
-	split_sheet_offset_y->set_format("%s px");
+	split_sheet_offset_y->set_suffix("px");
 	split_sheet_offset_y->set_select_all_on_focus(true);
 	split_sheet_offset_y->set_accessibility_name(TTRC("Y Offset"));
 	split_sheet_offset_y->connect(SceneStringName(value_changed), callable_mp(this, &SpriteFramesEditor::_sheet_spin_changed).bind(PARAM_USE_CURRENT));

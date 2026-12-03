@@ -147,9 +147,8 @@
 
     cnt = FT_NEXT_USHORT( p );
 
-    /* (4 * cnt) + (4 * (cnt + 1)) */
-    OTV_LIMIT_CHECK( 8 * cnt + 4 );
-    table_size = 6 + 8 * cnt;
+    OTV_LIMIT_CHECK( 4 * cnt + 2 );
+    table_size = 4 + 4 * cnt;
 
     /* Heights */
     for ( i = 0; i < cnt; i++ )

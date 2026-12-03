@@ -66,20 +66,20 @@ uint32_t hash_murmur3_one_double(double p_in, uint32_t p_seed) {
 	return hash_murmur3_one_64(u.i, p_seed);
 }
 
-uint32_t hash_murmur3_buffer(const void *p_key, int p_length, const uint32_t p_seed) {
+uint32_t hash_murmur3_buffer(const void *key, int length, const uint32_t seed) {
 	// Although not required, this is a random prime number.
-	const uint8_t *data = (const uint8_t *)p_key;
-	const int nblocks = p_length / sizeof(uint32_t);
+	const uint8_t *data = (const uint8_t *)key;
+	const int nblocks = length / 4;
 
-	uint32_t h1 = p_seed;
+	uint32_t h1 = seed;
 
 	const uint32_t c1 = 0xcc9e2d51;
 	const uint32_t c2 = 0x1b873593;
 
-	for (int i = 0; i < nblocks; i++) {
-		uint32_t k1;
-		// Use memcpy to avoid UB with strict-aliasing.
-		memcpy(&k1, data + i * sizeof(uint32_t), sizeof(uint32_t));
+	const uint32_t *blocks = (const uint32_t *)(data + nblocks * 4);
+
+	for (int i = -nblocks; i; i++) {
+		uint32_t k1 = blocks[i];
 
 		k1 *= c1;
 		k1 = hash_rotl32(k1, 15);
@@ -90,11 +90,11 @@ uint32_t hash_murmur3_buffer(const void *p_key, int p_length, const uint32_t p_s
 		h1 = h1 * 5 + 0xe6546b64;
 	}
 
-	const uint8_t *tail = data + nblocks * 4;
+	const uint8_t *tail = (const uint8_t *)(data + nblocks * 4);
 
 	uint32_t k1 = 0;
 
-	switch (p_length & 3) {
+	switch (length & 3) {
 		case 3:
 			k1 ^= tail[2] << 16;
 			[[fallthrough]];
@@ -110,7 +110,7 @@ uint32_t hash_murmur3_buffer(const void *p_key, int p_length, const uint32_t p_s
 	};
 
 	// Finalize with additional bit mixing.
-	h1 ^= p_length;
+	h1 ^= length;
 	return hash_fmix32(h1);
 }
 

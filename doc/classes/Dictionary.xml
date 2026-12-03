@@ -172,8 +172,8 @@
 	</description>
 	<tutorials>
 		<link title="GDScript basics: Dictionary">$DOCS_URL/tutorials/scripting/gdscript/gdscript_basics.html#dictionary</link>
-		<link title="Voxel Game Demo">https://store.godotengine.org/asset/godot-foundation/voxel-game-demo/</link>
-		<link title="Operating System Testing Demo">https://store.godotengine.org/asset/godot-foundation/operating-system-testing-demo/</link>
+		<link title="3D Voxel Demo">https://godotengine.org/asset-library/asset/2755</link>
+		<link title="Operating System Testing Demo">https://godotengine.org/asset-library/asset/2789</link>
 	</tutorials>
 	<constructors>
 		<constructor name="Dictionary">
@@ -317,29 +317,29 @@
 				[codeblocks]
 				[gdscript]
 				var my_dict = {
-					"Godot" : 4,
+					"AIR Go" : 4,
 					210 : null,
 				}
 
-				print(my_dict.has("Godot")) # Prints true
+				print(my_dict.has("AIR Go")) # Prints true
 				print(my_dict.has(210))     # Prints true
 				print(my_dict.has(4))       # Prints false
 				[/gdscript]
 				[csharp]
 				var myDict = new Godot.Collections.Dictionary
 				{
-					{ "Godot", 4 },
+					{ "AIR Go", 4 },
 					{ 210, default },
 				};
 
-				GD.Print(myDict.ContainsKey("Godot")); // Prints True
+				GD.Print(myDict.ContainsKey("AIR Go")); // Prints True
 				GD.Print(myDict.ContainsKey(210));     // Prints True
 				GD.Print(myDict.ContainsKey(4));       // Prints False
 				[/csharp]
 				[/codeblocks]
 				In GDScript, this is equivalent to the [code]in[/code] operator:
 				[codeblock]
-				if "Godot" in { "Godot": 4 }:
+				if "AIR Go" in { "AIR Go": 4 }:
 					print("The key is here!") # Will be printed.
 				[/codeblock]
 				[b]Note:[/b] This method returns [code]true[/code] as long as the [param key] exists, even if its corresponding value is [code]null[/code].

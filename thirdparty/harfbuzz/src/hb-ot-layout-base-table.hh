@@ -65,8 +65,7 @@ struct BaseCoordFormat1
   DEFINE_SIZE_STATIC (4);
 };
 
-template <typename Types>
-struct BaseCoordFormat2_4
+struct BaseCoordFormat2
 {
   hb_position_t get_coord (hb_font_t *font, hb_direction_t direction) const
   {
@@ -80,12 +79,8 @@ struct BaseCoordFormat2_4
     auto *out = c->serializer->embed (*this);
     if (unlikely (!out)) return_trace (false);
 
-    hb_codepoint_t *new_gid;
-    if (!c->plan->glyph_map->has (referenceGlyph, &new_gid))
-      return_trace (false);
-
     return_trace (c->serializer->check_assign (out->referenceGlyph,
-                                               *new_gid,
+                                               c->plan->glyph_map->get (referenceGlyph),
                                                HB_SERIALIZE_ERROR_INT_OVERFLOW));
   }
 
@@ -96,14 +91,13 @@ struct BaseCoordFormat2_4
   }
 
   protected:
-  HBUINT16	format;		/* Format identifier--format = 2 or 4 */
+  HBUINT16	format;		/* Format identifier--format = 2 */
   FWORD		coordinate;	/* X or Y value, in design units */
-  typename Types::HBGlyphID
-		referenceGlyph;	/* Glyph ID of control glyph */
+  HBGlyphID16	referenceGlyph;	/* Glyph ID of control glyph */
   HBUINT16	coordPoint;	/* Index of contour point on the
 				 * reference glyph */
   public:
-  DEFINE_SIZE_STATIC (6 + Types::HBGlyphID::static_size);
+  DEFINE_SIZE_STATIC (8);
 };
 
 struct BaseCoordFormat3
@@ -115,8 +109,8 @@ struct BaseCoordFormat3
     const Device &device = this+deviceTable;
 
     return HB_DIRECTION_IS_HORIZONTAL (direction)
-	 ? hb_saturate_add (font->em_scale_y (coordinate), device.get_y_delta (font, var_store))
-	 : hb_saturate_add (font->em_scale_x (coordinate), device.get_x_delta (font, var_store));
+	 ? font->em_scale_y (coordinate) + device.get_y_delta (font, var_store)
+	 : font->em_scale_x (coordinate) + device.get_x_delta (font, var_store);
   }
 
   void collect_variation_indices (hb_set_t& varidx_set /* OUT */) const
@@ -145,12 +139,10 @@ struct BaseCoordFormat3
           return_trace (false);
       }
     }
-    
-    out->deviceTable.serialize_copy (c->serializer, deviceTable,
-                                     this, 0,
-                                     hb_serialize_context_t::Head,
-                                     &c->plan->base_variation_idx_map);
-    return_trace (true);
+    return_trace (out->deviceTable.serialize_copy (c->serializer, deviceTable,
+                                                   this, 0,
+                                                   hb_serialize_context_t::Head,
+                                                   &c->plan->base_variation_idx_map));
   }
 
   bool sanitize (hb_sanitize_context_t *c) const
@@ -183,9 +175,6 @@ struct BaseCoord
     case 1: hb_barrier (); return u.format1.get_coord (font, direction);
     case 2: hb_barrier (); return u.format2.get_coord (font, direction);
     case 3: hb_barrier (); return u.format3.get_coord (font, var_store, direction);
-#ifndef HB_NO_BEYOND_64K
-    case 4: hb_barrier (); return u.format4.get_coord (font, direction);
-#endif
     default:return 0;
     }
   }
@@ -207,9 +196,6 @@ struct BaseCoord
     case 1: hb_barrier (); return_trace (c->dispatch (u.format1, std::forward<Ts> (ds)...));
     case 2: hb_barrier (); return_trace (c->dispatch (u.format2, std::forward<Ts> (ds)...));
     case 3: hb_barrier (); return_trace (c->dispatch (u.format3, std::forward<Ts> (ds)...));
-#ifndef HB_NO_BEYOND_64K
-    case 4: hb_barrier (); return_trace (c->dispatch (u.format4, std::forward<Ts> (ds)...));
-#endif
     default:return_trace (c->default_return_value ());
     }
   }
@@ -223,9 +209,6 @@ struct BaseCoord
     case 1: hb_barrier (); return_trace (u.format1.sanitize (c));
     case 2: hb_barrier (); return_trace (u.format2.sanitize (c));
     case 3: hb_barrier (); return_trace (u.format3.sanitize (c));
-#ifndef HB_NO_BEYOND_64K
-    case 4: hb_barrier (); return_trace (u.format4.sanitize (c));
-#endif
     default:return_trace (false);
     }
   }
@@ -234,13 +217,8 @@ struct BaseCoord
   union {
   struct { HBUINT16 v; }	format;
   BaseCoordFormat1	format1;
-  BaseCoordFormat2_4<Layout::SmallTypes>
-			format2;
+  BaseCoordFormat2	format2;
   BaseCoordFormat3	format3;
-#ifndef HB_NO_BEYOND_64K
-  BaseCoordFormat2_4<Layout::MediumTypes>
-			format4;
-#endif
   } u;
   public:
   DEFINE_SIZE_UNION (2, format.v);
@@ -277,10 +255,10 @@ struct FeatMinMaxRecord
     TRACE_SUBSET (this);
     auto *out = c->serializer->embed (*this);
     if (unlikely (!out)) return_trace (false);
+    if (!(out->minCoord.serialize_subset (c, minCoord, base)))
+      return_trace (false);
 
-    bool ret = out->minCoord.serialize_subset (c, minCoord, base);
-    ret |= out->maxCoord.serialize_subset (c, maxCoord, base);
-    return_trace (ret);
+    return_trace (out->maxCoord.serialize_subset (c, maxCoord, base));
   }
 
   bool sanitize (hb_sanitize_context_t *c, const void *base) const
@@ -337,8 +315,9 @@ struct MinMax
     auto *out = c->serializer->start_embed (*this);
     if (unlikely (!out || !c->serializer->extend_min (out))) return_trace (false);
 
-    bool ret = out->minCoord.serialize_subset (c, minCoord, this);
-    ret |= out->maxCoord.serialize_subset (c, maxCoord, this);
+    if (!(out->minCoord.serialize_subset (c, minCoord, this)) ||
+        !(out->maxCoord.serialize_subset (c, maxCoord, this)))
+      return_trace (false);
 
     unsigned len = 0;
     for (const FeatMinMaxRecord& _ : featMinMaxRecords)
@@ -347,13 +326,9 @@ struct MinMax
       if (!c->plan->layout_features.has (feature_tag))
         continue;
 
-      auto snap = c->serializer->snapshot ();
-      if (!_.subset (c, this)) c->serializer->revert (snap);
-      else len++;
+      if (!_.subset (c, this)) return false;
+      len++;
     }
-
-    if (len > 0) ret = true;
-    if (!ret) return_trace (false);
     return_trace (c->serializer->check_assign (out->featMinMaxRecords.len, len,
                                                HB_SERIALIZE_ERROR_INT_OVERFLOW));
   }
@@ -405,15 +380,11 @@ struct BaseValues
     if (unlikely (!out || !c->serializer->extend_min (out))) return_trace (false);
     out->defaultIndex = defaultIndex;
 
-    bool ret = false;
     for (const auto& _ : baseCoords)
-    {
-      auto *o = out->baseCoords.serialize_append (c->serializer);
-      if (unlikely (!o)) return_trace (false);
-       ret |= o->serialize_subset (c, _, this);
-    }
+      if (!subset_offset_array (c, out->baseCoords, this) (_))
+        return_trace (false);
 
-    return_trace (ret);
+    return_trace (bool (out->baseCoords));
   }
 
   bool sanitize (hb_sanitize_context_t *c) const
@@ -507,22 +478,16 @@ struct BaseScript
     auto *out = c->serializer->start_embed (*this);
     if (unlikely (!out || !c->serializer->extend_min (out))) return_trace (false);
 
-    bool ret = out->baseValues.serialize_subset (c, baseValues, this);
-    ret |= out->defaultMinMax.serialize_subset (c, defaultMinMax, this);
+    if (baseValues && !out->baseValues.serialize_subset (c, baseValues, this))
+      return_trace (false);
 
-    unsigned len = 0;
+    if (defaultMinMax && !out->defaultMinMax.serialize_subset (c, defaultMinMax, this))
+      return_trace (false);
+
     for (const auto& _ : baseLangSysRecords)
-    {
-      auto snap = c->serializer->snapshot ();
-      if (_.subset (c, this)) {
-        ret = true;
-        len++;
-      }
-      else c->serializer->revert (snap);
-    }
+      if (!_.subset (c, this)) return_trace (false);
 
-    if (!ret) return_trace (false);
-    return_trace (c->serializer->check_assign (out->baseLangSysRecords.len, len,
+    return_trace (c->serializer->check_assign (out->baseLangSysRecords.len, baseLangSysRecords.len,
                                                HB_SERIALIZE_ERROR_INT_OVERFLOW));
   }
 
@@ -629,12 +594,9 @@ struct BaseScriptList
       if (!c->plan->layout_scripts.has (script_tag))
         continue;
 
-      auto snap = c->serializer->snapshot ();
-      if (!_.subset (c, this)) c->serializer->revert (snap);
-      else len++;
+      if (!_.subset (c, this)) return false;
+      len++;
     }
-
-    if (!len) return_trace (false);
     return_trace (c->serializer->check_assign (out->baseScriptRecords.len, len,
                                                HB_SERIALIZE_ERROR_INT_OVERFLOW));
   }
@@ -710,9 +672,8 @@ struct Axis
     auto *out = c->serializer->embed (*this);
     if (unlikely (!out)) return_trace (false);
 
-    bool ret = out->baseTagList.serialize_copy (c->serializer, baseTagList, this);
-    ret |= out->baseScriptList.serialize_subset (c, baseScriptList, this);
-    return_trace (ret);
+    out->baseTagList.serialize_copy (c->serializer, baseTagList, this);
+    return_trace (out->baseScriptList.serialize_subset (c, baseScriptList, this));
   }
 
   bool sanitize (hb_sanitize_context_t *c) const
@@ -806,13 +767,16 @@ struct BASE
     if (unlikely (!out || !c->serializer->extend_min (out))) return_trace (false);
 
     out->version = version;
-    bool ret = false;
-    if (version.to_int () >= 0x00010001u) ret |= subset_varstore (c, out);
+    if (has_var_store () && !subset_varstore (c, out))
+        return_trace (false);
 
-    ret |= out->hAxis.serialize_subset (c, hAxis, this);
-    ret |= out->vAxis.serialize_subset (c, vAxis, this);
+    if (hAxis && !out->hAxis.serialize_subset (c, hAxis, this))
+      return_trace (false);
 
-    return_trace (ret);
+    if (vAxis && !out->vAxis.serialize_subset (c, vAxis, this))
+      return_trace (false);
+
+    return_trace (true);
   }
 
   bool get_baseline (hb_font_t      *font,

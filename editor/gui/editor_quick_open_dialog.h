@@ -30,12 +30,12 @@
 
 #pragma once
 
-#include "core/string/fuzzy_search.h"
 #include "core/templates/a_hash_map.h"
 #include "scene/gui/dialogs.h"
 #include "scene/gui/margin_container.h"
 
 class Button;
+class CenterContainer;
 class CheckButton;
 class ConfigFile;
 class EditorFileSystemDirectory;
@@ -50,6 +50,8 @@ class Texture2D;
 class TextureRect;
 class VBoxContainer;
 
+class FuzzySearchResult;
+
 class QuickOpenResultItem;
 
 enum class QuickOpenDisplayMode {
@@ -60,10 +62,10 @@ enum class QuickOpenDisplayMode {
 struct QuickOpenResultCandidate {
 	ResourceUID::ID uid;
 	Ref<Texture2D> thumbnail;
-	Ref<FuzzySearchMatch> result;
+	const FuzzySearchResult *result = nullptr;
 
 	static QuickOpenResultCandidate from_uid(const ResourceUID::ID &p_uid, bool &r_success);
-	static QuickOpenResultCandidate from_result(const Ref<FuzzySearchMatch> p_result, bool &r_success);
+	static QuickOpenResultCandidate from_result(const FuzzySearchResult &p_result, bool &r_success);
 };
 
 class HighlightedLabel : public Label {
@@ -102,7 +104,6 @@ public:
 
 	bool is_instant_preview_enabled() const;
 	void set_instant_preview_toggle_visible(bool p_visible);
-	void set_instantiating_mode(bool p_enabled) { instantiating_mode = p_enabled; }
 
 	void save_selected_item();
 	void cleanup();
@@ -115,6 +116,7 @@ protected:
 private:
 	static constexpr int MAX_HISTORY_SIZE = 20;
 
+	Vector<FuzzySearchResult> search_results;
 	Vector<StringName> base_types;
 	LocalVector<ResourceUID::ID> uids;
 	AHashMap<ResourceUID::ID, StringName> filetypes;
@@ -128,7 +130,6 @@ private:
 	int selection_index = -1;
 	int num_visible_results = 0;
 	int max_total_results = 0;
-	bool instantiating_mode = false;
 
 	bool never_opened = true;
 	Ref<ConfigFile> history_file;
@@ -141,7 +142,8 @@ private:
 	HFlowContainer *grid = nullptr;
 	PopupMenu *file_context_menu = nullptr;
 
-	PanelContainer *no_results_container = nullptr;
+	PanelContainer *panel_container = nullptr;
+	CenterContainer *no_results_container = nullptr;
 	Label *no_results_label = nullptr;
 
 	Label *file_details_path = nullptr;
@@ -161,7 +163,7 @@ private:
 
 	Vector<ResourceUID::ID> *_get_history();
 	void _add_candidate(QuickOpenResultCandidate &p_candidate);
-	Vector<Ref<FuzzySearchMatch>> _get_fuzzy_search_results();
+	void _update_fuzzy_search_results();
 	void _use_default_candidates();
 	void _score_and_sort_candidates();
 	void _update_result_items(int p_new_visible_results_count, int p_new_selection_index);
@@ -260,7 +262,6 @@ class EditorQuickOpenDialog : public AcceptDialog {
 
 public:
 	void popup_dialog(const Vector<StringName> &p_base_types, const Callable &p_item_selected_callback, bool p_allow_type_switching = false);
-	void popup_dialog_for_instantiating_scenes(const Callable &p_item_selected_callback);
 	void popup_dialog_for_property(const Vector<StringName> &p_base_types, Object *p_obj, const StringName &p_path, const Callable &p_item_selected_callback);
 	EditorQuickOpenDialog();
 
@@ -285,7 +286,6 @@ private:
 	bool initial_selection_performed = false;
 	bool allow_type_switching = false;
 	bool is_cycling_items = false;
-	void _popup_dialog(const Vector<StringName> &p_base_types, const Callable &p_item_selected_callback, bool p_allow_type_switching = false, Object *p_object = nullptr, const StringName &p_property = StringName::EMPTY, bool p_instantiating = false);
 	bool _is_instant_preview_active() const;
 	void _search_box_text_changed(const String &p_query);
 	void _finish_dialog_setup(const Vector<StringName> &p_base_types);

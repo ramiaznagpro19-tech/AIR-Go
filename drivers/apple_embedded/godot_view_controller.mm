@@ -224,19 +224,6 @@
 	[self.godotLoadingOverlay removeFromSuperview];
 	self.godotLoadingOverlay = nil;
 
-#if defined(VISIONOS_ENABLED)
-	UIInterfaceOrientation orientation = self.view.window.windowScene.effectiveGeometry.interfaceOrientation;
-#else
-	UIInterfaceOrientation orientation = self.view.window.windowScene.interfaceOrientation;
-#endif
-	int out = DisplayServerEnums::SENSOR_ORIENTATION_UNDEFINED;
-	if (UIInterfaceOrientationIsPortrait(orientation)) {
-		out = DisplayServerEnums::SENSOR_ORIENTATION_PORTRAIT;
-	} else if (UIInterfaceOrientationIsLandscape(orientation)) {
-		out = DisplayServerEnums::SENSOR_ORIENTATION_LANDSCAPE;
-	}
-	DisplayServerAppleEmbedded::get_singleton()->emit_signal(SNAME("orientation_changed"), out);
-
 	return YES;
 }
 
@@ -303,11 +290,11 @@
 
 									 DisplayServer *display_server = DisplayServer::get_singleton();
 									 if (display_server) {
-										 int out = DisplayServerEnums::SENSOR_ORIENTATION_UNDEFINED;
+										 int out = 0;
 										 if (UIInterfaceOrientationIsPortrait(orientation)) {
-											 out = DisplayServerEnums::SENSOR_ORIENTATION_PORTRAIT;
+											 out = 1;
 										 } else if (UIInterfaceOrientationIsLandscape(orientation)) {
-											 out = DisplayServerEnums::SENSOR_ORIENTATION_LANDSCAPE;
+											 out = 2;
 										 }
 										 display_server->emit_signal("orientation_changed", out);
 									 }

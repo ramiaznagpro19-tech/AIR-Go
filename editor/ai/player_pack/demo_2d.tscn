@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://airgo_player/player_2d.tscn" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(4000, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(160, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(240, 30)
+
+[node name="Demo2D" type="Node2D"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="ColorRect" type="ColorRect" parent="Floor"]
+offset_left = -2000.0
+offset_top = -20.0
+offset_right = 2000.0
+offset_bottom = 20.0
+color = Color(0.32, 0.5, 0.3, 1)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(300, -110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_block")
+
+[node name="ColorRect" type="ColorRect" parent="Platform"]
+offset_left = -80.0
+offset_top = -20.0
+offset_right = 80.0
+offset_bottom = 20.0
+color = Color(0.55, 0.42, 0.3, 1)
+
+[node name="CrouchCeiling" type="StaticBody2D" parent="."]
+position = Vector2(-320, -60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrouchCeiling"]
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="ColorRect" type="ColorRect" parent="CrouchCeiling"]
+offset_left = -120.0
+offset_top = -15.0
+offset_right = 120.0
+offset_bottom = 15.0
+color = Color(0.55, 0.42, 0.3, 1)
+
+[node name="InvisiblePlayer2D" parent="." instance=ExtResource("1_player")]

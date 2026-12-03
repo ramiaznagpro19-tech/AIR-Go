@@ -35,7 +35,6 @@
 #include "graph/serialize.hh"
 
 using graph::graph_t;
-using graph::graph_result_t;
 
 /*
  * For a detailed writeup on the overflow resolution algorithm see:
@@ -70,7 +69,7 @@ struct lookup_size_t
 };
 
 static inline
-graph_result_t<void> _presplit_subtables_if_needed (graph::gsubgpos_graph_context_t& ext_context)
+bool _presplit_subtables_if_needed (graph::gsubgpos_graph_context_t& ext_context)
 {
   // For each lookup this will check the size of subtables and split them as needed
   // so that no subtable is at risk of overflowing. (where we support splitting for
@@ -88,10 +87,11 @@ graph_result_t<void> _presplit_subtables_if_needed (graph::gsubgpos_graph_contex
   for (unsigned lookup_index : lookup_indices)
   {
     graph::Lookup* lookup = ext_context.lookups.get(lookup_index);
-    TRY (lookup->split_subtables_if_needed (ext_context, lookup_index));
+    if (!lookup->split_subtables_if_needed (ext_context, lookup_index))
+      return false;
   }
 
-  return Ok();
+  return true;
 }
 
 /*
@@ -99,7 +99,7 @@ graph_result_t<void> _presplit_subtables_if_needed (graph::gsubgpos_graph_contex
  * to extension lookups.
  */
 static inline
-graph_result_t<void> _promote_extensions_if_needed (graph::gsubgpos_graph_context_t& ext_context)
+bool _promote_extensions_if_needed (graph::gsubgpos_graph_context_t& ext_context)
 {
   // Simple Algorithm (v1, current):
   // 1. Calculate how many bytes each non-extension lookup consumes.
@@ -117,7 +117,7 @@ graph_result_t<void> _promote_extensions_if_needed (graph::gsubgpos_graph_contex
   // TODO(garretrieger): also support extension promotion during iterative resolution phase, then
   //                     we can use a less conservative threshold here.
   // TODO(grieger): skip this for the 24 bit case.
-  if (!ext_context.lookups) return Ok();
+  if (!ext_context.lookups) return true;
 
   unsigned total_lookup_table_sizes = 0;
   hb_vector_t<lookup_size_t> lookup_sizes;
@@ -132,7 +132,7 @@ graph_result_t<void> _promote_extensions_if_needed (graph::gsubgpos_graph_contex
     hb_set_t visited;
     lookup_sizes.push (lookup_size_t {
         lookup_index,
-        ext_context.graph.find_subgraph_size (lookup_index, visited).value_or (0),
+        ext_context.graph.find_subgraph_size (lookup_index, visited),
         lookup->number_of_subtables (),
       });
   }
@@ -167,7 +167,7 @@ graph_result_t<void> _promote_extensions_if_needed (graph::gsubgpos_graph_contex
     {
       size_t lookup_size = ext_context.graph.vertices_[p.lookup_index].table_size ();
       hb_set_t visited;
-      size_t subtables_size = ext_context.graph.find_subgraph_size (p.lookup_index, visited, 1).value_or (0) - lookup_size;
+      size_t subtables_size = ext_context.graph.find_subgraph_size (p.lookup_index, visited, 1) - lookup_size;
       size_t remaining_size = p.size - subtables_size - lookup_size;
 
       l3_l4_size   += subtables_size;
@@ -181,15 +181,16 @@ graph_result_t<void> _promote_extensions_if_needed (graph::gsubgpos_graph_contex
       layers_full = true;
     }
 
-    TRY (ext_context.lookups.get(p.lookup_index)->make_extension (ext_context, p.lookup_index));
+    if (!ext_context.lookups.get(p.lookup_index)->make_extension (ext_context, p.lookup_index))
+      return false;
   }
 
-  return Ok();
+  return true;
 }
 
 static inline
-graph_result_t<bool> _try_isolating_subgraphs (const hb_vector_t<graph::overflow_record_t>& overflows,
-                                               graph_t& sorted_graph)
+bool _try_isolating_subgraphs (const hb_vector_t<graph::overflow_record_t>& overflows,
+                               graph_t& sorted_graph)
 {
   unsigned space = 0;
   hb_set_t roots_to_isolate;
@@ -211,7 +212,7 @@ graph_result_t<bool> _try_isolating_subgraphs (const hb_vector_t<graph::overflow
       roots_to_isolate.add(root);
   }
 
-  if (!roots_to_isolate) return Ok(false);
+  if (!roots_to_isolate) return false;
 
   unsigned maximum_to_move = hb_max ((sorted_graph.num_roots_for_space (space) / 2u), 1u);
   if (roots_to_isolate.get_population () > maximum_to_move) {
@@ -236,16 +237,17 @@ graph_result_t<bool> _try_isolating_subgraphs (const hb_vector_t<graph::overflow
              sorted_graph.num_roots_for_space (space),
              roots_to_isolate.get_population (),
              sorted_graph.next_space ());
-  TRY (sorted_graph.isolate_subgraph (roots_to_isolate));
-  TRY (sorted_graph.move_to_new_space (roots_to_isolate));
 
-  return Ok(true);
+  sorted_graph.isolate_subgraph (roots_to_isolate);
+  sorted_graph.move_to_new_space (roots_to_isolate);
+
+  return true;
 }
 
 static inline
-graph_result_t<bool> _resolve_shared_overflow(const hb_vector_t<graph::overflow_record_t>& overflows,
-                                              int overflow_index,
-                                              graph_t& sorted_graph)
+bool _resolve_shared_overflow(const hb_vector_t<graph::overflow_record_t>& overflows,
+                              int overflow_index,
+                              graph_t& sorted_graph)
 {
   const graph::overflow_record_t& r = overflows[overflow_index];
 
@@ -261,8 +263,8 @@ graph_result_t<bool> _resolve_shared_overflow(const hb_vector_t<graph::overflow_
     }
   }
 
-  auto result = sorted_graph.duplicate(&parents, r.child);
-  if (!result.is_ok () && parents.get_population() > 2) {
+  unsigned result = sorted_graph.duplicate(&parents, r.child);
+  if (result == (unsigned) -1 && parents.get_population() > 2) {
     // All links to the child are overflowing, so we can't include all
     // in the duplication. Remove one parent from the duplication.
     // Remove the lowest index parent, which will be the closest to the child.
@@ -270,7 +272,7 @@ graph_result_t<bool> _resolve_shared_overflow(const hb_vector_t<graph::overflow_
     result = sorted_graph.duplicate(&parents, r.child);
   }
 
-  if (!result.is_ok ()) return Ok(false);
+  if (result == (unsigned) -1) return false;
 
   if (parents.get_population() > 1) {
     // If the duplicated node has more than one parent pre-emptively raise it's priority to the maximum.
@@ -284,16 +286,16 @@ graph_result_t<bool> _resolve_shared_overflow(const hb_vector_t<graph::overflow_
     // to move nodes closer, but only for non-shared nodes. Since this node is shared, it will simply be given
     // further duplication which defeats the attempt to duplicate with multiple parents. To fix this we
     // pre-emptively raise priority now which allows the duplicated node to pack into the same layer as it's parents.
-    sorted_graph.vertices_[*result].give_max_priority();
+    sorted_graph.vertices_[result].give_max_priority();
   }
 
-  return Ok(true);
+  return true;
 }
 
 static inline
-graph_result_t<bool> _process_overflows (const hb_vector_t<graph::overflow_record_t>& overflows,
-                                         hb_set_t& priority_bumped_parents,
-                                         graph_t& sorted_graph)
+bool _process_overflows (const hb_vector_t<graph::overflow_record_t>& overflows,
+                         hb_set_t& priority_bumped_parents,
+                         graph_t& sorted_graph)
 {
   bool resolution_attempted = false;
 
@@ -301,19 +303,19 @@ graph_result_t<bool> _process_overflows (const hb_vector_t<graph::overflow_recor
   for (int i = overflows.length - 1; i >= 0; i--)
   {
     const graph::overflow_record_t& r = overflows[i];
-    if (sorted_graph.vertices_[r.child].is_shared ())
+    const auto& child = sorted_graph.vertices_[r.child];
+    if (child.is_shared ())
     {
       // The child object is shared, we may be able to eliminate the overflow
       // by duplicating it.
-      TRY_ASSIGN (bool resolved, _resolve_shared_overflow(overflows, i, sorted_graph));
-      if (resolved)
-        return Ok(true);
+      if (_resolve_shared_overflow(overflows, i, sorted_graph))
+        return true;
 
       // Sometimes we can't duplicate a node which looks shared because it's not actually shared
       // (eg. all links from the same parent) in this case continue on to other resolution options.
     }
 
-    if (sorted_graph.vertices_[r.child].is_leaf () && !priority_bumped_parents.has (r.parent))
+    if (child.is_leaf () && !priority_bumped_parents.has (r.parent))
     {
       // This object is too far from it's parent, attempt to move it closer.
       //
@@ -326,8 +328,7 @@ graph_result_t<bool> _process_overflows (const hb_vector_t<graph::overflow_recor
       //                     is < then the total size of the children (and the parent can be moved).
       //                     Since in that case moving the parent will cause a smaller increase in
       //                     the length of other offsets.
-      TRY_ASSIGN (bool raised, sorted_graph.raise_childrens_priority (r.parent));
-      if (raised) {
+      if (sorted_graph.raise_childrens_priority (r.parent)) {
         priority_bumped_parents.add (r.parent);
         resolution_attempted = true;
       }
@@ -339,106 +340,88 @@ graph_result_t<bool> _process_overflows (const hb_vector_t<graph::overflow_recor
     // - Table splitting.
   }
 
-  return Ok(resolution_attempted);
+  return resolution_attempted;
 }
 
-inline graph_result_t<void>
-_assign_spaces_and_sort (graph_t& sorted_graph /* IN/OUT */)
-{
-  DEBUG_MSG (SUBSET_REPACK, nullptr, "Assigning spaces to 32 bit subgraphs.");
-  TRY_ASSIGN (bool assigned, sorted_graph.assign_spaces ());
-  if (assigned)
-    return sorted_graph.sort_shortest_distance ();
-  else
-    return sorted_graph.sort_shortest_distance_if_needed ();
-}
-
-inline graph_result_t<void>
-_gsub_gpos_specialization (hb_tag_t table_tag,
-                           bool always_recalculate_extensions,
-                           graph_t& sorted_graph /* IN/OUT */)
-{
-  DEBUG_MSG (SUBSET_REPACK, nullptr, "Applying GSUB/GPOS repacking specializations.");
-  if (!always_recalculate_extensions) return _assign_spaces_and_sort (sorted_graph);
-
-  auto context_res = graph::gsubgpos_graph_context_t::create (table_tag, sorted_graph);
-
-  if (unlikely (context_res.is_err())) {
-    if (context_res.error() == graph::SANITIZE_FAILURE)
-      // Sanitize failures are ignored, and we just skip splitting/extension promotion which needs a valid
-      // GSUB/GPOS
-      return _assign_spaces_and_sort (sorted_graph);
-    else
-      // All other errors are propagated.
-      return Err(context_res.error());
-  }
-
-  // Otherwise we have a valid GSUB/GPOS table and can try extension promotion and splitting
-  auto& ext_context = *context_res;
-  DEBUG_MSG (SUBSET_REPACK, nullptr, "Splitting subtables if needed.");
-  TRY (_presplit_subtables_if_needed (ext_context));
-
-  DEBUG_MSG (SUBSET_REPACK, nullptr, "Promoting lookups to extensions if needed.");
-  TRY (_promote_extensions_if_needed (ext_context));
-
-  // an additional sorting is needed before assign_spaces () which requires
-  // correct topological ordering to find space roots
-  TRY (sorted_graph.sort_shortest_distance_if_needed ());
-
-  TRY_ASSIGN (bool will_overflow, graph::will_overflow (sorted_graph));
-  if (!will_overflow) return Ok();
-  return _assign_spaces_and_sort (sorted_graph);
-}
-
-inline graph_result_t<void>
+inline bool
 hb_resolve_graph_overflows (hb_tag_t table_tag,
                             unsigned max_rounds ,
                             bool always_recalculate_extensions,
                             graph_t& sorted_graph /* IN/OUT */)
 {
   DEBUG_MSG (SUBSET_REPACK, nullptr, "Repacking %c%c%c%c.", HB_UNTAG(table_tag));
-  TRY (sorted_graph.sort_shortest_distance ());
+  sorted_graph.sort_shortest_distance ();
+  if (sorted_graph.in_error ())
+  {
+    DEBUG_MSG (SUBSET_REPACK, nullptr, "Sorted graph in error state after initial sort.");
+    return false;
+  }
 
-  TRY_ASSIGN (bool will_overflow, graph::will_overflow (sorted_graph));
+  bool will_overflow = graph::will_overflow (sorted_graph);
   if (!will_overflow)
-    return Ok();
+    return true;
 
   bool is_gsub_or_gpos = (table_tag == HB_OT_TAG_GPOS ||  table_tag == HB_OT_TAG_GSUB);
-  if (is_gsub_or_gpos)
-    TRY(_gsub_gpos_specialization (table_tag, always_recalculate_extensions, sorted_graph));
+  graph::gsubgpos_graph_context_t ext_context (table_tag, sorted_graph);
+  if (is_gsub_or_gpos && will_overflow)
+  {
+    DEBUG_MSG (SUBSET_REPACK, nullptr, "Applying GSUB/GPOS repacking specializations.");
+    if (always_recalculate_extensions)
+    {
+      DEBUG_MSG (SUBSET_REPACK, nullptr, "Splitting subtables if needed.");
+      if (!_presplit_subtables_if_needed (ext_context)) {
+        DEBUG_MSG (SUBSET_REPACK, nullptr, "Subtable splitting failed.");
+        return false;
+      }
+
+      DEBUG_MSG (SUBSET_REPACK, nullptr, "Promoting lookups to extensions if needed.");
+      if (!_promote_extensions_if_needed (ext_context)) {
+        DEBUG_MSG (SUBSET_REPACK, nullptr, "Extensions promotion failed.");
+        return false;
+      }
+    }
+
+    DEBUG_MSG (SUBSET_REPACK, nullptr, "Assigning spaces to 32 bit subgraphs.");
+    if (sorted_graph.assign_spaces ())
+      sorted_graph.sort_shortest_distance ();
+    else
+      sorted_graph.sort_shortest_distance_if_needed ();
+  }
 
   unsigned round = 0;
   unsigned total_iterations = 0;
   hb_vector_t<graph::overflow_record_t> overflows;
   // TODO(garretrieger): select a good limit for max rounds.
-  while (round < max_rounds && total_iterations < HB_REPACKER_MAX_ITERATIONS) {
-    TRY_ASSIGN (bool overflows_exist, graph::will_overflow (sorted_graph, &overflows));
-    if (!overflows_exist)
-      break;
-
+  while (!sorted_graph.in_error ()
+         && graph::will_overflow (sorted_graph, &overflows)
+         && round < max_rounds
+         && total_iterations < HB_REPACKER_MAX_ITERATIONS) {
     DEBUG_MSG (SUBSET_REPACK, nullptr, "=== Overflow resolution round %u ===", round);
     print_overflows (sorted_graph, overflows);
 
     total_iterations++;
     hb_set_t priority_bumped_parents;
 
-    TRY_ASSIGN (bool isolated, _try_isolating_subgraphs (overflows, sorted_graph));
-    if (!isolated)
+    if (!_try_isolating_subgraphs (overflows, sorted_graph))
     {
       round++;
-      TRY_ASSIGN (bool processed, _process_overflows (overflows, priority_bumped_parents, sorted_graph));
-      if (!processed)
+      if (!_process_overflows (overflows, priority_bumped_parents, sorted_graph))
       {
         DEBUG_MSG (SUBSET_REPACK, nullptr, "No resolution available :(");
         break;
       }
     }
 
-    TRY (sorted_graph.sort_shortest_distance ());
+    sorted_graph.sort_shortest_distance ();
   }
 
-  TRY_ASSIGN (bool has_overflow, graph::will_overflow (sorted_graph));
-  if (unlikely (has_overflow))
+  if (sorted_graph.in_error ())
+  {
+    DEBUG_MSG (SUBSET_REPACK, nullptr, "Sorted graph in error state.");
+    return false;
+  }
+
+  if (graph::will_overflow (sorted_graph))
   {
     if (is_gsub_or_gpos && !always_recalculate_extensions) {
       // If this a GSUB/GPOS table and we didn't try to extension promotion and table splitting then
@@ -448,10 +431,10 @@ hb_resolve_graph_overflows (hb_tag_t table_tag,
     }
 
     DEBUG_MSG (SUBSET_REPACK, nullptr, "Offset overflow resolution failed.");
-    return Err(graph::OVERFLOW_RESOLUTION_FAILED);
+    return false;
   }
 
-  return Ok();
+  return true;
 }
 
 /*
@@ -473,32 +456,31 @@ hb_resolve_overflows (const T& packed,
                       hb_tag_t table_tag,
                       unsigned max_rounds = 32,
                       bool recalculate_extensions = false) {
-  auto graph_res = graph_t::create (packed);
-  if (!graph_res.is_ok ())
+  graph_t sorted_graph (packed);
+  if (sorted_graph.in_error ())
   {
-    DEBUG_MSG (SUBSET_REPACK, nullptr,
-               "Graph creation failed, cause: %s", graph::to_string(graph_res.error()));
-    return nullptr;
-  }
-  graph_t sorted_graph = std::move (*graph_res);
-
-  auto resolve_res = hb_resolve_graph_overflows (table_tag, max_rounds, recalculate_extensions, sorted_graph);
-  if (resolve_res.is_err ())
-  {
-    DEBUG_MSG (SUBSET_REPACK, nullptr,
-               "Overflow resolution failed, cause: %s", graph::to_string(resolve_res.error()));
+    // Invalid graph definition.
     return nullptr;
   }
 
-  auto serialize_res = graph::serialize (sorted_graph);
-  if (serialize_res.is_err ())
+  if (!sorted_graph.is_fully_connected ())
   {
-    DEBUG_MSG (SUBSET_REPACK, nullptr,
-               "Serialization failed, cause: %s", graph::to_string(serialize_res.error()));
+    sorted_graph.print_orphaned_nodes ();
     return nullptr;
   }
 
-  return *serialize_res;
+  if (sorted_graph.in_error ())
+  {
+    // Allocations failed somewhere
+    DEBUG_MSG (SUBSET_REPACK, nullptr,
+               "Graph is in error, likely due to a memory allocation error.");
+    return nullptr;
+  }
+
+  if (!hb_resolve_graph_overflows (table_tag, max_rounds, recalculate_extensions, sorted_graph))
+    return nullptr;
+
+  return graph::serialize (sorted_graph);
 }
 
 #endif /* HB_REPACKER_HH */

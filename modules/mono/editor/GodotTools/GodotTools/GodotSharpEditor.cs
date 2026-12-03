@@ -639,7 +639,7 @@ namespace GodotTools
             _inspectorPluginWeak = WeakRef(inspectorPlugin);
 
             // TranslationParser Plugin
-            Internal.EditorTranslationParserAddParser(new CsTranslationParserPlugin());
+            AddTranslationParserPlugin(new CsTranslationParserPlugin());
 
             BuildManager.Initialize();
 

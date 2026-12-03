@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="godot_game_activity_name">Godot Play window</string>
+	<string name="godot_game_activity_name">AIR Go Play window</string>
 	<string name="denied_storage_permission_error_msg">Missing storage access permission!</string>
 	<string name="denied_install_packages_permission_error_msg">Missing install packages permission!</string>
 	<string name="game_menu_input_event_joypad_motion_label">Input</string>
@@ -20,8 +20,5 @@
 	<string name="show_game_resume_hint">Tap on \'Game\' to resume</string>
 	<string name="restart_embed_game_hint">Restart game to embed</string>
 	<string name="restart_non_embedded_game_hint">Restart Game to disable embedding</string>
-	<string name="lock_aspect_ratio_btn_text">Lock Aspect ratio (%1$d x %2$d)</string>
-	<string name="don_t_select_locked_nodes">Don\'t Select Locked Nodes</string>
-	<string name="select_group_over_children">Select Group Over Children</string>
-	<string name="show_selection_visibility">Show Selection Visibility</string>
+	<string name="lock_aspect_ratio_btn_text">Lock Aspect ratio (%d x %d)</string>
 </resources>

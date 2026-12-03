@@ -50,7 +50,7 @@
 # Jonathan Quill <fulea.d.ovidiu@gmail.com>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Godot Engine editor interface\n"
+"Project-Id-Version: AIR Go editor interface\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-07-22 18:05+0000\n"
@@ -597,9 +597,6 @@ msgstr "Selector culoare: șterge presetare"
 msgid "Accessibility: Keyboard Drag and Drop"
 msgstr "Accesibilitate: Drag and Drop cu tastatura"
 
-msgid "Toggle Fullscreen"
-msgstr "Comutare ecran complet"
-
 msgid "Invalid input %d (not passed) in expression"
 msgstr "Conținut invalid %d (nu a fost trimis) în expresie"
 
@@ -830,8 +827,8 @@ msgstr ""
 msgid "Blend"
 msgstr "Amestec"
 
-msgid "Open"
-msgstr "Deschide"
+msgid "Open Editor"
+msgstr "Deschide editorul"
 
 msgid "Index"
 msgstr "Index"
@@ -849,6 +846,9 @@ msgstr ""
 
 msgid "Position"
 msgstr "Poziție"
+
+msgid "Blend Value"
+msgstr "Valoare interpolare"
 
 msgid "Min"
 msgstr "Minim"
@@ -906,6 +906,12 @@ msgstr "Interval Grilă X"
 
 msgid "Grid Y Step"
 msgstr "Interval Grilă Y"
+
+msgid "Blend X Value"
+msgstr "Valoarea Interpolării X"
+
+msgid "Blend Y Value"
+msgstr "Valoarea Interpolării Y"
 
 msgid "Max Y"
 msgstr "Y maxim"
@@ -1108,7 +1114,7 @@ msgid ""
 "The file you selected is an imported scene from a 3D model such as glTF or "
 "FBX.\n"
 "\n"
-"In Godot, 3D models can be imported as either scenes or animation libraries, "
+"In AIR Go, 3D models can be imported as either scenes or animation libraries, "
 "which is why they show up here.\n"
 "\n"
 "If you want to use animations from this 3D model, open the Advanced Import "
@@ -1119,7 +1125,7 @@ msgstr ""
 "Fișierul selectat este o scenă importată dintr-un model 3D, cum ar fi glTF "
 "sau FBX.\n"
 "\n"
-"În Godot, modelele 3D pot fi importate fie ca scene, fie ca biblioteci de "
+"În AIR Go, modelele 3D pot fi importate fie ca scene, fie ca biblioteci de "
 "animații, motiv pentru care apar aici.\n"
 "\n"
 "Dacă doriți să utilizați animații din acest model 3D, deschideți caseta de "
@@ -1387,6 +1393,9 @@ msgstr "Nu se poate trece la „Start”!"
 
 msgid "Cannot transition from \"End\"!"
 msgstr "Nu se poate face tranziția de la „Sfârșit”!"
+
+msgid "Play/Travel to %s"
+msgstr "Joacă/Călătorește la %s"
 
 msgid "Immediate"
 msgstr "Imediat"
@@ -1738,6 +1747,19 @@ msgstr ""
 "Unele opțiuni, inclusiv redarea în buclă, sunt disponibile aici. Pentru a "
 "adăuga piste personalizate, activați „Salvează în fișier” și\n"
 "”Păstrează pistele personalizate”."
+
+msgid ""
+"Some AnimationPlayerEditor's options are disabled since this is the dummy "
+"AnimationPlayer for preview.\n"
+"\n"
+"The dummy player is forced active, non-deterministic and doesn't have the "
+"root motion track. Furthermore, the original node is inactive temporary."
+msgstr ""
+"Cateva optiuni ale AnimationPlayerEditor sunt oprite intrucat acesta este "
+"dosarul fals AnimationPlayer pentru previzualizare.\n"
+"\n"
+"Player-ul fals este activat fortat , non-deterministic si nu are root motion "
+"track. Pe langa asta, nodul original este temporar inactiv."
 
 msgid "AnimationPlayer is inactive. The playback will not be processed."
 msgstr "AnimationPlayer este inactiv. Playback-ul nu va fi procesat."
@@ -2153,14 +2175,29 @@ msgstr "Eroare la salvarea filei: %s"
 msgid "Layout:"
 msgstr "Dispunere:"
 
-msgid "Save As..."
-msgstr "Salvează Ca..."
-
 msgid "Add Bus"
 msgstr "Adaugați Pistă Audio"
 
 msgid "Add a new Audio Bus to this layout."
 msgstr "Adăgați un nou Audio Bus acestei așezări."
+
+msgid "Load"
+msgstr "Încărcați"
+
+msgid "Load an existing Bus Layout."
+msgstr "Încărcaţi o Schemă de Pistă Audio existentă."
+
+msgid "Save this Bus Layout to a file."
+msgstr "Salvaţi acestă Schemă de Pistă Audio într-un fişier."
+
+msgid "Load Default"
+msgstr "Încărcați Implicit"
+
+msgid "Load the default Bus Layout."
+msgstr "Încarcă Schema de Pistă Audio implicită."
+
+msgid "Create a new Bus Layout."
+msgstr "Creaţi o Schemă nouă de Pistă Audio."
 
 msgid "Deploy with Remote Debug"
 msgstr "Lansează cu Depanare la Distanță"
@@ -2510,12 +2547,24 @@ msgstr "Faceți clic pentru a copia."
 msgid "Click to open in browser."
 msgstr "Faceți clic pentru a deschide în browser."
 
+msgid "Toggle Files Panel"
+msgstr "Afișează/Ascunde panoul Fișiere"
+
+msgid "Scripts"
+msgstr "Scripturi"
+
 msgid "No description available."
 msgstr "Nu există nicio descriere disponibilă."
 
 msgid "This annotation may be changed or removed in future versions."
 msgstr ""
 "Această adnotare poate fi modificată sau eliminată în versiunile viitoare."
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Open in File Manager"
+msgstr "Deschideți în Administratorul de Fișiere"
 
 msgid "This property can only be set in the Inspector."
 msgstr "Această proprietate poate fi setată doar din Inspector."
@@ -2749,9 +2798,6 @@ msgstr "Implicit"
 msgid "Set as Default for '%s'"
 msgstr "Setează ca Implicit pentru '%s'"
 
-msgid "Load Default"
-msgstr "Încărcați Implicit"
-
 msgid "Clear Default for '%s'"
 msgstr "Curăță setarea Implicită pentru '%s'"
 
@@ -2773,17 +2819,29 @@ msgstr "Încărcarea resursei a eșuat."
 msgid "Inspector"
 msgstr "Inspector"
 
-msgid "Save the currently edited resource."
-msgstr "Salvează resursa editată curentă."
-
 msgid "Create a new resource in memory and edit it."
 msgstr "Creează o nouă resursă în memorie și editeaz-o."
 
-msgid "Save Resource As..."
-msgstr "Salvați Resursa Ca..."
+msgid "Load an existing resource from disk and edit it."
+msgstr "Încarcă o resursă existentă de pe disc si editeaz-o."
+
+msgid "Save the currently edited resource."
+msgstr "Salvează resursa editată curentă."
+
+msgid "Save As..."
+msgstr "Salvează Ca..."
 
 msgid "Copy Resource"
 msgstr "Copiați Resursa"
+
+msgid "History of recently edited objects."
+msgstr "Istoricul obiectelor editate recent."
+
+msgid "Instantiate Scene"
+msgid_plural "Instantiate Scenes"
+msgstr[0] "Instanțiere scenă"
+msgstr[1] "Instanțiere scene"
+msgstr[2] "Instanțiere scene"
 
 msgid "Delete %d nodes?"
 msgstr "Ștergeți %d noduri?"
@@ -2857,6 +2915,9 @@ msgid ""
 msgstr ""
 "Resursa aceasta nu poate fi salvată deoarece nu aparține scenei editate. "
 "Resursa trebuie să fie unică."
+
+msgid "Save Resource As..."
+msgstr "Salvați Resursa Ca..."
 
 msgid "Saving Scene"
 msgstr "Salvând Scena"
@@ -3059,6 +3120,9 @@ msgstr "Închide spre Lista Proiectului"
 msgid "Take Screenshot"
 msgstr "Captură de ecran"
 
+msgid "Toggle Fullscreen"
+msgstr "Comutare ecran complet"
+
 msgid "Community"
 msgstr "Comunitate"
 
@@ -3160,11 +3224,8 @@ msgstr "Exportă Managerul de Șabloane"
 msgid "Download from:"
 msgstr "Descărcați din:"
 
-msgid "Godot Export Templates"
-msgstr "Șabloane de export Godot"
-
-msgid "Scripts"
-msgstr "Scripturi"
+msgid "AIR Go Export Templates"
+msgstr "Șabloane de export AIR Go"
 
 msgid "ZIP File"
 msgstr "Fișiere ZIP"
@@ -3320,11 +3381,11 @@ msgstr "Sponsori Aur"
 msgid "Silver Sponsors"
 msgstr "Sponsori de argint"
 
-msgid "Godot Engine contributors"
-msgstr "Contribuabili Motor Godot"
+msgid "AIR Go contributors"
+msgstr "Contribuabili Motor AIR Go"
 
-msgid "Thanks from the Godot community!"
-msgstr "Mulțumesc din partea comunităţii Godot!"
+msgid "Thanks from the AIR Go community!"
+msgstr "Mulțumesc din partea comunităţii AIR Go!"
 
 msgid "Authors"
 msgstr "Autori"
@@ -3336,12 +3397,12 @@ msgid "Third-party Licenses"
 msgstr "Licenţe Thirdparty"
 
 msgid ""
-"Godot Engine relies on a number of third-party free and open source "
+"AIR Go relies on a number of third-party free and open source "
 "libraries, all compatible with the terms of its MIT license. The following is "
 "an exhaustive list of all such third-party components with their respective "
 "copyright statements and license terms."
 msgstr ""
-"Motorul Godot se bazează pe un număr de biblioteci thirdparty gratis și "
+"Motorul AIR Go se bazează pe un număr de biblioteci thirdparty gratis și "
 "opensource, toate compatibile cu termenii licenţei MIT ai lui. Mai jos este o "
 "listă exhaustivă a tuturor acestor componente de thirdparty cu declaraţiile "
 "de autor respective şi termenii licenței."
@@ -3507,12 +3568,6 @@ msgstr "Eroare"
 msgid "Network Profiler"
 msgstr "Analizator Network"
 
-msgid "V: Set selected node's pivot position."
-msgstr "V: Setează poziția pivotului nodului selectat."
-
-msgid "Shift: Scale proportionally."
-msgstr "Shift: Redimensionare proporțională."
-
 msgid "Create Polygon"
 msgstr "Crează poligon"
 
@@ -3635,6 +3690,27 @@ msgstr "Skeleton2D"
 
 msgid "Settings:"
 msgstr "Setări:"
+
+msgid "Center View"
+msgstr "Centrează vederea"
+
+msgid "Advanced"
+msgstr "Avansate"
+
+msgid "Grid Snap"
+msgstr "Snap Grilă"
+
+msgid "Polygon %d"
+msgstr "Poligon %d"
+
+msgid "Physics"
+msgstr "Cadru Fizic"
+
+msgid "Navigation Layer %d"
+msgstr "Stratul De Navigare %d"
+
+msgid "Yes"
+msgstr "Da"
 
 msgid "Bone Picker:"
 msgstr "Caută nod în papură:"
@@ -3775,6 +3851,18 @@ msgstr "Cantitate:"
 msgid "Populate"
 msgstr "Populare"
 
+msgid "Instantiating: %s"
+msgstr "Instanțiere: %s"
+
+msgid "View"
+msgstr "Perspectivă"
+
+msgid "Orthogonal"
+msgstr "Ortogonal"
+
+msgid "Cancel Transformation"
+msgstr "anulează transformare"
+
 msgid "Lock Selected"
 msgstr "Blochează Selecția"
 
@@ -3786,6 +3874,11 @@ msgstr "Grupează Selecția"
 
 msgid "Ungroup Selected"
 msgstr "Degrupați selecția"
+
+msgid "Alt+RMB: Show list of all nodes at position clicked, including locked."
+msgstr ""
+"Alt+Butonul drept al mausului: Arată o listă a tuturor nodurilor la poziția "
+"clickului, inclusiv cele blocate."
 
 msgid "Move Mode"
 msgstr "Mod Mutare"
@@ -3805,14 +3898,11 @@ msgstr "Mod riglă"
 msgid "Use Snap"
 msgstr "Utilizează Snap"
 
-msgid "Configure Snap..."
-msgstr "Configurare Snap..."
-
 msgid "Transform"
 msgstr "Transformă"
 
-msgid "View"
-msgstr "Perspectivă"
+msgid "Configure Snap..."
+msgstr "Configurare Snap..."
 
 msgid "Settings..."
 msgstr "Setări ..."
@@ -3825,15 +3915,6 @@ msgstr "Tradu Snap:"
 
 msgid "Scale (ratio):"
 msgstr "Dimensiune (raport):"
-
-msgid "Instantiating: %s"
-msgstr "Instanțiere: %s"
-
-msgid "Orthogonal"
-msgstr "Ortogonal"
-
-msgid "Cancel Transformation"
-msgstr "anulează transformare"
 
 msgid "Generate Visibility AABB"
 msgstr "Generare Vizibilitate AABB"
@@ -3910,14 +3991,53 @@ msgstr "Compensare Rotație:"
 msgid "Rotation Step:"
 msgstr "Pas Rotație:"
 
+msgid "Create Horizontal and Vertical Guides"
+msgstr "Creează ghizi noi orizontali și verticali"
+
+msgid "Set CanvasItem \"%s\" Pivot Offset to (%d, %d)"
+msgstr "Setează CanvasIme \"%s\" Pivot Offset to (%d, %d)"
+
+msgid "Rotate %d CanvasItems"
+msgstr "Rotește %d CanvasItems"
+
+msgid "Rotate CanvasItem \"%s\" to %d degrees"
+msgstr "Rotește CanvasItems \"%s\" spre %d grade"
+
+msgid "Move CanvasItem \"%s\" Anchor"
+msgstr "Mișcă CanvasItem \"%s\" Ancorează"
+
+msgid "Scale Node2D \"%s\" to (%s, %s)"
+msgstr "Scală Node2D \"%s\" spre (%s, %s)"
+
+msgid "Resize Control \"%s\" to (%d, %d)"
+msgstr "Redimensionează Control \"%s\" spre (%d, %d)"
+
+msgid "Scale %d CanvasItems"
+msgstr "Dimensiune %d CanvasItems"
+
+msgid "Scale CanvasItem \"%s\" to (%s, %s)"
+msgstr "Dimensiune CanvasItem \"%s\" în (%s, %s)"
+
+msgid "Move %d CanvasItems"
+msgstr "Mișcă %d CanvasItems"
+
 msgid "Moving:"
 msgstr "În mișcare:"
 
 msgid "Rotating:"
 msgstr "Se rotește:"
 
+msgid "Alt+Drag: Move selected node."
+msgstr "Alt+Trage: Mișcă nodul selectat."
+
+msgid "V: Set selected node's pivot position."
+msgstr "V: Setează poziția pivotului nodului selectat."
+
 msgid "RMB: Add node at position clicked."
 msgstr "Butonul drept al mausuli: Adaugă nod la poziția clickului."
+
+msgid "Shift: Scale proportionally."
+msgstr "Shift: Redimensionare proporțională."
 
 msgid "Paste Pose"
 msgstr "Lipește Postura"
@@ -3957,9 +4077,6 @@ msgstr "Magnificare la 800%"
 
 msgid "Zoom to 1600%"
 msgstr "Magnificare la 1600%"
-
-msgid "Center View"
-msgstr "Centrează vederea"
 
 msgid "Pan Mode"
 msgstr "Mod În Jur"
@@ -4116,9 +4233,6 @@ msgstr "Extra Argumente de Chemare:"
 msgid "Receiver Method:"
 msgstr "Metodă Primitor:"
 
-msgid "Advanced"
-msgstr "Avansate"
-
 msgid "Deferred"
 msgstr "Amânat(ă)"
 
@@ -4229,6 +4343,36 @@ msgstr "Dreapta Lat"
 msgid "Variation"
 msgstr "Variație"
 
+msgid "1 color"
+msgid_plural "{num} colors"
+msgstr[0] "O culoare"
+msgstr[1] "{num} culori"
+msgstr[2] "{num} de culori"
+
+msgid "1 constant"
+msgid_plural "{num} constants"
+msgstr[0] "O constantă"
+msgstr[1] "{num} constante"
+msgstr[2] "{num} de constante"
+
+msgid "1 font"
+msgid_plural "{num} fonts"
+msgstr[0] "Un font"
+msgstr[1] "{num} fonturi"
+msgstr[2] "{num} de fonturi"
+
+msgid "1 icon"
+msgid_plural "{num} icons"
+msgstr[0] "O pictogramă"
+msgstr[1] "{num} pictograme"
+msgstr[2] "{num} de pictograme"
+
+msgid "1 stylebox"
+msgid_plural "{num} styleboxes"
+msgstr[0] "O casetă de stil"
+msgstr[1] "{num} casete de stil"
+msgstr[2] "{num} de casete de stil"
+
 msgid "Updating the editor"
 msgstr "Actualizare editor"
 
@@ -4277,6 +4421,12 @@ msgstr[0] "Nodul are o singură conexiune."
 msgstr[1] "Nodul are {num} conexiuni."
 msgstr[2] "Nodul are {num} de conexiuni."
 
+msgid "Node is in this group:"
+msgid_plural "Node is in the following groups:"
+msgstr[0] "Nodul este în acest grup:"
+msgstr[1] "Nodurile sunt în acest grup:"
+msgstr[2] "Nodurile sunt în acest grup:"
+
 msgid "Open Script:"
 msgstr "Deschide scriptul:"
 
@@ -4292,9 +4442,6 @@ msgstr "Animaţii:"
 msgid "Delete Animation"
 msgstr "Ștergeți Animația"
 
-msgid "Load"
-msgstr "Încărcați"
-
 msgid "Zoom Reset"
 msgstr "Resetare zoom"
 
@@ -4304,20 +4451,23 @@ msgstr "Mod Snap:"
 msgid "Pixel Snap"
 msgstr "Conectare prin pixeli"
 
-msgid "Grid Snap"
-msgstr "Snap Grilă"
-
 msgid "Write your logic in the _run() method."
 msgstr "Scrie logica programului în metoda _run()."
 
 msgid "Find in Files"
 msgstr "Caută în fișiere"
 
-msgid "Searching..."
-msgstr "Caut..."
-
 msgid "Find:"
 msgstr "Găsiți:"
+
+msgid "Folder:"
+msgstr "Folderul:"
+
+msgid "Filters:"
+msgstr "Filtre:"
+
+msgid "Searching..."
+msgstr "Caut..."
 
 msgid "Path is empty."
 msgstr "Calea este goală."
@@ -4355,14 +4505,14 @@ msgstr "'%s' nu poate fi deschis. Fișierul ar putea fi modificat sau șters."
 msgid "Online Docs"
 msgstr "Documentație Online"
 
-msgid "Open Godot online documentation."
-msgstr "Deschideți documentația online Godot."
-
-msgid "Toggle Files Panel"
-msgstr "Afișează/Ascunde panoul Fișiere"
+msgid "Open AIR Go online documentation."
+msgstr "Deschideți documentația online AIR Go."
 
 msgid "Open..."
 msgstr "Deschide..."
+
+msgid "Script Editor"
+msgstr "Editor de scripturi"
 
 msgid ""
 "Missing connected method '%s' for signal '%s' from node '%s' to node '%s'."
@@ -4437,6 +4587,9 @@ msgstr "Variabil Global"
 msgid "Reset the edited profile?"
 msgstr "Resetați profilul editat?"
 
+msgid "Create a new profile?"
+msgstr "Creați un profil nou?"
+
 msgid "Nodes and Classes:"
 msgstr "Noduri și Clase:"
 
@@ -4464,9 +4617,6 @@ msgstr "Ștergeți toate filtrele de căutare."
 
 msgid "3D Editor"
 msgstr "Editor 3D"
-
-msgid "Script Editor"
-msgstr "Editor de scripturi"
 
 msgid "Scene Tree Editing"
 msgstr "Editează Arborele Scenei"
@@ -4549,7 +4699,7 @@ msgstr ""
 msgid "New profile name:"
 msgstr "Nume de profil nou:"
 
-msgid "Godot Feature Profile"
+msgid "AIR Go Feature Profile"
 msgstr "Administrează Șabloanele de Export"
 
 msgid "Import Profile(s)"
@@ -4575,6 +4725,10 @@ msgstr "Modificare acțiune deadzone"
 
 msgid "Plugins"
 msgstr "Plugin-uri"
+
+msgid "There are unsaved changes in the following built-in shaders(s):"
+msgstr ""
+"Există modificări care nu au fost salvate în următoarele shadere integrate:"
 
 msgid "Add %d Translation"
 msgid_plural "Add %d Translations"
@@ -4623,18 +4777,6 @@ msgstr ""
 
 msgid "A Count"
 msgstr "Un Număr"
-
-msgid "Yes"
-msgstr "Da"
-
-msgid "Polygon %d"
-msgstr "Poligon %d"
-
-msgid "Physics"
-msgstr "Cadru Fizic"
-
-msgid "Navigation Layer %d"
-msgstr "Stratul De Navigare %d"
 
 msgid "Add Input"
 msgstr "Adaugă Intrare(Input)"
@@ -4701,36 +4843,6 @@ msgid ""
 msgstr ""
 "Poziția de pornire NavigationLink2D ar trebui să fie diferită de poziția "
 "finală pentru a fi utilă."
-
-msgid "Create Horizontal and Vertical Guides"
-msgstr "Creează ghizi noi orizontali și verticali"
-
-msgid "Set CanvasItem \"%s\" Pivot Offset to (%d, %d)"
-msgstr "Setează CanvasIme \"%s\" Pivot Offset to (%d, %d)"
-
-msgid "Rotate %d CanvasItems"
-msgstr "Rotește %d CanvasItems"
-
-msgid "Rotate CanvasItem \"%s\" to %d degrees"
-msgstr "Rotește CanvasItems \"%s\" spre %d grade"
-
-msgid "Move CanvasItem \"%s\" Anchor"
-msgstr "Mișcă CanvasItem \"%s\" Ancorează"
-
-msgid "Scale Node2D \"%s\" to (%s, %s)"
-msgstr "Scală Node2D \"%s\" spre (%s, %s)"
-
-msgid "Resize Control \"%s\" to (%d, %d)"
-msgstr "Redimensionează Control \"%s\" spre (%d, %d)"
-
-msgid "Scale %d CanvasItems"
-msgstr "Dimensiune %d CanvasItems"
-
-msgid "Scale CanvasItem \"%s\" to (%s, %s)"
-msgstr "Dimensiune CanvasItem \"%s\" în (%s, %s)"
-
-msgid "Move %d CanvasItems"
-msgstr "Mișcă %d CanvasItems"
 
 msgid "Expected a '%s'."
 msgstr "Se așteaptă un '%s'."
