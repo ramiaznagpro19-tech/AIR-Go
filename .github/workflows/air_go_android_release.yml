@@ -1,7 +1,7 @@
 name: 🚀 AIR Go – APK Android + EXE Windows
 on:
   push:
-    branches: [air-go-stable]
+    branches: [master, air-go-stable]
   workflow_dispatch:
 
 permissions:
