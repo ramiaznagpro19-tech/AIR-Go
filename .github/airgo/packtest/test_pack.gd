@@ -83,6 +83,34 @@ func _test_3d() -> void:
 	p.global_position = Vector3(0, 0.05, 3)
 	await frames(60)
 	check(not p.is_crouching and shape.height > 1.7, "3D: stands up again in the open (height %.2f)" % shape.height)
+
+	# 3D model without any collision: must be solid automatically.
+	var model: MeshInstance3D = demo.get_node("ModelWithoutCollision")
+	check(model.get_node_or_null("AutoCollision") is StaticBody3D, "3D: collision added to a model without collision")
+	p.global_position = Vector3(8, 0.05, 3)
+	p.velocity = Vector3.ZERO
+	await frames(20)
+	await hold([&"run", &"move_forward"], 90)
+	check(p.global_position.z > 0.75, "3D: touches the model without going inside (z = %.2f, model face at 0.5)" % p.global_position.z)
+
+	# Model added while the game is running.
+	var late := MeshInstance3D.new()
+	var late_mesh := BoxMesh.new()
+	late_mesh.size = Vector3(3, 2, 1)
+	late.mesh = late_mesh
+	late.position = Vector3(-10, 1, 0)
+	demo.add_child(late)
+	await frames(5)
+	check(late.get_node_or_null("AutoCollision") is StaticBody3D, "3D: collision added to a model spawned at runtime")
+	p.global_position = Vector3(-10, 0.05, 3)
+	p.velocity = Vector3.ZERO
+	await frames(20)
+	await hold([&"run", &"move_forward"], 90)
+	check(p.global_position.z > 0.75, "3D: touches the runtime model without going inside (z = %.2f)" % p.global_position.z)
+
+	# A model that already has its own collision is left untouched.
+	var block: StaticBody3D = demo.get_node("JumpBlock")
+	check(block.get_node("MeshInstance3D").get_node_or_null("AutoCollision") == null, "3D: existing collisions are not duplicated")
 	demo.queue_free()
 	await frames(5)
 

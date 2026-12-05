@@ -86,6 +86,11 @@ private:
 	Button *stop_button = nullptr;
 	Button *clear_button = nullptr;
 	HTTPRequest *http = nullptr;
+	Button *undo_ai_button = nullptr;
+
+	// State of files/settings before the AI touched them during the current request (for undo).
+	Dictionary turn_backup;
+	Dictionary settings_backup;
 
 	// Saved conversations.
 	ItemList *conv_list = nullptr;
@@ -161,6 +166,13 @@ private:
 	String _tool_list_files(const Dictionary &p_args);
 	String _tool_read_file(const Dictionary &p_args);
 	String _tool_write_file(const Dictionary &p_args);
+	String _tool_edit_file(const Dictionary &p_args);
+	String _tool_class_docs(const Dictionary &p_args);
+	String _tool_scene_tree(const Dictionary &p_args);
+	bool _store_file(const String &p_path, const String &p_content);
+	void _backup_file(const String &p_path);
+	String _validate_file(const String &p_path, const Variant &p_previous);
+	void _undo_ai_changes();
 	String _tool_delete_file(const Dictionary &p_args);
 	String _tool_move_file(const Dictionary &p_args);
 	String _tool_make_directory(const Dictionary &p_args);
