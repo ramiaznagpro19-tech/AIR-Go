@@ -44,6 +44,8 @@
 #include "core/os/os.h"
 #include "core/os/time.h"
 #include "core/version.h"
+#include "editor/doc/doc_tools.h"
+#include "editor/doc/editor_help.h"
 #include "editor/editor_interface.h"
 #include "editor/editor_node.h"
 #include "editor/editor_undo_redo_manager.h"
@@ -72,6 +74,8 @@
 #include "scene/main/http_request.h"
 #include "scene/resources/packed_scene.h"
 #include "scene/scene_string_names.h"
+
+#include "modules/regex/regex.h"
 
 static const int MAX_AGENT_STEPS = 30;
 static const int MAX_TOOL_OUTPUT = 60000;
@@ -334,7 +338,25 @@ Array AIAssistantDialog::_tool_definitions() const {
 	req = Array();
 	req.push_back("path");
 	req.push_back("content");
-	tools.push_back(_make_tool("write_file", "Create or overwrite a text file in the project with the given full content. Missing folders are created.", props, req));
+	tools.push_back(_make_tool("write_file", "Create a new text file, or completely replace a file, with the given full content. Missing folders are created. For changes to an existing file use edit_file instead. The result tells you if the script/scene has errors.", props, req));
+
+	props = Dictionary();
+	props["path"] = _str_prop("Existing file to modify.");
+	props["old_text"] = _str_prop("Exact text currently in the file (copied from read_file, same indentation). Must appear exactly once.");
+	props["new_text"] = _str_prop("Text that replaces old_text.");
+	req = Array();
+	req.push_back("path");
+	req.push_back("old_text");
+	req.push_back("new_text");
+	tools.push_back(_make_tool("edit_file", "Modify part of an existing file by replacing one exact piece of text. Prefer this over write_file for any change to an existing file: it keeps the rest of the file intact.", props, req));
+
+	props = Dictionary();
+	props["class_name"] = _str_prop("Engine class name, e.g. CharacterBody3D, AnimationPlayer, Input.");
+	req = Array();
+	req.push_back("class_name");
+	tools.push_back(_make_tool("get_class_docs", "Get the real API of an engine class (properties, methods with exact signatures, signals) from the built-in documentation. Use it whenever you are not 100% sure a method or property exists.", props, req));
+
+	tools.push_back(_make_tool("get_scene_tree", "Get the node tree of the scene currently open in the editor (names, types, scripts), including unsaved changes.", Dictionary(), Array()));
 
 	props = Dictionary();
 	props["path"] = _str_prop("File or empty folder path to delete.");
@@ -406,13 +428,29 @@ String AIAssistantDialog::_system_prompt() const {
 	if (allow_edit_check->is_pressed()) {
 		p += "You have tools that give you full access to the user's currently open project: you can inspect it, create, modify, move and delete any file, open files in the editor and run the project. ";
 		p += "When the user asks you to build or change something, do it yourself with the tools instead of only explaining: first inspect the relevant files, then write complete, working files. ";
-		p += "Always write the whole file content with write_file (no placeholders or partial snippets). Keep .tscn files valid (correct load_steps, ext_resource/sub_resource ids and node parent paths). ";
+		p += "RULES: 1) Always read_file before changing an existing file, and change it with edit_file (small exact replacements) so nothing else is lost; only use write_file for new files or full rewrites, and then write the complete file (never placeholders like '...rest of code'). ";
+		p += "2) Never delete or rewrite things the user didn't ask to change. 3) Every write_file/edit_file result contains a validation report: if it says VALIDATION FAILED, fix the errors immediately before doing anything else. ";
+		p += "4) Use only real engine APIs: call get_class_docs when unsure of a class, method, property or signal (never invent one). 5) Use get_scene_tree to see the open scene before editing it. ";
+		p += "6) Keep .tscn files valid (format=3, correct load_steps, unique ext_resource/sub_resource ids, correct node parent paths). Prefer building nodes in code (GDScript) over hand-writing complex .tscn files. ";
 		p += "Set application/run/main_scene with set_project_setting when you create the first main scene. ";
 		p += "When the user wants a player/character controller (walk, run, crouch, jump), use add_invisible_player (pack in res://airgo_player/, input actions move_left/move_right/move_forward/move_back/jump/run/crouch) and build on it. ";
-		p += "When you are done, briefly summarize what you changed.";
+		p += "When you are done, briefly summarize what you changed (the user can undo all your changes with one button).";
 	} else {
 		p += "You are in read-only mode: you can inspect the project with the tools but you must not modify it; give instructions and code to the user instead.";
 	}
+	// Live context so the AI knows what the user is looking at.
+	p += "\n\nCURRENT PROJECT CONTEXT:\n";
+	p += "Project: " + String(GLOBAL_GET("application/config/name")) + "\n";
+	p += "Main scene: " + String(GLOBAL_GET("application/run/main_scene")) + "\n";
+	Node *edited = EditorInterface::get_singleton()->get_edited_scene_root();
+	p += "Scene open in the editor: " + (edited ? (edited->get_scene_file_path().is_empty() ? String("(unsaved new scene)") : edited->get_scene_file_path()) + " (root " + edited->get_class() + ")" : String("(none)")) + "\n";
+	PackedStringArray tree;
+	_list_recursive("res://", 0, 6, tree);
+	if (tree.size() > 150) {
+		tree.resize(150);
+		tree.push_back("... (more files: use list_files)");
+	}
+	p += "Files:\n" + String("\n").join(tree);
 	return p;
 }
 
@@ -627,6 +665,9 @@ void AIAssistantDialog::_send_pressed() {
 
 	_save_current_conv();
 
+	turn_backup.clear();
+	settings_backup.clear();
+	undo_ai_button->set_disabled(true);
 	agent_steps = 0;
 	files_changed = false;
 	changed_files.clear();
@@ -1127,7 +1168,7 @@ String AIAssistantDialog::_normalize_path(const String &p_path, bool &r_ok) {
 }
 
 String AIAssistantDialog::_run_tool(const String &p_name, const Dictionary &p_args) {
-	static const char *write_tools[] = { "write_file", "delete_file", "move_file", "make_directory", "set_project_setting", "add_invisible_player", nullptr };
+	static const char *write_tools[] = { "write_file", "edit_file", "delete_file", "move_file", "make_directory", "set_project_setting", "add_invisible_player", nullptr };
 	for (int i = 0; write_tools[i]; i++) {
 		if (p_name == write_tools[i] && !allow_edit_check->is_pressed()) {
 			return "ERROR: the user disabled project modifications (read-only mode).";
@@ -1142,6 +1183,12 @@ String AIAssistantDialog::_run_tool(const String &p_name, const Dictionary &p_ar
 		return _tool_read_file(p_args);
 	} else if (p_name == "write_file") {
 		return _tool_write_file(p_args);
+	} else if (p_name == "edit_file") {
+		return _tool_edit_file(p_args);
+	} else if (p_name == "get_class_docs") {
+		return _tool_class_docs(p_args);
+	} else if (p_name == "get_scene_tree") {
+		return _tool_scene_tree(p_args);
 	} else if (p_name == "delete_file") {
 		return _tool_delete_file(p_args);
 	} else if (p_name == "move_file") {
@@ -1247,17 +1294,171 @@ String AIAssistantDialog::_tool_write_file(const Dictionary &p_args) {
 	if (path == "res://project.godot") {
 		return "ERROR: do not write project.godot directly, use set_project_setting instead.";
 	}
-	DirAccess::make_dir_recursive_absolute(path.get_base_dir());
-	Error err;
-	Ref<FileAccess> f = FileAccess::open(path, FileAccess::WRITE, &err);
-	if (f.is_null()) {
+	String content = p_args.get("content", "");
+	Variant previous = FileAccess::exists(path) ? Variant(FileAccess::get_file_as_string(path)) : Variant();
+	_backup_file(path);
+	if (!_store_file(path, content)) {
 		return "ERROR: cannot write " + path;
 	}
-	String content = p_args.get("content", "");
-	f->store_string(content);
-	f.unref();
 	_mark_changed(path);
-	return vformat("OK: wrote %d characters to %s", content.length(), path);
+	return vformat("OK: wrote %d characters to %s", content.length(), path) + _validate_file(path, previous);
+}
+
+String AIAssistantDialog::_tool_edit_file(const Dictionary &p_args) {
+	bool ok;
+	String path = _normalize_path(p_args.get("path", ""), ok);
+	if (!ok || !FileAccess::exists(path)) {
+		return "ERROR: file not found: " + path + " (use write_file to create a new file).";
+	}
+	if (path == "res://project.godot") {
+		return "ERROR: do not edit project.godot directly, use set_project_setting instead.";
+	}
+	String old_text = p_args.get("old_text", "");
+	String new_text = p_args.get("new_text", "");
+	if (old_text.is_empty()) {
+		return "ERROR: old_text is empty. Copy the exact lines to replace from read_file.";
+	}
+	String content = FileAccess::get_file_as_string(path);
+	String normalized = content.replace("\r\n", "\n");
+	old_text = old_text.replace("\r\n", "\n");
+	int count = normalized.count(old_text);
+	if (count == 0) {
+		return "ERROR: old_text was not found in " + path + ". Read the file again and copy the exact text (same indentation, tabs vs spaces).";
+	}
+	if (count > 1) {
+		return vformat("ERROR: old_text appears %d times in %s. Include more surrounding lines so it is unique.", count, path);
+	}
+	String updated = normalized.replace(old_text, new_text.replace("\r\n", "\n"));
+	_backup_file(path);
+	if (!_store_file(path, updated)) {
+		return "ERROR: cannot write " + path;
+	}
+	_mark_changed(path);
+	return "OK: edited " + path + _validate_file(path, normalized);
+}
+
+bool AIAssistantDialog::_store_file(const String &p_path, const String &p_content) {
+	DirAccess::make_dir_recursive_absolute(p_path.get_base_dir());
+	Ref<FileAccess> f = FileAccess::open(p_path, FileAccess::WRITE);
+	if (f.is_null()) {
+		return false;
+	}
+	f->store_string(p_content);
+	return true;
+}
+
+void AIAssistantDialog::_backup_file(const String &p_path) {
+	if (turn_backup.has(p_path)) {
+		return; // Keep the state from before the first change of this request.
+	}
+	turn_backup[p_path] = FileAccess::exists(p_path) ? Variant(FileAccess::get_file_as_string(p_path)) : Variant();
+	undo_ai_button->set_disabled(false);
+}
+
+// Checks a file the AI just wrote. Scripts: report parse errors so the AI fixes them.
+// Scenes/resources: if the file can't be loaded at all, restore the previous version.
+String AIAssistantDialog::_validate_file(const String &p_path, const Variant &p_previous) {
+	String ext = p_path.get_extension().to_lower();
+	String content = FileAccess::get_file_as_string(p_path);
+
+	ScriptLanguage *lang = ScriptServer::get_language_for_extension(ext);
+	if (lang) {
+		List<ScriptLanguage::ScriptError> errors;
+		if (!lang->validate(content, p_path, nullptr, &errors) || !errors.is_empty()) {
+			String msg = "\nVALIDATION FAILED - this script has errors, fix them now (use read_file then edit_file):";
+			int n = 0;
+			for (const ScriptLanguage::ScriptError &e : errors) {
+				msg += vformat("\n  line %d: %s", e.line, e.message);
+				if (++n >= 15) {
+					break;
+				}
+			}
+			if (errors.is_empty()) {
+				msg += "\n  (parse error)";
+			}
+			return msg;
+		}
+		return "\nValidation: script OK.";
+	}
+
+	if (ext == "tscn" || ext == "tres") {
+		PackedStringArray missing;
+		Ref<RegEx> re = RegEx::create_from_string("path=\"(res://[^\"]+)\"");
+		TypedArray<RegExMatch> matches = re->search_all(content);
+		for (int i = 0; i < matches.size(); i++) {
+			Ref<RegExMatch> m = matches[i];
+			String dep = m->get_string(1);
+			if (!FileAccess::exists(dep) && !missing.has(dep)) {
+				missing.push_back(dep);
+			}
+		}
+		if (!missing.is_empty()) {
+			return "\nWARNING: this file references files that don't exist yet: " + String(", ").join(missing) + ". Create them (or fix the paths) before running.";
+		}
+		Ref<Resource> res = ResourceLoader::load(p_path, "", ResourceFormatLoader::CACHE_MODE_IGNORE);
+		if (res.is_null()) {
+			if (p_previous.get_type() == Variant::STRING) {
+				_store_file(p_path, p_previous);
+			} else {
+				DirAccess::remove_absolute(p_path);
+			}
+			return "\nVALIDATION FAILED - AIR Go cannot load this " + ext + " file (syntax error, wrong ids or wrong node parent paths), so the previous version was restored. Fix it and write it again.";
+		}
+		return "\nValidation: file loads OK.";
+	}
+	return "";
+}
+
+void AIAssistantDialog::_undo_ai_changes() {
+	if (pending != REQUEST_NONE) {
+		http->cancel_request();
+		pending = REQUEST_NONE;
+	}
+	int restored = 0;
+	Array paths = turn_backup.keys();
+	for (int i = 0; i < paths.size(); i++) {
+		String path = paths[i];
+		Variant old = turn_backup[path];
+		if (old.get_type() == Variant::STRING) {
+			_store_file(path, old);
+		} else if (FileAccess::exists(path)) {
+			DirAccess::remove_absolute(path);
+		}
+		_mark_changed(path);
+		restored++;
+	}
+	ProjectSettings *ps = ProjectSettings::get_singleton();
+	Array names = settings_backup.keys();
+	for (int i = 0; i < names.size(); i++) {
+		Variant old = settings_backup[names[i]];
+		if (old.get_type() == Variant::NIL) {
+			if (ps->has_setting(names[i])) {
+				ps->clear(names[i]);
+			}
+		} else {
+			ps->set_setting(names[i], old);
+		}
+	}
+	if (!names.is_empty()) {
+		ps->save();
+	}
+	turn_backup.clear();
+	settings_backup.clear();
+	_refresh_editor_after_changes();
+	undo_ai_button->set_disabled(true);
+	_log_info(vformat("Modifications de l'IA annulées (%d fichier(s), %d réglage(s) restauré(s)).", restored, names.size()));
+
+	Dictionary e;
+	e["role"] = "user";
+	e["text"] = "[The user undid all the file and setting changes you made for the previous request. The project is back to its previous state.]";
+	history.push_back(e);
+	Dictionary a;
+	a["role"] = "assistant";
+	a["text"] = "OK.";
+	a["calls"] = Array();
+	history.push_back(a);
+	_save_current_conv();
+	_set_busy(false);
 }
 
 String AIAssistantDialog::_tool_delete_file(const Dictionary &p_args) {
@@ -1268,6 +1469,9 @@ String AIAssistantDialog::_tool_delete_file(const Dictionary &p_args) {
 	}
 	if (!FileAccess::exists(path) && !DirAccess::dir_exists_absolute(path)) {
 		return "ERROR: not found: " + path;
+	}
+	if (FileAccess::exists(path)) {
+		_backup_file(path);
 	}
 	if (DirAccess::remove_absolute(path) != OK) {
 		return "ERROR: cannot delete " + path + " (folders must be empty).";
@@ -1291,6 +1495,10 @@ String AIAssistantDialog::_tool_move_file(const Dictionary &p_args) {
 	}
 	if (!FileAccess::exists(from) && !DirAccess::dir_exists_absolute(from)) {
 		return "ERROR: not found: " + from;
+	}
+	if (FileAccess::exists(from)) {
+		_backup_file(from);
+		_backup_file(to);
 	}
 	DirAccess::make_dir_recursive_absolute(to.get_base_dir());
 	if (DirAccess::rename_absolute(from, to) != OK) {
@@ -1375,6 +1583,91 @@ String AIAssistantDialog::_tool_search_files(const Dictionary &p_args) {
 	return String("\n").join(out);
 }
 
+String AIAssistantDialog::_tool_class_docs(const Dictionary &p_args) {
+	String name = String(p_args.get("class_name", "")).strip_edges();
+	DocTools *dt = EditorHelp::get_doc_data();
+	if (!dt) {
+		return "ERROR: documentation not available yet.";
+	}
+	if (!dt->class_list.has(name)) {
+		PackedStringArray similar;
+		for (const KeyValue<String, DocData::ClassDoc> &kv : dt->class_list) {
+			if (kv.key.containsn(name) && similar.size() < 20) {
+				similar.push_back(kv.key);
+			}
+		}
+		return "ERROR: unknown class '" + name + "'." + (similar.is_empty() ? String() : " Similar: " + String(", ").join(similar));
+	}
+	const DocData::ClassDoc &c = dt->class_list[name];
+	String out = "class " + c.name + (c.inherits.is_empty() ? String() : " extends " + c.inherits) + "\n" + c.brief_description.strip_edges() + "\n";
+	if (!c.properties.is_empty()) {
+		out += "\nProperties:\n";
+		for (const DocData::PropertyDoc &pd : c.properties) {
+			out += "  " + pd.name + ": " + pd.type + (pd.default_value.is_empty() ? String() : " = " + pd.default_value) + "\n";
+		}
+	}
+	if (!c.methods.is_empty()) {
+		out += "\nMethods:\n";
+		for (const DocData::MethodDoc &md : c.methods) {
+			PackedStringArray args;
+			for (const DocData::ArgumentDoc &ad : md.arguments) {
+				args.push_back(ad.name + ": " + ad.type + (ad.default_value.is_empty() ? String() : " = " + ad.default_value));
+			}
+			out += "  " + md.name + "(" + String(", ").join(args) + ") -> " + md.return_type + (md.qualifiers.is_empty() ? String() : " " + md.qualifiers) + "\n";
+		}
+	}
+	if (!c.signals.is_empty()) {
+		out += "\nSignals:\n";
+		for (const DocData::MethodDoc &sd : c.signals) {
+			PackedStringArray args;
+			for (const DocData::ArgumentDoc &ad : sd.arguments) {
+				args.push_back(ad.name + ": " + ad.type);
+			}
+			out += "  " + sd.name + "(" + String(", ").join(args) + ")\n";
+		}
+	}
+	if (out.length() > 20000) {
+		out = out.left(20000) + "\n...[truncated]";
+	}
+	return out;
+}
+
+static void _airgo_dump_tree(Node *p_node, Node *p_owner, int p_depth, String &r_out, int &r_count) {
+	if (r_count > 400) {
+		return;
+	}
+	r_count++;
+	String line = String("  ").repeat(p_depth) + p_node->get_name() + " (" + p_node->get_class() + ")";
+	Ref<Script> scr = p_node->get_script();
+	if (scr.is_valid() && !scr->get_path().is_empty()) {
+		line += " script=" + scr->get_path();
+	}
+	if (p_node != p_owner && !p_node->get_scene_file_path().is_empty()) {
+		line += " instance=" + p_node->get_scene_file_path();
+	}
+	r_out += line + "\n";
+	if (p_node != p_owner && !p_node->get_scene_file_path().is_empty()) {
+		return; // Don't expand instanced sub-scenes.
+	}
+	for (int i = 0; i < p_node->get_child_count(); i++) {
+		Node *child = p_node->get_child(i);
+		if (child->get_owner() == p_owner || child->get_owner() == nullptr) {
+			_airgo_dump_tree(child, p_owner, p_depth + 1, r_out, r_count);
+		}
+	}
+}
+
+String AIAssistantDialog::_tool_scene_tree(const Dictionary &p_args) {
+	Node *root = EditorInterface::get_singleton()->get_edited_scene_root();
+	if (!root) {
+		return "No scene is open in the editor.";
+	}
+	String out = "Edited scene: " + (root->get_scene_file_path().is_empty() ? String("(not saved yet)") : root->get_scene_file_path()) + "\n";
+	int count = 0;
+	_airgo_dump_tree(root, root, 0, out, count);
+	return out;
+}
+
 String AIAssistantDialog::_tool_project_info(const Dictionary &p_args) {
 	String s;
 	s += "Project name: " + String(GLOBAL_GET("application/config/name")) + "\n";
@@ -1455,6 +1748,10 @@ String AIAssistantDialog::_tool_set_project_setting(const Dictionary &p_args) {
 		value = int64_t(double(value));
 	}
 	ProjectSettings *ps = ProjectSettings::get_singleton();
+	if (!settings_backup.has(name)) {
+		settings_backup[name] = ps->has_setting(name) ? ps->get_setting(name) : Variant();
+		undo_ai_button->set_disabled(false);
+	}
 	if (value.get_type() == Variant::NIL) {
 		if (ps->has_setting(name)) {
 			ps->clear(name);
@@ -1674,6 +1971,11 @@ AIAssistantDialog::AIAssistantDialog() {
 	Control *spacer = memnew(Control);
 	spacer->set_h_size_flags(Control::SIZE_EXPAND_FILL);
 	row3->add_child(spacer);
+	undo_ai_button = memnew(Button);
+	undo_ai_button->set_text("Annuler les modifs de l'IA");
+	undo_ai_button->set_tooltip_text("Remet le projet exactement comme avant la dernière demande (fichiers et réglages).");
+	undo_ai_button->set_disabled(true);
+	row3->add_child(undo_ai_button);
 	stop_button = memnew(Button);
 	stop_button->set_text("Stop");
 	stop_button->set_disabled(true);
@@ -1707,6 +2009,7 @@ AIAssistantDialog::AIAssistantDialog() {
 	send_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_send_pressed));
 	stop_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_stop_pressed));
 	clear_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_clear_pressed));
+	undo_ai_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_undo_ai_changes));
 	conv_list->connect(SceneStringName(item_selected), callable_mp(this, &AIAssistantDialog::_conv_selected));
 	rename_conv_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_rename_conv_pressed));
 	delete_conv_button->connect(SceneStringName(pressed), callable_mp(this, &AIAssistantDialog::_delete_conv_pressed));

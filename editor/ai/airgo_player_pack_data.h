@@ -224,6 +224,7 @@ func _place(panel: Control, center: Vector2) -> void:
 ## AIR Go – Pack Joueur : joueur invisible 3D (vue à la première personne).
 ## Marcher : ZQSD/WASD ou flèches · Courir : Maj · S'accroupir : Ctrl ou C · Sauter : Espace.
 ## Souris : regarder (clic pour capturer, Échap pour libérer). Sur téléphone : contrôles tactiles.
+## Les modèles 3D sans collision deviennent solides automatiquement (le joueur les touche sans entrer dedans).
 
 const TouchControls = preload("res://airgo_player/touch_controls.gd")
 const PlayerInput = preload("res://airgo_player/player_input.gd")
@@ -239,6 +240,8 @@ const PlayerInput = preload("res://airgo_player/player_input.gd")
 @export var crouch_transition_speed := 10.0
 @export var mouse_sensitivity := 0.0025
 @export var touch_sensitivity := 0.006
+## Donne une collision aux modèles 3D (MeshInstance3D, CSG) qui n'en ont pas, pour ne pas passer à travers.
+@export var auto_collide_meshes := true
 
 var is_crouching := false
 var is_running := false
@@ -258,12 +261,66 @@ func _ready() -> void:
 	_height = stand_height
 	_apply_height()
 	_camera.current = true
+	if auto_collide_meshes:
+		_make_scene_solid.call_deferred()
+		get_tree().node_added.connect(_on_node_added)
 	if DisplayServer.is_touchscreen_available():
 		_touch = TouchControls.new()
 		_touch.look.connect(_on_touch_look)
 		add_child(_touch)
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _make_scene_solid() -> void:
+	var scope: Node = owner if owner != null else get_parent()
+	if scope == null:
+		return
+	for node in scope.find_children("*", "MeshInstance3D", true, false):
+		make_solid(node)
+	for node in scope.find_children("*", "CSGShape3D", true, false):
+		make_solid(node)
+
+
+func _on_node_added(node: Node) -> void:
+	if node is MeshInstance3D or node is CSGShape3D:
+		make_solid.call_deferred(node)
+
+
+## Rend un modèle solide s'il n'a pas déjà de collision.
+func make_solid(node: Node) -> void:
+	if not is_instance_valid(node) or not node.is_inside_tree() or node == self or is_ancestor_of(node):
+		return
+	if node is CSGShape3D:
+		var csg := node as CSGShape3D
+		if csg.is_root_shape() and not csg.use_collision and not _has_physics(csg):
+			csg.use_collision = true
+		return
+	var mesh_instance := node as MeshInstance3D
+	if mesh_instance == null or mesh_instance.mesh == null or mesh_instance.has_meta(&"_airgo_solid") or _has_physics(mesh_instance):
+		return
+	mesh_instance.set_meta(&"_airgo_solid", true)
+	var shape := mesh_instance.mesh.create_trimesh_shape()
+	if shape == null:
+		return
+	var body := StaticBody3D.new()
+	body.name = &"AutoCollision"
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	body.add_child(collision)
+	mesh_instance.add_child(body)
+
+
+func _has_physics(node: Node) -> bool:
+	var parent := node.get_parent()
+	while parent != null:
+		if parent is CollisionObject3D:
+			return true
+		parent = parent.get_parent()
+	for child in node.get_children():
+		if child is CollisionObject3D and child.name != &"AutoCollision":
+			return true
+	return false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -277,7 +334,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
-		velocity.y -= _gravity * delta
+		velocity.y -= _gravity * )AIRGO"
+		R"AIRGO(delta
 
 	var wants_crouch := Input.is_action_pressed(&"crouch") or (_touch != null and _touch.crouch_toggled)
 	if wants_crouch:
@@ -444,7 +502,7 @@ position_smoothing_enabled = true
 )AIRGO"
 	},
 	{ "demo_3d.tscn",
-		R"AIRGO([gd_scene load_steps=8 format=3]
+		R"AIRGO([gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://airgo_player/player_3d.tscn" id="1_player"]
 
@@ -465,6 +523,9 @@ size = Vector3(4, 0.4, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tunnel"]
 size = Vector3(4, 0.4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_model"]
+size = Vector3(3, 2, 1)
 
 [node name="Demo3D" type="Node3D"]
 
@@ -498,6 +559,10 @@ shape = SubResource("BoxShape3D_tunnel")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CrouchTunnel"]
 mesh = SubResource("BoxMesh_tunnel")
+
+[node name="ModelWithoutCollision" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 0)
+mesh = SubResource("BoxMesh_model")
 
 [node name="InvisiblePlayer3D" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)

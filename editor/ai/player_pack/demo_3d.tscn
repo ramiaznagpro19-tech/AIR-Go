@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://airgo_player/player_3d.tscn" id="1_player"]
 
@@ -19,6 +19,9 @@ size = Vector3(4, 0.4, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tunnel"]
 size = Vector3(4, 0.4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_model"]
+size = Vector3(3, 2, 1)
 
 [node name="Demo3D" type="Node3D"]
 
@@ -52,6 +55,10 @@ shape = SubResource("BoxShape3D_tunnel")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CrouchTunnel"]
 mesh = SubResource("BoxMesh_tunnel")
+
+[node name="ModelWithoutCollision" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 0)
+mesh = SubResource("BoxMesh_model")
 
 [node name="InvisiblePlayer3D" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
